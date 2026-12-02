@@ -1,0 +1,21 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="valid" id="schematron-edition-01" features="2025">
+  <label>schema/@schematronEdition reaches the SVRL root</label>
+  <reference>src/schematron/deltas.xml#edition-attribute</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron" schematronEdition="2025">
+      <sch:pattern>
+        <sch:rule context="/">
+          <sch:assert test="true()"/>
+        </sch:rule>
+      </sch:pattern>
+    </sch:schema>
+  </schemas>
+  <expectations xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+    <expectation test="/svrl:schematron-output/@schematronEdition = '2025'"/>
+  </expectations>
+</testcase>

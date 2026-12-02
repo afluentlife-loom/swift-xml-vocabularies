@@ -1,0 +1,22 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="valid" id="rule-title-name-01" features="2025">
+  <label>rule/title is fired-rule/@name</label>
+  <reference>src/schematron/deltas.xml#svrl-names-and-roles</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:pattern>
+        <sch:rule context="/">
+          <sch:title>Root check</sch:title>
+          <sch:assert test="true()"/>
+        </sch:rule>
+      </sch:pattern>
+    </sch:schema>
+  </schemas>
+  <expectations xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+    <expectation test="//svrl:fired-rule/@name = 'Root check'"/>
+  </expectations>
+</testcase>

@@ -1,0 +1,22 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="lang-extends-fixup-01" features="2025">
+  <label>An inlined abstract rule keeps its language</label>
+  <reference>src/schematron/deltas.xml#localization</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:lang="en">
+      <sch:rules xml:lang="fr">
+        <sch:rule abstract="true" id="ar"><sch:report test="true()">Trouvé.</sch:report></sch:rule>
+      </sch:rules>
+      <sch:pattern>
+        <sch:rule context="/"><sch:extends rule="ar"/></sch:rule>
+      </sch:pattern>
+    </sch:schema>
+  </schemas>
+  <expectations xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+    <expectation test="//svrl:successful-report/svrl:text/@xml:lang = 'fr'"/>
+  </expectations>
+</testcase>

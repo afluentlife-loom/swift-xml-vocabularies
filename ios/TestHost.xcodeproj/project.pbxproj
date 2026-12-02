@@ -1,0 +1,1491 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		359210001000000000000000 /* TestHostApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359200001000000000000000 /* TestHostApp.swift */; };
+		359210102000000000000000 /* BundleModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359200002000000000000000 /* BundleModule.swift */; };
+		359320106000000000000000 /* CodeDOM in Frameworks */ = {isa = PBXBuildFile; productRef = 359310106000000000000000 /* CodeDOM */; };
+		359320102000000000000000 /* XPath in Frameworks */ = {isa = PBXBuildFile; productRef = 359310102000000000000000 /* XPath */; };
+		359320101000000000000000 /* XDM in Frameworks */ = {isa = PBXBuildFile; productRef = 359310101000000000000000 /* XDM */; };
+		359210202000000000000000 /* BundleModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359200002000000000000000 /* BundleModule.swift */; };
+		359320203000000000000000 /* XSLT in Frameworks */ = {isa = PBXBuildFile; productRef = 359310203000000000000000 /* XSLT */; };
+		359320202000000000000000 /* XPath in Frameworks */ = {isa = PBXBuildFile; productRef = 359310202000000000000000 /* XPath */; };
+		359320201000000000000000 /* XDM in Frameworks */ = {isa = PBXBuildFile; productRef = 359310201000000000000000 /* XDM */; };
+		359210302000000000000000 /* BundleModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359200002000000000000000 /* BundleModule.swift */; };
+		359320304000000000000000 /* RelaxNG in Frameworks */ = {isa = PBXBuildFile; productRef = 359310304000000000000000 /* RelaxNG */; };
+		359320302000000000000000 /* XPath in Frameworks */ = {isa = PBXBuildFile; productRef = 359310302000000000000000 /* XPath */; };
+		359320301000000000000000 /* XDM in Frameworks */ = {isa = PBXBuildFile; productRef = 359310301000000000000000 /* XDM */; };
+		359210402000000000000000 /* BundleModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359200002000000000000000 /* BundleModule.swift */; };
+		359320405000000000000000 /* Schematron in Frameworks */ = {isa = PBXBuildFile; productRef = 359310405000000000000000 /* Schematron */; };
+		359320403000000000000000 /* XSLT in Frameworks */ = {isa = PBXBuildFile; productRef = 359310403000000000000000 /* XSLT */; };
+		359320402000000000000000 /* XPath in Frameworks */ = {isa = PBXBuildFile; productRef = 359310402000000000000000 /* XPath */; };
+		359320401000000000000000 /* XDM in Frameworks */ = {isa = PBXBuildFile; productRef = 359310401000000000000000 /* XDM */; };
+		359210502000000000000000 /* BundleModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359200002000000000000000 /* BundleModule.swift */; };
+		359320507000000000000000 /* SwiftSyntaxDOM in Frameworks */ = {isa = PBXBuildFile; productRef = 359310507000000000000000 /* SwiftSyntaxDOM */; };
+		359320506000000000000000 /* CodeDOM in Frameworks */ = {isa = PBXBuildFile; productRef = 359310506000000000000000 /* CodeDOM */; };
+		359320502000000000000000 /* XPath in Frameworks */ = {isa = PBXBuildFile; productRef = 359310502000000000000000 /* XPath */; };
+		359320501000000000000000 /* XDM in Frameworks */ = {isa = PBXBuildFile; productRef = 359310501000000000000000 /* XDM */; };
+		359210602000000000000000 /* BundleModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359200002000000000000000 /* BundleModule.swift */; };
+		359320602000000000000000 /* XPath in Frameworks */ = {isa = PBXBuildFile; productRef = 359310602000000000000000 /* XPath */; };
+		359320601000000000000000 /* XDM in Frameworks */ = {isa = PBXBuildFile; productRef = 359310601000000000000000 /* XDM */; };
+		359210702000000000000000 /* BundleModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359200002000000000000000 /* BundleModule.swift */; };
+		359320701000000000000000 /* XDM in Frameworks */ = {isa = PBXBuildFile; productRef = 359310701000000000000000 /* XDM */; };
+		359210802000000000000000 /* BundleModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359200002000000000000000 /* BundleModule.swift */; };
+		359320802000000000000000 /* XPath in Frameworks */ = {isa = PBXBuildFile; productRef = 359310802000000000000000 /* XPath */; };
+		359320801000000000000000 /* XDM in Frameworks */ = {isa = PBXBuildFile; productRef = 359310801000000000000000 /* XDM */; };
+		359320803000000000000000 /* XSLT in Frameworks */ = {isa = PBXBuildFile; productRef = 359310803000000000000000 /* XSLT */; };
+		359320808000000000000000 /* XQueryParser in Frameworks */ = {isa = PBXBuildFile; productRef = 359310808000000000000000 /* XQueryParser */; };
+		359320809000000000000000 /* XQuery in Frameworks */ = {isa = PBXBuildFile; productRef = 359310809000000000000000 /* XQuery */; };
+		359210902000000000000000 /* BundleModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359200002000000000000000 /* BundleModule.swift */; };
+		359320908000000000000000 /* XQueryParser in Frameworks */ = {isa = PBXBuildFile; productRef = 359310908000000000000000 /* XQueryParser */; };
+		359320901000000000000000 /* XDM in Frameworks */ = {isa = PBXBuildFile; productRef = 359310901000000000000000 /* XDM */; };
+		359210A02000000000000000 /* BundleModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359200002000000000000000 /* BundleModule.swift */; };
+		359320A03000000000000000 /* XSLT in Frameworks */ = {isa = PBXBuildFile; productRef = 359310A03000000000000000 /* XSLT */; };
+		359320A02000000000000000 /* XPath in Frameworks */ = {isa = PBXBuildFile; productRef = 359310A02000000000000000 /* XPath */; };
+		359320A01000000000000000 /* XDM in Frameworks */ = {isa = PBXBuildFile; productRef = 359310A01000000000000000 /* XDM */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3591B0100000000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 359010000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 359100000000000000000000;
+			remoteInfo = TestHost;
+		};
+		3591B0200000000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 359010000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 359100000000000000000000;
+			remoteInfo = TestHost;
+		};
+		3591B0300000000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 359010000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 359100000000000000000000;
+			remoteInfo = TestHost;
+		};
+		3591B0400000000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 359010000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 359100000000000000000000;
+			remoteInfo = TestHost;
+		};
+		3591B0500000000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 359010000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 359100000000000000000000;
+			remoteInfo = TestHost;
+		};
+		3591B0600000000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 359010000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 359100000000000000000000;
+			remoteInfo = TestHost;
+		};
+		3591B0700000000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 359010000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 359100000000000000000000;
+			remoteInfo = TestHost;
+		};
+		3591B0800000000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 359010000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 359100000000000000000000;
+			remoteInfo = TestHost;
+		};
+		3591B0900000000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 359010000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 359100000000000000000000;
+			remoteInfo = TestHost;
+		};
+		3591B0A00000000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 359010000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 359100000000000000000000;
+			remoteInfo = TestHost;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		359200001000000000000000 /* TestHostApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestHostApp.swift; sourceTree = "<group>"; };
+		359200002000000000000000 /* BundleModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleModule.swift; sourceTree = "<group>"; };
+		359200003000000000000000 /* HostedTests.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = HostedTests.xcconfig; sourceTree = "<group>"; };
+		359170000000000000000000 /* TestHost.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TestHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		359170100000000000000000 /* CodeDOMTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CodeDOMTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		359170200000000000000000 /* FunctionSpaceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FunctionSpaceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		359170300000000000000000 /* RelaxNGTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RelaxNGTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		359170400000000000000000 /* SchematronTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SchematronTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		359170500000000000000000 /* SwiftSyntaxDOMTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SwiftSyntaxDOMTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		359170600000000000000000 /* XDMGeneratedTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XDMGeneratedTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		359170700000000000000000 /* XDMTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XDMTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		359170800000000000000000 /* XPathTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XPathTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		359170900000000000000000 /* XQueryParserTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XQueryParserTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		359170A00000000000000000 /* XSLTTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XSLTTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		359190800000000000000000 /* Exceptions for "XPathTests" folder in "XPathTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Resources/qt3-xquery-cases.json,
+			);
+			target = 359100800000000000000000 /* XPathTests */;
+		};
+		359190900000000000000000 /* Exceptions for "XQueryParserTests" folder in "XQueryParserTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Resources/qt3-xpath-oracle.json,
+				Resources/qt4-xpath-oracle.json,
+			);
+			target = 359100900000000000000000 /* XQueryParserTests */;
+		};
+		359190A00000000000000000 /* Exceptions for "XSLTTests" folder in "XSLTTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Resources/xslt30-cases.json,
+			);
+			target = 359100A00000000000000000 /* XSLTTests */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		359180100000000000000000 /* CodeDOMTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFolders = (
+				Resources/code-dom-sample,
+			);
+			name = CodeDOMTests;
+			path = ../Tests/CodeDOMTests;
+			sourceTree = "<group>";
+		};
+		359180200000000000000000 /* FunctionSpaceTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = FunctionSpaceTests;
+			path = ../Tests/FunctionSpaceTests;
+			sourceTree = "<group>";
+		};
+		359180300000000000000000 /* RelaxNGTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = RelaxNGTests;
+			path = ../Tests/RelaxNGTests;
+			sourceTree = "<group>";
+		};
+		359180400000000000000000 /* SchematronTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFolders = (
+				Resources/conformance,
+				Resources/cases-2025,
+				Resources/oracle,
+			);
+			name = SchematronTests;
+			path = ../Tests/SchematronTests;
+			sourceTree = "<group>";
+		};
+		359180500000000000000000 /* SwiftSyntaxDOMTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFolders = (
+				Resources/swift-dom-sample,
+			);
+			name = SwiftSyntaxDOMTests;
+			path = ../Tests/SwiftSyntaxDOMTests;
+			sourceTree = "<group>";
+		};
+		359180600000000000000000 /* XDMGeneratedTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = XDMGeneratedTests;
+			path = ../Tests/XDMGeneratedTests;
+			sourceTree = "<group>";
+		};
+		359180700000000000000000 /* XDMTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFolders = (
+				Resources/canonical-piece,
+			);
+			name = XDMTests;
+			path = ../Tests/XDMTests;
+			sourceTree = "<group>";
+		};
+		359180800000000000000000 /* XPathTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				359190800000000000000000 /* Exceptions for "XPathTests" folder in "XPathTests" target */,
+			);
+			name = XPathTests;
+			path = ../Tests/XPathTests;
+			sourceTree = "<group>";
+		};
+		359180900000000000000000 /* XQueryParserTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				359190900000000000000000 /* Exceptions for "XQueryParserTests" folder in "XQueryParserTests" target */,
+			);
+			name = XQueryParserTests;
+			path = ../Tests/XQueryParserTests;
+			sourceTree = "<group>";
+		};
+		359180A00000000000000000 /* XSLTTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				359190A00000000000000000 /* Exceptions for "XSLTTests" folder in "XSLTTests" target */,
+			);
+			explicitFolders = (
+				Resources/scene-frames,
+			);
+			name = XSLTTests;
+			path = ../Tests/XSLTTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		359150000000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359150100000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359320106000000000000000 /* CodeDOM in Frameworks */,
+				359320102000000000000000 /* XPath in Frameworks */,
+				359320101000000000000000 /* XDM in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359150200000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359320203000000000000000 /* XSLT in Frameworks */,
+				359320202000000000000000 /* XPath in Frameworks */,
+				359320201000000000000000 /* XDM in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359150300000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359320304000000000000000 /* RelaxNG in Frameworks */,
+				359320302000000000000000 /* XPath in Frameworks */,
+				359320301000000000000000 /* XDM in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359150400000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359320405000000000000000 /* Schematron in Frameworks */,
+				359320403000000000000000 /* XSLT in Frameworks */,
+				359320402000000000000000 /* XPath in Frameworks */,
+				359320401000000000000000 /* XDM in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359150500000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359320507000000000000000 /* SwiftSyntaxDOM in Frameworks */,
+				359320506000000000000000 /* CodeDOM in Frameworks */,
+				359320502000000000000000 /* XPath in Frameworks */,
+				359320501000000000000000 /* XDM in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359150600000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359320602000000000000000 /* XPath in Frameworks */,
+				359320601000000000000000 /* XDM in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359150700000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359320701000000000000000 /* XDM in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359150800000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359320802000000000000000 /* XPath in Frameworks */,
+				359320801000000000000000 /* XDM in Frameworks */,
+				359320803000000000000000 /* XSLT in Frameworks */,
+				359320808000000000000000 /* XQueryParser in Frameworks */,
+				359320809000000000000000 /* XQuery in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359150900000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359320908000000000000000 /* XQueryParser in Frameworks */,
+				359320901000000000000000 /* XDM in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359150A00000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359320A03000000000000000 /* XSLT in Frameworks */,
+				359320A02000000000000000 /* XPath in Frameworks */,
+				359320A01000000000000000 /* XDM in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		359020000000000000000000 = {
+			isa = PBXGroup;
+			children = (
+				359040000000000000000000 /* TestHost */,
+				359180100000000000000000 /* CodeDOMTests */,
+				359180200000000000000000 /* FunctionSpaceTests */,
+				359180300000000000000000 /* RelaxNGTests */,
+				359180400000000000000000 /* SchematronTests */,
+				359180500000000000000000 /* SwiftSyntaxDOMTests */,
+				359180600000000000000000 /* XDMGeneratedTests */,
+				359180700000000000000000 /* XDMTests */,
+				359180800000000000000000 /* XPathTests */,
+				359180900000000000000000 /* XQueryParserTests */,
+				359180A00000000000000000 /* XSLTTests */,
+				359030000000000000000000 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		359030000000000000000000 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				359170000000000000000000 /* TestHost.app */,
+				359170100000000000000000 /* CodeDOMTests.xctest */,
+				359170200000000000000000 /* FunctionSpaceTests.xctest */,
+				359170300000000000000000 /* RelaxNGTests.xctest */,
+				359170400000000000000000 /* SchematronTests.xctest */,
+				359170500000000000000000 /* SwiftSyntaxDOMTests.xctest */,
+				359170600000000000000000 /* XDMGeneratedTests.xctest */,
+				359170700000000000000000 /* XDMTests.xctest */,
+				359170800000000000000000 /* XPathTests.xctest */,
+				359170900000000000000000 /* XQueryParserTests.xctest */,
+				359170A00000000000000000 /* XSLTTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		359040000000000000000000 /* TestHost */ = {
+			isa = PBXGroup;
+			children = (
+				359200001000000000000000 /* TestHostApp.swift */,
+				359200002000000000000000 /* BundleModule.swift */,
+				359200003000000000000000 /* HostedTests.xcconfig */,
+			);
+			path = TestHost;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		359100000000000000000000 /* TestHost */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 359110000000000000000000 /* Build configuration list for PBXNativeTarget "TestHost" */;
+			buildPhases = (
+				359140000000000000000000 /* Sources */,
+				359150000000000000000000 /* Frameworks */,
+				359160000000000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TestHost;
+			packageProductDependencies = (
+			);
+			productName = TestHost;
+			productReference = 359170000000000000000000 /* TestHost.app */;
+			productType = "com.apple.product-type.application";
+		};
+		359100100000000000000000 /* CodeDOMTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 359110100000000000000000 /* Build configuration list for PBXNativeTarget "CodeDOMTests" */;
+			buildPhases = (
+				359140100000000000000000 /* Sources */,
+				359150100000000000000000 /* Frameworks */,
+				359160100000000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3591A0100000000000000000 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				359180100000000000000000 /* CodeDOMTests */,
+			);
+			name = CodeDOMTests;
+			packageProductDependencies = (
+				359310106000000000000000 /* CodeDOM */,
+				359310102000000000000000 /* XPath */,
+				359310101000000000000000 /* XDM */,
+			);
+			productName = CodeDOMTests;
+			productReference = 359170100000000000000000 /* CodeDOMTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		359100200000000000000000 /* FunctionSpaceTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 359110200000000000000000 /* Build configuration list for PBXNativeTarget "FunctionSpaceTests" */;
+			buildPhases = (
+				359140200000000000000000 /* Sources */,
+				359150200000000000000000 /* Frameworks */,
+				359160200000000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3591A0200000000000000000 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				359180200000000000000000 /* FunctionSpaceTests */,
+			);
+			name = FunctionSpaceTests;
+			packageProductDependencies = (
+				359310203000000000000000 /* XSLT */,
+				359310202000000000000000 /* XPath */,
+				359310201000000000000000 /* XDM */,
+			);
+			productName = FunctionSpaceTests;
+			productReference = 359170200000000000000000 /* FunctionSpaceTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		359100300000000000000000 /* RelaxNGTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 359110300000000000000000 /* Build configuration list for PBXNativeTarget "RelaxNGTests" */;
+			buildPhases = (
+				359140300000000000000000 /* Sources */,
+				359150300000000000000000 /* Frameworks */,
+				359160300000000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3591A0300000000000000000 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				359180300000000000000000 /* RelaxNGTests */,
+			);
+			name = RelaxNGTests;
+			packageProductDependencies = (
+				359310304000000000000000 /* RelaxNG */,
+				359310302000000000000000 /* XPath */,
+				359310301000000000000000 /* XDM */,
+			);
+			productName = RelaxNGTests;
+			productReference = 359170300000000000000000 /* RelaxNGTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		359100400000000000000000 /* SchematronTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 359110400000000000000000 /* Build configuration list for PBXNativeTarget "SchematronTests" */;
+			buildPhases = (
+				359140400000000000000000 /* Sources */,
+				359150400000000000000000 /* Frameworks */,
+				359160400000000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3591A0400000000000000000 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				359180400000000000000000 /* SchematronTests */,
+			);
+			name = SchematronTests;
+			packageProductDependencies = (
+				359310405000000000000000 /* Schematron */,
+				359310403000000000000000 /* XSLT */,
+				359310402000000000000000 /* XPath */,
+				359310401000000000000000 /* XDM */,
+			);
+			productName = SchematronTests;
+			productReference = 359170400000000000000000 /* SchematronTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		359100500000000000000000 /* SwiftSyntaxDOMTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 359110500000000000000000 /* Build configuration list for PBXNativeTarget "SwiftSyntaxDOMTests" */;
+			buildPhases = (
+				359140500000000000000000 /* Sources */,
+				359150500000000000000000 /* Frameworks */,
+				359160500000000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3591A0500000000000000000 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				359180500000000000000000 /* SwiftSyntaxDOMTests */,
+			);
+			name = SwiftSyntaxDOMTests;
+			packageProductDependencies = (
+				359310507000000000000000 /* SwiftSyntaxDOM */,
+				359310506000000000000000 /* CodeDOM */,
+				359310502000000000000000 /* XPath */,
+				359310501000000000000000 /* XDM */,
+			);
+			productName = SwiftSyntaxDOMTests;
+			productReference = 359170500000000000000000 /* SwiftSyntaxDOMTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		359100600000000000000000 /* XDMGeneratedTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 359110600000000000000000 /* Build configuration list for PBXNativeTarget "XDMGeneratedTests" */;
+			buildPhases = (
+				359140600000000000000000 /* Sources */,
+				359150600000000000000000 /* Frameworks */,
+				359160600000000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3591A0600000000000000000 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				359180600000000000000000 /* XDMGeneratedTests */,
+			);
+			name = XDMGeneratedTests;
+			packageProductDependencies = (
+				359310602000000000000000 /* XPath */,
+				359310601000000000000000 /* XDM */,
+			);
+			productName = XDMGeneratedTests;
+			productReference = 359170600000000000000000 /* XDMGeneratedTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		359100700000000000000000 /* XDMTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 359110700000000000000000 /* Build configuration list for PBXNativeTarget "XDMTests" */;
+			buildPhases = (
+				359140700000000000000000 /* Sources */,
+				359150700000000000000000 /* Frameworks */,
+				359160700000000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3591A0700000000000000000 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				359180700000000000000000 /* XDMTests */,
+			);
+			name = XDMTests;
+			packageProductDependencies = (
+				359310701000000000000000 /* XDM */,
+			);
+			productName = XDMTests;
+			productReference = 359170700000000000000000 /* XDMTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		359100800000000000000000 /* XPathTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 359110800000000000000000 /* Build configuration list for PBXNativeTarget "XPathTests" */;
+			buildPhases = (
+				359140800000000000000000 /* Sources */,
+				359150800000000000000000 /* Frameworks */,
+				359160800000000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3591A0800000000000000000 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				359180800000000000000000 /* XPathTests */,
+			);
+			name = XPathTests;
+			packageProductDependencies = (
+				359310802000000000000000 /* XPath */,
+				359310801000000000000000 /* XDM */,
+				359310803000000000000000 /* XSLT */,
+				359310808000000000000000 /* XQueryParser */,
+				359310809000000000000000 /* XQuery */,
+			);
+			productName = XPathTests;
+			productReference = 359170800000000000000000 /* XPathTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		359100900000000000000000 /* XQueryParserTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 359110900000000000000000 /* Build configuration list for PBXNativeTarget "XQueryParserTests" */;
+			buildPhases = (
+				359140900000000000000000 /* Sources */,
+				359150900000000000000000 /* Frameworks */,
+				359160900000000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3591A0900000000000000000 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				359180900000000000000000 /* XQueryParserTests */,
+			);
+			name = XQueryParserTests;
+			packageProductDependencies = (
+				359310908000000000000000 /* XQueryParser */,
+				359310901000000000000000 /* XDM */,
+			);
+			productName = XQueryParserTests;
+			productReference = 359170900000000000000000 /* XQueryParserTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		359100A00000000000000000 /* XSLTTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 359110A00000000000000000 /* Build configuration list for PBXNativeTarget "XSLTTests" */;
+			buildPhases = (
+				359140A00000000000000000 /* Sources */,
+				359150A00000000000000000 /* Frameworks */,
+				359160A00000000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3591A0A00000000000000000 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				359180A00000000000000000 /* XSLTTests */,
+			);
+			name = XSLTTests;
+			packageProductDependencies = (
+				359310A03000000000000000 /* XSLT */,
+				359310A02000000000000000 /* XPath */,
+				359310A01000000000000000 /* XDM */,
+			);
+			productName = XSLTTests;
+			productReference = 359170A00000000000000000 /* XSLTTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		359010000000000000000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2710;
+				TargetAttributes = {
+					359100000000000000000000 = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					359100100000000000000000 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 359100000000000000000000;
+					};
+					359100200000000000000000 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 359100000000000000000000;
+					};
+					359100300000000000000000 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 359100000000000000000000;
+					};
+					359100400000000000000000 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 359100000000000000000000;
+					};
+					359100500000000000000000 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 359100000000000000000000;
+					};
+					359100600000000000000000 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 359100000000000000000000;
+					};
+					359100700000000000000000 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 359100000000000000000000;
+					};
+					359100800000000000000000 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 359100000000000000000000;
+					};
+					359100900000000000000000 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 359100000000000000000000;
+					};
+					359100A00000000000000000 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 359100000000000000000000;
+					};
+				};
+			};
+			buildConfigurationList = 359050000000000000000000 /* Build configuration list for PBXProject "TestHost" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 359020000000000000000000;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				359300000000000000000000 /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 359030000000000000000000 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				359100000000000000000000 /* TestHost */,
+				359100100000000000000000 /* CodeDOMTests */,
+				359100200000000000000000 /* FunctionSpaceTests */,
+				359100300000000000000000 /* RelaxNGTests */,
+				359100400000000000000000 /* SchematronTests */,
+				359100500000000000000000 /* SwiftSyntaxDOMTests */,
+				359100600000000000000000 /* XDMGeneratedTests */,
+				359100700000000000000000 /* XDMTests */,
+				359100800000000000000000 /* XPathTests */,
+				359100900000000000000000 /* XQueryParserTests */,
+				359100A00000000000000000 /* XSLTTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		359160000000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359160100000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359160200000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359160300000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359160400000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359160500000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359160600000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359160700000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359160800000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359160900000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359160A00000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		359140000000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359210001000000000000000 /* TestHostApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359140100000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359210102000000000000000 /* BundleModule.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359140200000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359210202000000000000000 /* BundleModule.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359140300000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359210302000000000000000 /* BundleModule.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359140400000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359210402000000000000000 /* BundleModule.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359140500000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359210502000000000000000 /* BundleModule.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359140600000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359210602000000000000000 /* BundleModule.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359140700000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359210702000000000000000 /* BundleModule.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359140800000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359210802000000000000000 /* BundleModule.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359140900000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359210902000000000000000 /* BundleModule.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359140A00000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				359210A02000000000000000 /* BundleModule.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3591A0100000000000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 359100000000000000000000 /* TestHost */;
+			targetProxy = 3591B0100000000000000000 /* PBXContainerItemProxy */;
+		};
+		3591A0200000000000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 359100000000000000000000 /* TestHost */;
+			targetProxy = 3591B0200000000000000000 /* PBXContainerItemProxy */;
+		};
+		3591A0300000000000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 359100000000000000000000 /* TestHost */;
+			targetProxy = 3591B0300000000000000000 /* PBXContainerItemProxy */;
+		};
+		3591A0400000000000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 359100000000000000000000 /* TestHost */;
+			targetProxy = 3591B0400000000000000000 /* PBXContainerItemProxy */;
+		};
+		3591A0500000000000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 359100000000000000000000 /* TestHost */;
+			targetProxy = 3591B0500000000000000000 /* PBXContainerItemProxy */;
+		};
+		3591A0600000000000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 359100000000000000000000 /* TestHost */;
+			targetProxy = 3591B0600000000000000000 /* PBXContainerItemProxy */;
+		};
+		3591A0700000000000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 359100000000000000000000 /* TestHost */;
+			targetProxy = 3591B0700000000000000000 /* PBXContainerItemProxy */;
+		};
+		3591A0800000000000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 359100000000000000000000 /* TestHost */;
+			targetProxy = 3591B0800000000000000000 /* PBXContainerItemProxy */;
+		};
+		3591A0900000000000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 359100000000000000000000 /* TestHost */;
+			targetProxy = 3591B0900000000000000000 /* PBXContainerItemProxy */;
+		};
+		3591A0A00000000000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 359100000000000000000000 /* TestHost */;
+			targetProxy = 3591B0A00000000000000000 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		359060000000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST_BUNDLE_PREFIX = "org.swift-xml-vocabularies";
+			};
+			name = Debug;
+		};
+		359070000000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST_BUNDLE_PREFIX = "org.swift-xml-vocabularies";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		359120000000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TEST_HOST_BUNDLE_PREFIX).TestHost";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		359130000000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TEST_HOST_BUNDLE_PREFIX).TestHost";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		359120100000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		359130100000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		359120200000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		359130200000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		359120300000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		359130300000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		359120400000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		359130400000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		359120500000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		359130500000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		359120600000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		359130600000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		359120700000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		359130700000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		359120800000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		359130800000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		359120900000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		359130900000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		359120A00000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		359130A00000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 359200003000000000000000 /* HostedTests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		359050000000000000000000 /* Build configuration list for PBXProject "TestHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				359060000000000000000000 /* Debug */,
+				359070000000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		359110000000000000000000 /* Build configuration list for PBXNativeTarget "TestHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				359120000000000000000000 /* Debug */,
+				359130000000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		359110100000000000000000 /* Build configuration list for PBXNativeTarget "CodeDOMTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				359120100000000000000000 /* Debug */,
+				359130100000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		359110200000000000000000 /* Build configuration list for PBXNativeTarget "FunctionSpaceTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				359120200000000000000000 /* Debug */,
+				359130200000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		359110300000000000000000 /* Build configuration list for PBXNativeTarget "RelaxNGTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				359120300000000000000000 /* Debug */,
+				359130300000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		359110400000000000000000 /* Build configuration list for PBXNativeTarget "SchematronTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				359120400000000000000000 /* Debug */,
+				359130400000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		359110500000000000000000 /* Build configuration list for PBXNativeTarget "SwiftSyntaxDOMTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				359120500000000000000000 /* Debug */,
+				359130500000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		359110600000000000000000 /* Build configuration list for PBXNativeTarget "XDMGeneratedTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				359120600000000000000000 /* Debug */,
+				359130600000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		359110700000000000000000 /* Build configuration list for PBXNativeTarget "XDMTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				359120700000000000000000 /* Debug */,
+				359130700000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		359110800000000000000000 /* Build configuration list for PBXNativeTarget "XPathTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				359120800000000000000000 /* Debug */,
+				359130800000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		359110900000000000000000 /* Build configuration list for PBXNativeTarget "XQueryParserTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				359120900000000000000000 /* Debug */,
+				359130900000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		359110A00000000000000000 /* Build configuration list for PBXNativeTarget "XSLTTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				359120A00000000000000000 /* Debug */,
+				359130A00000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		359300000000000000000000 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		359310106000000000000000 /* CodeDOM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = CodeDOM;
+		};
+		359310102000000000000000 /* XPath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XPath;
+		};
+		359310101000000000000000 /* XDM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XDM;
+		};
+		359310203000000000000000 /* XSLT */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XSLT;
+		};
+		359310202000000000000000 /* XPath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XPath;
+		};
+		359310201000000000000000 /* XDM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XDM;
+		};
+		359310304000000000000000 /* RelaxNG */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = RelaxNG;
+		};
+		359310302000000000000000 /* XPath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XPath;
+		};
+		359310301000000000000000 /* XDM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XDM;
+		};
+		359310405000000000000000 /* Schematron */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = Schematron;
+		};
+		359310403000000000000000 /* XSLT */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XSLT;
+		};
+		359310402000000000000000 /* XPath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XPath;
+		};
+		359310401000000000000000 /* XDM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XDM;
+		};
+		359310507000000000000000 /* SwiftSyntaxDOM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = SwiftSyntaxDOM;
+		};
+		359310506000000000000000 /* CodeDOM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = CodeDOM;
+		};
+		359310502000000000000000 /* XPath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XPath;
+		};
+		359310501000000000000000 /* XDM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XDM;
+		};
+		359310602000000000000000 /* XPath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XPath;
+		};
+		359310601000000000000000 /* XDM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XDM;
+		};
+		359310701000000000000000 /* XDM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XDM;
+		};
+		359310802000000000000000 /* XPath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XPath;
+		};
+		359310801000000000000000 /* XDM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XDM;
+		};
+		359310803000000000000000 /* XSLT */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XSLT;
+		};
+		359310808000000000000000 /* XQueryParser */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XQueryParser;
+		};
+		359310809000000000000000 /* XQuery */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XQuery;
+		};
+		359310908000000000000000 /* XQueryParser */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XQueryParser;
+		};
+		359310901000000000000000 /* XDM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XDM;
+		};
+		359310A03000000000000000 /* XSLT */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XSLT;
+		};
+		359310A02000000000000000 /* XPath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XPath;
+		};
+		359310A01000000000000000 /* XDM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 359300000000000000000000 /* XCLocalSwiftPackageReference ".." */;
+			productName = XDM;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 359010000000000000000000 /* Project object */;
+}

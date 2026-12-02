@@ -1,0 +1,24 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="diagnostic-role-01" features="2025">
+  <label>diagnostic/@role is diagnostic-reference/@role</label>
+  <reference>src/schematron/deltas.xml#diagnostic-role</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:pattern>
+        <sch:rule context="/">
+          <sch:assert test="false()" diagnostics="d1"/>
+        </sch:rule>
+      </sch:pattern>
+      <sch:diagnostics>
+        <sch:diagnostic id="d1" role="hint">Try again.</sch:diagnostic>
+      </sch:diagnostics>
+    </sch:schema>
+  </schemas>
+  <expectations xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+    <expectation test="//svrl:diagnostic-reference[@diagnostic = 'd1']/@role = 'hint'"/>
+  </expectations>
+</testcase>

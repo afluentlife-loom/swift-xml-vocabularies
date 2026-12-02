@@ -1,0 +1,17 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="group-all-rules-fire-02" features="2025">
+  <label>A later group rule is not shadowed by an earlier one</label>
+  <reference>src/schematron/deltas.xml#group</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:group>
+        <sch:rule context="element"><sch:assert test="true()"/></sch:rule>
+        <sch:rule context="*"><sch:assert test="false()"/></sch:rule>
+      </sch:group>
+    </sch:schema>
+  </schemas>
+</testcase>

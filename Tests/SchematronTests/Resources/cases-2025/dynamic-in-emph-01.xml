@@ -1,0 +1,21 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="dynamic-in-emph-01" features="2025">
+  <label>value-of inside emph is evaluated</label>
+  <reference>src/schematron/deltas.xml#dynamic-in-markup</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:pattern>
+        <sch:rule context="/">
+          <sch:assert test="false()">Found <sch:emph><sch:value-of select="name(*)"/></sch:emph>.</sch:assert>
+        </sch:rule>
+      </sch:pattern>
+    </sch:schema>
+  </schemas>
+  <expectations xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+    <expectation test="contains(//svrl:failed-assert/svrl:text, 'Found element.')"/>
+  </expectations>
+</testcase>

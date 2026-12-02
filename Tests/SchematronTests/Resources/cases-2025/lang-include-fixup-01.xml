@@ -1,0 +1,22 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="lang-include-fixup-01" features="2025">
+  <label>Included content keeps the language of the document it came from</label>
+  <reference>src/schematron/deltas.xml#localization</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+    <secondary filename="library.sch">
+      <schema xmlns="http://purl.oclc.org/dsdl/schematron" xml:lang="de"><pattern><rule id="r1" context="/"><report test="true()">Gefunden.</report></rule></pattern></schema>
+    </secondary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:lang="en">
+      <sch:pattern>
+        <sch:include href="library.sch#r1"/>
+      </sch:pattern>
+    </sch:schema>
+  </schemas>
+  <expectations xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+    <expectation test="//svrl:successful-report/svrl:text/@xml:lang = 'de'"/>
+  </expectations>
+</testcase>

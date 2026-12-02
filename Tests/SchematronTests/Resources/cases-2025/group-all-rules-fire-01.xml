@@ -1,0 +1,22 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="group-all-rules-fire-01" features="2025">
+  <label>In a group every rule whose context matches fires</label>
+  <reference>src/schematron/deltas.xml#group</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:group>
+        <sch:rule context="element"><sch:report test="true()" id="r1"/></sch:rule>
+        <sch:rule context="*"><sch:report test="true()" id="r2"/></sch:rule>
+      </sch:group>
+    </sch:schema>
+  </schemas>
+  <expectations xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+    <expectation test="count(//svrl:successful-report) = 2"/>
+    <expectation test="//svrl:successful-report[@id='r1'] and //svrl:successful-report[@id='r2']"/>
+    <expectation test="exists(//svrl:active-group) and empty(//svrl:active-pattern)"/>
+  </expectations>
+</testcase>

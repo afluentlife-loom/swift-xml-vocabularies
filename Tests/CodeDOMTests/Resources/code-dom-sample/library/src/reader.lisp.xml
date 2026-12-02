@@ -1,0 +1,232 @@
+<file name="reader.lisp" path="src/reader.lisp"><!--;;;; reader.lisp — the scanner: text in, tokens and counts out.-->
+
+<call name="IN-PACKAGE">(<head>in-package</head> <symbol name="TALLY">#:tally</symbol>)</call>
+
+<!--;;; Conditions and state-->
+
+<define-condition name="TALLY-WARNING">(<head>define-condition</head> <symbol name="TALLY-WARNING">tally-warning</symbol> <call name="WARNING">(<head>warning</head>)</call>
+  <list>(<call name="WHERE">(<head>where</head> <keyword name="INITARG">:initarg</keyword> <keyword name="WHERE">:where</keyword> <keyword name="READER">:reader</keyword> <symbol name="TALLY-WARNING-WHERE">tally-warning-where</symbol>)</call>)</list>
+  <call name="REPORT">(<head>:report</head> <lambda operator="lambda">(<head>lambda</head> (<params><symbol name="CONDITION">condition</symbol> <symbol name="STREAM">stream</symbol></params>)
+             <body><call name="FORMAT">(<head>format</head> <symbol name="STREAM">stream</symbol> <string value="tally: odd input at ~A">"tally: odd input at ~A"</string>
+                     <call name="TALLY-WARNING-WHERE">(<head>tally-warning-where</head> <symbol name="CONDITION">condition</symbol>)</call>)</call></body>)</lambda>)</call>
+  <call name="DOCUMENTATION">(<head>:documentation</head> <string value="Signalled for input that is counted, but oddly.">"Signalled for input that is counted, but oddly."</string>)</call>)</define-condition>
+
+<defun name="WARN-AT">(<head>defun</head> warn-at <params>(<symbol name="WHERE">where</symbol>)</params>
+  <docstring value="Signal a TALLY-WARNING for position WHERE and carry on.">"Signal a TALLY-WARNING for position WHERE and carry on."</docstring>
+  <body><call name="WARN">(<head>warn</head> <quote operator="quote">'<symbol name="TALLY-WARNING">tally-warning</symbol></quote> <keyword name="WHERE">:where</keyword> <symbol name="WHERE">where</symbol>)</call></body>)</defun>
+
+<defvar name="*POSITION*">(<head>defvar</head> *position* <integer value="0">0</integer>
+  <docstring value="How far the current scan has read, in characters.">"How far the current scan has read, in characters."</docstring>)</defvar>
+
+<defvar name="*LINE*">(<head>defvar</head> *line* <integer value="1">1</integer>)</defvar>
+
+<defparameter name="*WORD-CONSTITUENTS*">(<head>defparameter</head> *word-constituents* <string value="abcdefghijklmnopqrstuvwxyz'-">"abcdefghijklmnopqrstuvwxyz'-"</string>
+  <docstring value="Characters that continue a word once one has started.">"Characters that continue a word once one has started."</docstring>)</defparameter>
+
+<defconstant name="+TAB-WIDTH+">(<head>defconstant</head> +tab-width+ <integer value="8">8</integer>)</defconstant>
+
+<defstruct name="TOKEN">(<head>defstruct</head> token
+  <slots><slot name="KIND">(<head>kind</head> <keyword name="WORD">:word</keyword> <keyword name="TYPE">:type</keyword> <symbol name="KEYWORD">keyword</symbol>)</slot>
+  <slot name="TEXT">(<head>text</head> <string value="">""</string> <keyword name="TYPE">:type</keyword> <symbol name="STRING">string</symbol>)</slot>
+  <slot name="START">(<head>start</head> <integer value="0">0</integer> <keyword name="TYPE">:type</keyword> <symbol name="FIXNUM">fixnum</symbol>)</slot></slots>)</defstruct>
+
+<defstruct name="SCAN-STATE">(<head>defstruct</head> <options>(<head>scan-state</head> <call name="CONC-NAME">(<head>:conc-name</head> <symbol name="SCAN-">scan-</symbol>)</call>)</options>
+  <slots><slot name="TOKENS">(<head>tokens</head> <quote operator="quote">'<symbol name="NIL">()</symbol></quote>)</slot>
+  <slot name="LINES">(<head>lines</head> <integer value="1">1</integer>)</slot>
+  <slot name="CHARS">(<head>chars</head> <integer value="0">0</integer>)</slot></slots>)</defstruct>
+
+<deftype name="TOKEN-KIND">(<head>deftype</head> <symbol name="TOKEN-KIND">token-kind</symbol> <symbol name="NIL">()</symbol> <quote operator="quote">'<call name="MEMBER">(<head>member</head> <keyword name="WORD">:word</keyword> <keyword name="NUMBER">:number</keyword> <keyword name="PUNCTUATION">:punctuation</keyword> <keyword name="SPACE">:space</keyword>)</call></quote>)</deftype>
+
+<!--;;; Classifying characters-->
+
+<defun name="WORD-CHAR-P">(<head>defun</head> word-char-p <params>(<symbol name="CHAR">char</symbol>)</params>
+  <docstring value="True when CHAR may continue a word.">"True when CHAR may continue a word."</docstring>
+  <body><and operator="and">(<head>and</head> <call name="CHARACTERP">(<head>characterp</head> <symbol name="CHAR">char</symbol>)</call>
+       <or operator="or">(<head>or</head> <call name="ALPHA-CHAR-P">(<head>alpha-char-p</head> <symbol name="CHAR">char</symbol>)</call>
+           <call name="FIND">(<head>find</head> <call name="CHAR-DOWNCASE">(<head>char-downcase</head> <symbol name="CHAR">char</symbol>)</call> <symbol name="*WORD-CONSTITUENTS*">*word-constituents*</symbol>)</call>)</or>)</and></body>)</defun>
+
+<defun name="CHAR-KIND">(<head>defun</head> char-kind <params>(<symbol name="CHAR">char</symbol>)</params>
+  <docstring value="The token kind CHAR starts.">"The token kind CHAR starts."</docstring>
+  <body><case operator="case">(<head>case</head> <keyform><symbol name="CHAR">char</symbol></keyform>
+    <clause key="#\  #\Tab">((#\Space #\Tab) <body><keyword name="SPACE">:space</keyword></body>)</clause>
+    <clause key="#\Newline">(#\Newline <body><keyword name="NEWLINE">:newline</keyword></body>)</clause>
+    <clause key="#\( #\) #\[ #\]">((#\( #\) #\[ #\]) <body><keyword name="BRACKET">:bracket</keyword></body>)</clause>
+    <clause key="#\&quot; #\'">((#\" #\') <body><keyword name="QUOTE">:quote</keyword></body>)</clause>
+    <clause key="#\; #\# #\` #\,">((#\; #\# #\` #\,) <body><keyword name="PUNCTUATION">:punctuation</keyword></body>)</clause>
+    <clause key="otherwise">(<head>otherwise</head> <body><cond operator="cond">(<head>cond</head> <clause>(<test><call name="DIGIT-CHAR-P">(<head>digit-char-p</head> <symbol name="CHAR">char</symbol>)</call></test> <body><keyword name="NUMBER">:number</keyword></body>)</clause>
+                     <clause>(<test><call name="WORD-CHAR-P">(<head>word-char-p</head> <symbol name="CHAR">char</symbol>)</call></test> <body><keyword name="WORD">:word</keyword></body>)</clause>
+                     <clause>(<test><symbol name="T">t</symbol></test> <body><keyword name="PUNCTUATION">:punctuation</keyword></body>)</clause>)</cond></body>)</clause>)</case></body>)</defun>
+
+<defun name="TAB-STOP">(<head>defun</head> tab-stop <params>(<symbol name="COLUMN">column</symbol>)</params>
+  <docstring value="The column a tab at COLUMN moves to.">"The column a tab at COLUMN moves to."</docstring>
+  <body><call name="*">(<head>*</head> <symbol name="+TAB-WIDTH+">+tab-width+</symbol> <call name="1+">(<head>1+</head> <call name="FLOOR">(<head>floor</head> <symbol name="COLUMN">column</symbol> <symbol name="+TAB-WIDTH+">+tab-width+</symbol>)</call>)</call>)</call></body>)</defun>
+
+<defun name="WEIGHT">(<head>defun</head> weight <params>(<symbol name="KIND">kind</symbol>)</params>
+  <docstring value="How much a token of KIND counts towards the total.">"How much a token of KIND counts towards the total."</docstring>
+  <body><ecase operator="ecase">(<head>ecase</head> <keyform><symbol name="KIND">kind</symbol></keyform>
+    <clause key=":WORD">(<head>:word</head> <body><integer value="1">1</integer></body>)</clause>
+    <clause key=":NUMBER :PUNCTUATION">((:number :punctuation) <body><integer value="0">0</integer></body>)</clause>
+    <clause key=":SPACE">(<head>:space</head> <body><integer value="0">0</integer></body>)</clause>)</ecase></body>)</defun>
+
+<defun name="LEVEL-NAME">(<head>defun</head> level-name <params>(<symbol name="LEVEL">level</symbol>)</params>
+  <body><ecase operator="ecase">(<head>ecase</head> <keyform><symbol name="LEVEL">level</symbol></keyform>
+    <clause key="1">(<head>1</head> <body><string value="chapter">"chapter"</string></body>)</clause>
+    <clause key="2">(<head>2</head> <body><string value="section">"section"</string></body>)</clause>
+    <clause key="3">(<head>3</head> <body><string value="paragraph">"paragraph"</string></body>)</clause>)</ecase></body>)</defun>
+
+<!--;;; Scanning-->
+
+<defun name="SCAN">(<head>defun</head> scan <params>(<symbol name="TEXT">text</symbol>)</params>
+  <docstring value="Scan TEXT and return its tokens, in order, as a list.">"Scan TEXT and return its tokens, in order, as a list."</docstring>
+  <body><let operator="let">(<head>let</head> <bindings>(<binding name="STATE">(<head>state</head> <call name="MAKE-SCAN-STATE">(<head>make-scan-state</head>)</call>)</binding>
+        <binding name="START">(<head>start</head> <symbol name="NIL">nil</symbol>)</binding>)</bindings>
+    <body><flet operator="flet">(<head>flet</head> <list>(<call name="FINISH">(<head>finish</head> <call name="END">(<head>end</head>)</call>
+             <when operator="when">(<head>when</head> <symbol name="START">start</symbol>
+               <call name="PUSH">(<head>push</head> <call name="MAKE-TOKEN">(<head>make-token</head> <keyword name="TEXT">:text</keyword> <call name="SUBSEQ">(<head>subseq</head> <symbol name="TEXT">text</symbol> <symbol name="START">start</symbol> <symbol name="END">end</symbol>)</call> <keyword name="START">:start</keyword> <symbol name="START">start</symbol>)</call>
+                     <call name="SCAN-TOKENS">(<head>scan-tokens</head> <symbol name="STATE">state</symbol>)</call>)</call>
+               <call name="SETF">(<head>setf</head> <symbol name="START">start</symbol> <symbol name="NIL">nil</symbol>)</call>)</when>)</call>)</list>
+      <dotimes operator="dotimes">(<head>dotimes</head> <call name="I">(<head>i</head> <call name="LENGTH">(<head>length</head> <symbol name="TEXT">text</symbol>)</call>)</call>
+        <let operator="let">(<head>let</head> <bindings>(<binding name="CHAR">(<head>char</head> <call name="CHAR">(<head>char</head> <symbol name="TEXT">text</symbol> <symbol name="I">i</symbol>)</call>)</binding>)</bindings>
+          <body><call name="INCF">(<head>incf</head> <call name="SCAN-CHARS">(<head>scan-chars</head> <symbol name="STATE">state</symbol>)</call>)</call>
+          <if operator="if">(<head>if</head> <test><call name="WORD-CHAR-P">(<head>word-char-p</head> <symbol name="CHAR">char</symbol>)</call></test>
+              <then><unless operator="unless">(<head>unless</head> <symbol name="START">start</symbol> <call name="SETF">(<head>setf</head> <symbol name="START">start</symbol> <symbol name="I">i</symbol>)</call>)</unless></then>
+              <else><call name="FINISH">(<head>finish</head> <symbol name="I">i</symbol>)</call></else>)</if>
+          <when operator="when">(<head>when</head> <call name="CHAR=">(<head>char=</head> <symbol name="CHAR">char</symbol> <character value="&#10;">#\Newline</character>)</call>
+            <call name="INCF">(<head>incf</head> <call name="SCAN-LINES">(<head>scan-lines</head> <symbol name="STATE">state</symbol>)</call>)</call>)</when></body>)</let>)</dotimes>
+      <call name="FINISH">(<head>finish</head> <call name="LENGTH">(<head>length</head> <symbol name="TEXT">text</symbol>)</call>)</call>)</flet>
+    <call name="NREVERSE">(<head>nreverse</head> <call name="SCAN-TOKENS">(<head>scan-tokens</head> <symbol name="STATE">state</symbol>)</call>)</call></body>)</let></body>)</defun>
+
+<defun name="SCAN-LINES-OF">(<head>defun</head> scan-lines-of <params>(<symbol name="STREAM">stream</symbol>)</params>
+  <docstring value="Every line of STREAM, as a list of strings.">"Every line of STREAM, as a list of strings."</docstring>
+  <body><loop operator="loop">(<head>loop</head> <symbol name="FOR">for</symbol> <symbol name="LINE">line</symbol> <symbol name="=">=</symbol> <call name="READ-LINE">(<head>read-line</head> <symbol name="STREAM">stream</symbol> <symbol name="NIL">nil</symbol>)</call>
+        <symbol name="WHILE">while</symbol> <symbol name="LINE">line</symbol>
+        <symbol name="COLLECT">collect</symbol> <symbol name="LINE">line</symbol>)</loop></body>)</defun>
+
+<defun name="SPLIT-KEY">(<head>defun</head> split-key <params>(<symbol name="STRING">string</symbol>)</params>
+  <docstring value="A key of the form NAME=VALUE as two values; VALUE is NIL without `='.">"A key of the form NAME=VALUE as two values; VALUE is NIL without `='."</docstring>
+  <body><let operator="let">(<head>let</head> <bindings>(<binding name="AT">(<head>at</head> <call name="POSITION">(<head>position</head> <character value="=">#\=</character> <symbol name="STRING">string</symbol>)</call>)</binding>)</bindings>
+    <body><if operator="if">(<head>if</head> <test><symbol name="AT">at</symbol></test>
+        <then><call name="VALUES">(<head>values</head> <call name="SUBSEQ">(<head>subseq</head> <symbol name="STRING">string</symbol> <integer value="0">0</integer> <symbol name="AT">at</symbol>)</call> <call name="SUBSEQ">(<head>subseq</head> <symbol name="STRING">string</symbol> <call name="1+">(<head>1+</head> <symbol name="AT">at</symbol>)</call>)</call>)</call></then>
+        <else><call name="VALUES">(<head>values</head> <symbol name="STRING">string</symbol> <symbol name="NIL">nil</symbol>)</call></else>)</if></body>)</let></body>)</defun>
+
+<defun name="READ-SETTINGS">(<head>defun</head> read-settings <params>(<symbol name="LINES">lines</symbol>)</params>
+  <docstring value="An alist of the NAME=VALUE lines among LINES.">"An alist of the NAME=VALUE lines among LINES."</docstring>
+  <body><let operator="let">(<head>let</head> <bindings>(<binding name="SETTINGS">(<head>settings</head> <quote operator="quote">'<symbol name="NIL">()</symbol></quote>)</binding>)</bindings>
+    <body><dolist operator="dolist">(<head>dolist</head> <call name="LINE">(<head>line</head> <symbol name="LINES">lines</symbol> <call name="NREVERSE">(<head>nreverse</head> <symbol name="SETTINGS">settings</symbol>)</call>)</call>
+      <multiple-value-bind operator="multiple-value-bind">(<head>multiple-value-bind</head> <call name="NAME">(<head>name</head> <symbol name="VALUE">value</symbol>)</call> <call name="SPLIT-KEY">(<head>split-key</head> <symbol name="LINE">line</symbol>)</call>
+        <when operator="when">(<head>when</head> <symbol name="VALUE">value</symbol>
+          <call name="PUSH">(<head>push</head> <call name="CONS">(<head>cons</head> <symbol name="NAME">name</symbol> <symbol name="VALUE">value</symbol>)</call> <symbol name="SETTINGS">settings</symbol>)</call>)</when>)</multiple-value-bind>)</dolist></body>)</let></body>)</defun>
+
+<defun name="SPAN-LENGTH">(<head>defun</head> span-length <params>(<symbol name="SPAN">span</symbol>)</params>
+  <body><destructuring-bind operator="destructuring-bind">(<head>destructuring-bind</head> <list>(<symbol name="START">start</symbol> . <symbol name="END">end</symbol>)</list> <symbol name="SPAN">span</symbol>
+    <call name="-">(<head>-</head> <symbol name="END">end</symbol> <symbol name="START">start</symbol>)</call>)</destructuring-bind></body>)</defun>
+
+<defun name="COUNT-WORDS">(<head>defun</head> count-words <params>(<symbol name="TEXT">text</symbol>)</params>
+  <docstring value="How many words TEXT holds.">"How many words TEXT holds."</docstring>
+  <body><labels operator="labels">(<head>labels</head> <list>(<call name="WALK">(<head>walk</head> <call name="TOKENS">(<head>tokens</head> <symbol name="N">n</symbol>)</call>
+             <if operator="if">(<head>if</head> <test><call name="NULL">(<head>null</head> <symbol name="TOKENS">tokens</symbol>)</call></test>
+                 <then><symbol name="N">n</symbol></then>
+                 <else><call name="WALK">(<head>walk</head> <call name="REST">(<head>rest</head> <symbol name="TOKENS">tokens</symbol>)</call>
+                       <call name="+">(<head>+</head> <symbol name="N">n</symbol> <call name="WEIGHT">(<head>weight</head> <call name="TOKEN-KIND">(<head>token-kind</head> <call name="FIRST">(<head>first</head> <symbol name="TOKENS">tokens</symbol>)</call>)</call>)</call>)</call>)</call></else>)</if>)</call>)</list>
+    <call name="WALK">(<head>walk</head> <call name="SCAN">(<head>scan</head> <symbol name="TEXT">text</symbol>)</call> <integer value="0">0</integer>)</call>)</labels></body>)</defun>
+
+<defun name="WIDEST">(<head>defun</head> widest <params>(<symbol name="LINES">lines</symbol>)</params>
+  <docstring value="The length of the longest of LINES, with tabs expanded.">"The length of the longest of LINES, with tabs expanded."</docstring>
+  <body><do-star operator="do*">(<head>do*</head> <list>(<call name="REST">(<head>rest</head> <symbol name="LINES">lines</symbol> <call name="CDR">(<head>cdr</head> <symbol name="REST">rest</symbol>)</call>)</call>
+        <call name="BEST">(<head>best</head> <integer value="0">0</integer> <call name="MAX">(<head>max</head> <symbol name="BEST">best</symbol> <call name="EXPANDED-LENGTH">(<head>expanded-length</head> <call name="CAR">(<head>car</head> <symbol name="REST">rest</symbol>)</call>)</call>)</call>)</call>)</list>
+       <list>(<call name="NULL">(<head>null</head> <call name="CDR">(<head>cdr</head> <symbol name="REST">rest</symbol>)</call>)</call> <symbol name="BEST">best</symbol>)</list>)</do-star></body>)</defun>
+
+<defun name="EXPANDED-LENGTH">(<head>defun</head> expanded-length <params>(<symbol name="LINE">line</symbol>)</params>
+  <body><let-star operator="let*">(<head>let*</head> <bindings>(<binding name="COLUMN">(<head>column</head> <integer value="0">0</integer>)</binding>)</bindings>
+    <body><loop operator="loop">(<head>loop</head> <symbol name="FOR">for</symbol> <symbol name="CHAR">char</symbol> <symbol name="ACROSS">across</symbol> <or operator="or">(<head>or</head> <symbol name="LINE">line</symbol> <string value="">""</string>)</or>
+          <symbol name="DO">do</symbol> <call name="SETF">(<head>setf</head> <symbol name="COLUMN">column</symbol> <if operator="if">(<head>if</head> <test><call name="CHAR=">(<head>char=</head> <symbol name="CHAR">char</symbol> <character value="&#9;">#\Tab</character>)</call></test> <then><call name="TAB-STOP">(<head>tab-stop</head> <symbol name="COLUMN">column</symbol>)</call></then> <else><call name="1+">(<head>1+</head> <symbol name="COLUMN">column</symbol>)</call></else>)</if>)</call>)</loop>
+    <symbol name="COLUMN">column</symbol></body>)</let-star></body>)</defun>
+
+<defun name="READ-FILE-TEXT">(<head>defun</head> read-file-text <params>(<symbol name="PATH">path</symbol>)</params>
+  <docstring value="The whole of the file at PATH as a string, or NIL when it is missing.">"The whole of the file at PATH as a string, or NIL when it is missing."</docstring>
+  <body><handler-case operator="handler-case">(<head>handler-case</head>
+      <call name="WITH-OPEN-FILE">(<head>with-open-file</head> <call name="IN">(<head>in</head> <symbol name="PATH">path</symbol> <keyword name="EXTERNAL-FORMAT">:external-format</keyword> <keyword name="UTF-8">:utf-8</keyword>)</call>
+        <let operator="let">(<head>let</head> <bindings>(<binding name="TEXT">(<head>text</head> <call name="MAKE-STRING">(<head>make-string</head> <call name="FILE-LENGTH">(<head>file-length</head> <symbol name="IN">in</symbol>)</call>)</call>)</binding>)</bindings>
+          <body><call name="SUBSEQ">(<head>subseq</head> <symbol name="TEXT">text</symbol> <integer value="0">0</integer> <call name="READ-SEQUENCE">(<head>read-sequence</head> <symbol name="TEXT">text</symbol> <symbol name="IN">in</symbol>)</call>)</call></body>)</let>)</call>
+    <call name="FILE-ERROR">(<head>file-error</head> <symbol name="NIL">()</symbol> <symbol name="NIL">nil</symbol>)</call>)</handler-case></body>)</defun>
+
+<defun name="SCAN-FILE">(<head>defun</head> scan-file <params>(<symbol name="PATH">path</symbol>)</params>
+  <docstring value="Scan the file at PATH; a missing file scans as empty text.">"Scan the file at PATH; a missing file scans as empty text."</docstring>
+  <body><let operator="let">(<head>let</head> <bindings>(<binding name="STREAM">(<head>stream</head> <call name="OPEN">(<head>open</head> <symbol name="PATH">path</symbol> <keyword name="IF-DOES-NOT-EXIST">:if-does-not-exist</keyword> <symbol name="NIL">nil</symbol>)</call>)</binding>)</bindings>
+    <body><unwind-protect operator="unwind-protect">(<head>unwind-protect</head>
+         <if operator="if">(<head>if</head> <test><symbol name="STREAM">stream</symbol></test> <then><call name="SCAN-LINES-OF">(<head>scan-lines-of</head> <symbol name="STREAM">stream</symbol>)</call></then> <else><quote operator="quote">'<symbol name="NIL">()</symbol></quote></else>)</if>
+      <when operator="when">(<head>when</head> <symbol name="STREAM">stream</symbol> <call name="CLOSE">(<head>close</head> <symbol name="STREAM">stream</symbol>)</call>)</when>)</unwind-protect></body>)</let></body>)</defun>
+
+<!--;;; Describing values — one method per kind of thing-->
+
+<defgeneric name="DESCRIBE-VALUE">(<head>defgeneric</head> describe-value <params>(<symbol name="VALUE">value</symbol>)</params>
+  <call name="DOCUMENTATION">(<head>:documentation</head> <string value="A one-line description of VALUE for a report.">"A one-line description of VALUE for a report."</string>)</call>)</defgeneric>
+
+<defmethod name="DESCRIBE-VALUE">(<head>defmethod</head> describe-value <params>(<call name="VALUE">(<head>value</head> <symbol name="CONS">cons</symbol>)</call>)</params>
+  <body><call name="FORMAT">(<head>format</head> <symbol name="NIL">nil</symbol> <string value="a list of ~D">"a list of ~D"</string> <call name="LENGTH">(<head>length</head> <symbol name="VALUE">value</symbol>)</call>)</call></body>)</defmethod>
+
+<defmethod name="DESCRIBE-VALUE">(<head>defmethod</head> describe-value <params>(<call name="VALUE">(<head>value</head> <symbol name="SYMBOL">symbol</symbol>)</call>)</params>
+  <body><call name="FORMAT">(<head>format</head> <symbol name="NIL">nil</symbol> <string value="the symbol ~A">"the symbol ~A"</string> <symbol name="VALUE">value</symbol>)</call></body>)</defmethod>
+
+<defmethod name="DESCRIBE-VALUE">(<head>defmethod</head> describe-value <params>(<call name="VALUE">(<head>value</head> <symbol name="NUMBER">number</symbol>)</call>)</params>
+  <body><call name="FORMAT">(<head>format</head> <symbol name="NIL">nil</symbol> <string value="the number ~A">"the number ~A"</string> <symbol name="VALUE">value</symbol>)</call></body>)</defmethod>
+
+<defmethod name="DESCRIBE-VALUE">(<head>defmethod</head> describe-value <params>(<call name="VALUE">(<head>value</head> <symbol name="STRING">string</symbol>)</call>)</params>
+  <body><call name="FORMAT">(<head>format</head> <symbol name="NIL">nil</symbol> <string value="a string of ~D characters">"a string of ~D characters"</string> <call name="LENGTH">(<head>length</head> <symbol name="VALUE">value</symbol>)</call>)</call></body>)</defmethod>
+
+<defmethod name="DESCRIBE-VALUE">(<head>defmethod</head> describe-value <params>(<call name="VALUE">(<head>value</head> <symbol name="CHARACTER">character</symbol>)</call>)</params>
+  <body><call name="FORMAT">(<head>format</head> <symbol name="NIL">nil</symbol> <string value="the character ~S">"the character ~S"</string> <symbol name="VALUE">value</symbol>)</call></body>)</defmethod>
+
+<defmethod name="DESCRIBE-VALUE">(<head>defmethod</head> describe-value <params>(<call name="VALUE">(<head>value</head> <symbol name="TOKEN">token</symbol>)</call>)</params>
+  <body><call name="FORMAT">(<head>format</head> <symbol name="NIL">nil</symbol> <string value="a ~(~A~) token">"a ~(~A~) token"</string> <call name="TOKEN-KIND">(<head>token-kind</head> <symbol name="VALUE">value</symbol>)</call>)</call></body>)</defmethod>
+
+<defmethod name="DESCRIBE-VALUE">(<head>defmethod</head> describe-value <params>(<call name="VALUE">(<head>value</head> <symbol name="T">t</symbol>)</call>)</params>
+  <body><string value="something else">"something else"</string></body>)</defmethod>
+
+<defmethod name="DESCRIBE-VALUE" qualifiers="AROUND">(<head>defmethod</head> describe-value :around <params>(<call name="VALUE">(<head>value</head> <symbol name="SCAN-STATE">scan-state</symbol>)</call>)</params>
+  <body><call name="FORMAT">(<head>format</head> <symbol name="NIL">nil</symbol> <string value="a scan of ~D lines">"a scan of ~D lines"</string> <call name="SCAN-LINES">(<head>scan-lines</head> <symbol name="VALUE">value</symbol>)</call>)</call></body>)</defmethod>
+
+<defun name="TYPE-LABEL">(<head>defun</head> type-label <params>(<symbol name="VALUE">value</symbol>)</params>
+  <body><typecase operator="typecase">(<head>typecase</head> <keyform><symbol name="VALUE">value</symbol></keyform>
+    <clause key="CHARACTER">(<head>character</head> <body><string value="character">"character"</string></body>)</clause>
+    <clause key="FLOAT">(<head>float</head> <body><string value="float">"float"</string></body>)</clause>
+    <clause key="RATIO">(<head>ratio</head> <body><string value="ratio">"ratio"</string></body>)</clause>
+    <clause key="NUMBER">(<head>number</head> <body><string value="number">"number"</string></body>)</clause>
+    <clause key="STRING">(<head>string</head> <body><string value="string">"string"</string></body>)</clause>
+    <clause key="SYMBOL">(<head>symbol</head> <body><string value="symbol">"symbol"</string></body>)</clause>
+    <clause key="otherwise">(<head>t</head> <body><string value="other">"other"</string></body>)</clause>)</typecase></body>)</defun>
+
+<defun name="ORIGIN-LABEL">(<head>defun</head> origin-label <params>(<symbol name="KIND">kind</symbol>)</params>
+  <docstring value="Where a component of KIND comes from, in a build plan.">"Where a component of KIND comes from, in a build plan."</docstring>
+  <body><case operator="case">(<head>case</head> <keyform><symbol name="KIND">kind</symbol></keyform>
+    <clause key="ASDF:CL-SOURCE-FILE">(<head>asdf:cl-source-file</head> <body><string value="source">"source"</string></body>)</clause>
+    <clause key="ASDF:MODULE">(<head>asdf:module</head> <body><string value="module">"module"</string></body>)</clause>
+    <clause key="UIOP::TEMPORARY">(<head>uiop::temporary</head> <body><string value="scratch">"scratch"</string></body>)</clause>
+    <clause key="otherwise">(<head>otherwise</head> <body><string value="other">"other"</string></body>)</clause>)</case></body>)</defun>
+
+<defun name="REPORT-LINE">(<head>defun</head> report-line <params>(<symbol name="LABEL">label</symbol> <symbol name="COUNT">count</symbol>)</params>
+  <docstring value="One line of a report: LABEL, padded, then COUNT.">"One line of a report: LABEL, padded, then COUNT."</docstring>
+  <body><let operator="let">(<head>let</head> <bindings>(<binding name="WIDTH">(<head>width</head> <integer value="12">12</integer>)</binding>)</bindings>
+    <body><if operator="if">(<head>if</head> <test><call name="&gt;">(<head>&gt;</head> <call name="LENGTH">(<head>length</head> <symbol name="LABEL">label</symbol>)</call> <symbol name="WIDTH">width</symbol>)</call></test>
+        <then><call name="FORMAT">(<head>format</head> <symbol name="NIL">nil</symbol> <string value="~A ~D">"~A ~D"</string> <symbol name="LABEL">label</symbol> <symbol name="COUNT">count</symbol>)</call></then>
+        <else><call name="FORMAT">(<head>format</head> <symbol name="NIL">nil</symbol> <string value="~VA ~D">"~VA ~D"</string> <symbol name="WIDTH">width</symbol> <symbol name="LABEL">label</symbol> <symbol name="COUNT">count</symbol>)</call></else>)</if></body>)</let></body>)</defun>
+
+<defun name="SUMMARISE">(<head>defun</head> summarise <params>(<symbol name="TEXT">text</symbol>)</params>
+  <docstring value="Words, lines and characters of TEXT as a property list.">"Words, lines and characters of TEXT as a property list."</docstring>
+  <body><let operator="let">(<head>let</head> <bindings>(<binding name="TOKENS">(<head>tokens</head> <call name="SCAN">(<head>scan</head> <symbol name="TEXT">text</symbol>)</call>)</binding>)</bindings>
+    <body><call name="LIST">(<head>list</head> <keyword name="WORDS">:words</keyword> <call name="COUNT-IF">(<head>count-if</head> <lambda operator="lambda">(<head>lambda</head> (<params><symbol name="TOKEN">token</symbol></params>) <body><call name="EQ">(<head>eq</head> <call name="TOKEN-KIND">(<head>token-kind</head> <symbol name="TOKEN">token</symbol>)</call> <keyword name="WORD">:word</keyword>)</call></body>)</lambda> <symbol name="TOKENS">tokens</symbol>)</call>
+          <keyword name="LINES">:lines</keyword> <call name="1+">(<head>1+</head> <call name="COUNT">(<head>count</head> <character value="&#10;">#\Newline</character> <symbol name="TEXT">text</symbol>)</call>)</call>
+          <keyword name="CHARS">:chars</keyword> <call name="LENGTH">(<head>length</head> <symbol name="TEXT">text</symbol>)</call>)</call></body>)</let></body>)</defun>
+
+<defun name="SUMMARISE-FILE">(<head>defun</head> summarise-file <params>(<symbol name="PATH">path</symbol>)</params>
+  <docstring value="SUMMARISE the file at PATH; NIL when it cannot be read.">"SUMMARISE the file at PATH; NIL when it cannot be read."</docstring>
+  <body><let operator="let">(<head>let</head> <bindings>(<binding name="TEXT">(<head>text</head> <call name="READ-FILE-TEXT">(<head>read-file-text</head> <symbol name="PATH">path</symbol>)</call>)</binding>)</bindings>
+    <body><when operator="when">(<head>when</head> <symbol name="TEXT">text</symbol> <call name="SUMMARISE">(<head>summarise</head> <symbol name="TEXT">text</symbol>)</call>)</when></body>)</let></body>)</defun>
+
+<defun name="PROCESS-ALL">(<head>defun</head> process-all <params>(<symbol name="PATHS">paths</symbol> <symbol name="&amp;KEY">&amp;key</symbol> <call name="ON-ERROR">(<head>on-error</head> <function-ref operator="function">#'<symbol name="WARN-AT">warn-at</symbol></function-ref>)</call>)</params>
+  <docstring value="Summaries for each of PATHS, warning through ON-ERROR for the unreadable.">"Summaries for each of PATHS, warning through ON-ERROR for the unreadable."</docstring>
+  <body><call name="MAPCAR">(<head>mapcar</head> <lambda operator="lambda">(<head>lambda</head> (<params><symbol name="PATH">path</symbol></params>)
+            <body><or operator="or">(<head>or</head> <call name="SUMMARISE-FILE">(<head>summarise-file</head> <symbol name="PATH">path</symbol>)</call>
+                <progn operator="progn">(<head>progn</head> <call name="FUNCALL">(<head>funcall</head> <symbol name="ON-ERROR">on-error</symbol> <symbol name="PATH">path</symbol>)</call> <symbol name="NIL">nil</symbol>)</progn>)</or></body>)</lambda>
+          <symbol name="PATHS">paths</symbol>)</call></body>)</defun>
+</file>

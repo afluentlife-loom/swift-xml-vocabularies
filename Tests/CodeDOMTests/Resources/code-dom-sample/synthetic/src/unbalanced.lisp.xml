@@ -1,0 +1,7 @@
+<file name="unbalanced.lisp" path="src/unbalanced.lisp"><defun name="BROKEN">(<head>defun</head> broken <params>(<symbol name="X">x</symbol>)</params>
+  <body><call name="LIST">(<head>list</head> <symbol name="X">x</symbol>
+
+<defun name="NEXT">(<head>defun</head><params/> next () <body><integer value="2">2</integer></body>)</defun>
+)</call></body> )</defun> <symbol name="EXTRA">extra</symbol><atom value=")">)</atom>
+<atom value="#">#</atom>
+</file>

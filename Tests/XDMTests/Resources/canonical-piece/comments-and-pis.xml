@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<!-- before -->
+<?pi-before data here ?>
+<d><?pi?><?pi2   spaced data  ?><!----></d>
+<!-- after -->

@@ -1,0 +1,19 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="valid" id="schema-param-01" features="2025">
+  <label>A schema-level param is in scope as a variable</label>
+  <reference>src/schematron/deltas.xml#params</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:param name="limit" value="3"/>
+      <sch:pattern>
+        <sch:rule context="/">
+          <sch:assert test="$limit = 3"/>
+        </sch:rule>
+      </sch:pattern>
+    </sch:schema>
+  </schemas>
+</testcase>

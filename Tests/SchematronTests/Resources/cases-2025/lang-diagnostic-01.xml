@@ -1,0 +1,23 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="lang-diagnostic-01" features="2025">
+  <label>A diagnostic carries its own in-scope language, the assertion its</label>
+  <reference>src/schematron/deltas.xml#localization</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:lang="en">
+      <sch:pattern>
+        <sch:rule context="/"><sch:assert test="false()" diagnostics="d1">Wrong.</sch:assert></sch:rule>
+      </sch:pattern>
+      <sch:diagnostics xml:lang="de">
+        <sch:diagnostic id="d1">Versuchen Sie es erneut.</sch:diagnostic>
+      </sch:diagnostics>
+    </sch:schema>
+  </schemas>
+  <expectations xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+    <expectation test="//svrl:failed-assert/svrl:text/@xml:lang = 'en'"/>
+    <expectation test="//svrl:diagnostic-reference/svrl:text/@xml:lang = 'de'"/>
+  </expectations>
+</testcase>

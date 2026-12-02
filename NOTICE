@@ -1,0 +1,46 @@
+swift-xml-vocabularies
+Copyright (c) 2026 David Hart. Licensed under the MIT License (LICENSE).
+
+This package also carries third-party material. Each item below keeps its
+own licence; the MIT License does not apply to it. Where a licence requires
+its notice to travel with every copy, an app that links the product named
+must carry that notice (licenses/).
+
+Unicode data — Unicode License V3, licenses/Unicode-3.0.txt; in the XPath
+product (and every product built on it: XSLT, XQuery, RelaxNG, Schematron):
+  Sources/XPath/Resources/Unicode/ucd-*.bin   the Unicode Character
+                                              Database's tables, versions
+                                              3.1.0 to 9.0.0, as bundle
+                                              resources
+  Sources/XPath/UnicodeTables_15_1_0.generated.swift
+                                              the Unicode Character
+                                              Database 15.1.0 (UnicodeData,
+                                              CompositionExclusions, Blocks)
+  Sources/XPath/UCATable.generated.swift      the CLDR root collation's
+                                              elements (UCA 16.0.0)
+  Sources/XPath/CLDRRBNF.generated.swift      CLDR 48 rule-based number
+                                              formats, plural rules and
+                                              number symbols
+
+WHATWG — the HTML Standard's named character references,
+  Sources/XPath/HTML5CharacterReferences.generated.swift: (c) WHATWG, BSD
+  3-Clause License, its notice in the file.
+
+W3C — error-code descriptions in Sources/XDM/SpecCodes.generated.swift and
+  quotations in comments and docs/ are from W3C Recommendations: W3C
+  Document License, https://www.w3.org/copyright/document-license/.
+
+Tests only (not in any product):
+  Tests/RelaxNGTests/Resources/spectest.xml, compacttest.xml — James Clark's
+    RELAX NG test suites from jing-trang: BSD licence, COPYING.jing-trang
+    beside them.
+  the Schematron conformance suite's cases — David Maus's suite: MIT
+    licence.
+  Tests/XPathTests/Resources/*.json, Tests/qt4-*.json and the case names in
+    Tests/FunctionSpaceTests/Resources/equivalence-baseline.tsv — exported
+    from the W3C QT3 test suite and the QT4 Community Group's qt4tests:
+    under the licence each suite is published with.
+
+Swift packages this package depends on (fetched by SwiftPM, not bundled):
+swift-syntax (Apache-2.0 with the Runtime Library Exception) for the
+SwiftSyntaxDOM product, and swift-heddle (MIT).

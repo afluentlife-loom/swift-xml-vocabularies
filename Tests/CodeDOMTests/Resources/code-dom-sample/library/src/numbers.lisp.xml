@@ -1,0 +1,83 @@
+<file name="numbers.lisp" path="src/numbers.lisp"><!--;;;; numbers.lisp — constants and tables, written in every syntax the-->
+<!--;;;; reader has for them.-->
+
+<call name="IN-PACKAGE">(<head>in-package</head> <symbol name="TALLY">#:tally</symbol>)</call>
+
+<!--#|
+  The tables below are data, not logic. Each is written the way a
+  person would write it, so this file reads every literal syntax:
+  #| nested block comments |# included.
+|#-->
+
+<!--;;; Numbers, in every radix-->
+
+<defparameter name="*LIMITS*">(<head>defparameter</head> *limits*
+  <call name="LIST">(<head>list</head> <integer value="0">0</integer> <integer value="-1">-1</integer> <integer value="42">+42</integer> <integer value="7">007</integer> <integer value="1">1.</integer> <integer value="123456789012345678901234567890">123456789012345678901234567890</integer>
+        <ratio value="3/4">3/4</ratio> <ratio value="-3/4">-6/8</ratio> <integer value="2">4/2</integer>
+        <float value="1.5">1.5</float> <float value="-0.25">-0.25</float> <float value="0.5">.5</float> <float value="6.02e23">6.02e23</float> <float value="1.0e7">1e7</float> <float value="1.0d0">1.0d0</float> <float value="0.0025">2.5f-3</float> <float value="1.0">1.0s0</float> <float value="1.0d0">1.0l0</float>
+        <integer value="11">#b1011</integer> <integer value="-5">#B-101</integer> <integer value="511">#o777</integer> <integer value="15">#O17</integer> <integer value="31">#x1F</integer> <integer value="255">#XfF</integer> <integer value="5">#3r12</integer> <integer value="1295">#36rZZ</integer> <ratio value="1/3">#2r1/11</ratio>)</call>
+  <docstring value="A list of numbers that exercises each reader syntax.">"A list of numbers that exercises each reader syntax."</docstring>)</defparameter>
+
+<defconstant name="+READ-TIME-WIDTH+">(<head>defconstant</head> +read-time-width+ <read-eval>#.<call name="*">(<head>*</head> <integer value="8">8</integer> <integer value="10">10</integer>)</call></read-eval>
+  <docstring value="Computed when the file is read, never by the code DOM.">"Computed when the file is read, never by the code DOM."</docstring>)</defconstant>
+
+<defparameter name="*RADIXES*">(<head>defparameter</head> *radixes* <vector>#(<integer value="2">2</integer> <integer value="8">8</integer> <integer value="10">10</integer> <integer value="16">16</integer> <integer value="36">36</integer>)</vector>)</defparameter>
+
+<defparameter name="*MATRIX*">(<head>defparameter</head> *matrix* <atom value="#2A((1 0) (0 1))">#2A((1 0) (0 1))</atom>)</defparameter>
+
+<defparameter name="*BITS*">(<head>defparameter</head> *bits* <atom value="#*10110">#*10110</atom>)</defparameter>
+
+<defparameter name="*COMPLEX*">(<head>defparameter</head> *complex* <atom value="#C(1 -2)">#C(1 -2)</atom>)</defparameter>
+
+<defparameter name="*HOME*">(<head>defparameter</head> *home* <atom value="#P&quot;/tmp/tally/&quot;">#P"/tmp/tally/"</atom>)</defparameter>
+
+<!--;;; Characters and strings-->
+
+<defparameter name="*SEPARATORS*">(<head>defparameter</head> *separators*
+  <call name="LIST">(<head>list</head> <character value=" ">#\Space</character> <character value="&#9;">#\Tab</character> <character value="&#10;">#\Newline</character> <character value="&#13;">#\Return</character> <character value="&#xC;">#\Page</character> <character value="&#x8;">#\Backspace</character> <character value="">#\Rubout</character>
+        <character value="&#x0;">#\Nul</character> <character value="&#x1B;">#\Esc</character> <character value="a">#\a</character> <character value="A">#\A</character> <character value="(">#\(</character> <character value=")">#\)</character> <character value=";">#\;</character> <character value="&quot;">#\"</character> <character value="\">#\\</character> <character value="|">#\|</character> <character value="#">#\#</character>
+        <character value="A">#\U+41</character> <character value="é">#\LATIN_SMALL_LETTER_E_WITH_ACUTE</character> <character value="é">#\é</character>)</call>
+  <docstring value="Every character that ends a word.">"Every character that ends a word."</docstring>)</defparameter>
+
+<defparameter name="*QUOTING*">(<head>defparameter</head> *quoting*
+  <call name="LIST">(<head>list</head> <string value="plain">"plain"</string>
+        <string value="with &quot;quotes&quot; inside">"with \"quotes\" inside"</string>
+        <string value="a backslash \ and an escaped a letter">"a backslash \\ and an escaped \a letter"</string>
+        <string value="two&#10;lines">"two
+lines"</string>
+        <string value="">""</string>)</call>
+  <docstring value="Strings whose escapes the reader removes.">"Strings whose escapes the reader removes."</docstring>)</defparameter>
+
+<defun name="BANNER">(<head>defun</head> banner <params>(<symbol name="TITLE">title</symbol>)</params>
+  <docstring value="TITLE between two rules of `=' — the backquote here is text.">"TITLE between two rules of `=' — the backquote here is text."</docstring>
+  <body><call name="FORMAT">(<head>format</head> <symbol name="NIL">nil</symbol> <string value="~&amp;~V,,,'=A~%~A~%~V,,,'=A~%">"~&amp;~V,,,'=A~%~A~%~V,,,'=A~%"</string>
+          <call name="LENGTH">(<head>length</head> <symbol name="TITLE">title</symbol>)</call> <string value="">""</string> <symbol name="TITLE">title</symbol> <call name="LENGTH">(<head>length</head> <symbol name="TITLE">title</symbol>)</call> <string value="">""</string>)</call></body>)</defun>
+
+<!--;;; Symbols written with bars and escapes-->
+
+<defparameter name="*ODD-NAMES*">(<head>defparameter</head> *odd-names*
+  <call name="LIST">(<head>list</head> <quote operator="quote">'<symbol name="Mixed Case">|Mixed Case|</symbol></quote> <quote operator="quote">'<symbol name="with space">|with space|</symbol></quote> <quote operator="quote">'<symbol name="BACK SLASH">back\ slash</symbol></quote> <quote operator="quote">'<symbol name="internal one" package="TALLY">tally::|internal one|</symbol></quote>
+        <keyword name="Keyword Bar">:|Keyword Bar|</keyword> <quote operator="quote">'<symbol name="UNINTERNED">#:uninterned</symbol></quote> <quote operator="quote">'<symbol name="">||</symbol></quote> <quote operator="quote">'<symbol name="A(B">a\(b</symbol></quote>)</call>)</defparameter>
+
+<!--;;; Feature expressions-->
+
+<defparameter name="*LINE-ENDING*">(<head>defparameter</head> *line-ending*
+  <feature expression="(or windows win32)" polarity="+">#+(or windows win32) <call name="FORMAT">(<head>format</head> <symbol name="NIL">nil</symbol> <string value="~C~C">"~C~C"</string> <character value="&#13;">#\Return</character> <character value="&#10;">#\Linefeed</character>)</call></feature>
+  #-(or windows win32) (string #\Newline))</defparameter>
+
+<defun name="NATIVE-WIDTH">(<head>defun</head><params/> native-width ()
+  <body><feature expression="(and sbcl 64-bit)" polarity="+">#+(and sbcl 64-bit) <integer value="64">64</integer></feature>
+  <feature expression="(and sbcl (not 64-bit))" polarity="+">#+(and sbcl (not 64-bit)) <integer value="32">32</integer></feature>
+  <feature expression="sbcl" polarity="-">#-sbcl <symbol name="MOST-POSITIVE-FIXNUM">most-positive-fixnum</symbol></feature></body>)</defun>
+
+<feature expression="(not tally-no-docs)" polarity="+">#+(not tally-no-docs)
+<defparameter name="*DOCUMENTED*">(<head>defparameter</head> *documented* <symbol name="T">t</symbol>)</defparameter></feature>
+
+<!--;;; Read-time references-->
+
+<defparameter name="*CYCLE*">(<head>defparameter</head> *cycle* <quote operator="quote">'#1=<list>(<symbol name="A">a</symbol> <symbol name="B">b</symbol> . <atom value="#1#">#1#</atom>)</list></quote>)</defparameter>
+
+<defparameter name="*SHARED*">(<head>defparameter</head> *shared* <quote operator="quote">'<list>(#2=<call name="X">(<head>x</head>)</call> <atom value="#2#">#2#</atom>)</list></quote>)</defparameter>
+
+<defparameter name="*STRUCTURE*">(<head>defparameter</head> *structure* <quote operator="quote">'<atom value="#S(token :kind :word :text &quot;w&quot; :start 0)">#S(token :kind :word :text "w" :start 0)</atom></quote>)</defparameter>
+</file>

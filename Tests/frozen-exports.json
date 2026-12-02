@@ -1,0 +1,619 @@
+{
+ "format": "frozen-exports",
+ "version": 1,
+ "note": "plan-0042 S1 (David, 2026-10-29): the committed exports and the supplements this port carries are FROZEN. FrozenExportTests fails, naming the file and both digests, when a file's SHA-256, its own corpus digest, or the SHA-256 of the export a supplement was derived from differs from what is pinned here. Do not update a pin to make the test pass: a change is the start of a more general enquiry (what moved in the CL engine or the corpus, and what every port carrying the file must do). plan-0046 S3 (David's #7, plan-0042 Q4): the CL-derived oracle files are frozen too — a directory by every file in it (\"tree\", none added, none missing; \"sha256\" the digest of its shasum listing), and each pinned to the source digest of the script in this repository that wrote it (\"generated-by\"). plan-0065 S6: Tests/export-manifest.json is the CL export's own manifest, vendored; a row's \"export-path\" names the manifest row it was copied from, and FrozenExportTests holds the two digests equal. plan-0071 S1: re-pinned to the export at 9c85c9a3 (cl plan-0067); no row carries a patch: every carried file is its manifest row's, byte for byte. plan-0082 S1: re-pinned to the export at c5cd2e62 (cl plan-0080); 13 of the 19 carried rows and the manifest moved, the other six are the same bytes. plan-0094 S1: re-pinned to the export at 750c870b (cl plans 0083-0089); 14 of the 19 carried rows, the manifest and xquery-sample.json's derived-from moved, the other five carried rows are the same bytes; no row carries a patch. plan-0094 S2: Sources/XPath/FunctionSignatures40.generated.swift frozen (David, plan-0082 Q2): its generator pinned, and the draft it was written from named by export path (\"derived-from-export\"), which the manifest must carry at that digest; the 750c870b export does not carry it yet (FrozenExportTests.awaitingExport, cl-export-fo40-spec.patch). plan-0100 S1: re-pinned to the export at 9ab8fc91 (cl plan-0096: the XQuery stamp peeled, the map and array rows, the F&O 4.0 draft and CL's 4.0 index; cl plans 0090-0097); 14 of the 19 carried rows, the manifest and xquery-sample.json (c5cd2e62's sample again) moved, the other five carried rows are the same bytes; no row carries a patch; the export carries the draft, so FunctionSignatures40's derived-from-export row is held to the manifest's by path (awaitingExport gone). plan-0109 S1: re-pinned to the export at 61e3b4b6 (cl plan-0105, emitter version 4: prefixed signature keys, the 4.0 index in five namespaces, left-out keys carried, a kind test's name kept); 12 of the 19 carried rows and the manifest moved, every verdict-bearing row the same bytes; no row carries a patch. plan-0109 S3: the export's FunctionSignaturesFO40.generated.swift carried (cl plan-0096 Q4 decided by measure: Functions40.declared40 and the 4.0 door read it), a 20th carried row. cl plan-0218 S2 (David's decision 331, cl plan-0215 R1): re-pinned to the export at f6b127b7 (cl plans 0149, 0154, 0180, 0182, 0208, 0209), emitter version 5: 17 of the carried rows and the manifest moved, every one byte for byte, no row carries a patch; the FunctionTable and both signature files in one commit, since byID is positional by function id. cl plan-0249 S2 (David's decision 409): re-pinned to the export at f685a747 (cl plans 0227, 0231, 0237, 0242 among the 147 commits since b256e6c4): the four version-3 exports their header's \"environment-variables\" (cl plan-0231), qt4-universe 26 rows fewer (cl plan-0227's bookings), the spec codes + XQST0012 (cl plan-0242), the other tables and grammars their revision; every carried file byte for byte, no row carries a patch. cl plan-0320 S2 (David's decision 513): re-pinned to the export at 798983a4 (cl main 79f6537f and the plan-0320 record): qt3-xquery-cases.json its header's \"environment-variables\" (cl plan-0307) and one row's IR (cl plan-0246), qt4-universe and qt4-xpath-oracle HELD at f685a747 (named in FrozenExportTests.awaitingExport: cl plan-0228's qt4tests 69636709 traps this kernel and moves 60 rows of the 4.0 oracle; cl plan-0320 R4), the tables and grammars their revision, xquery-sample.json rerun; every carried file byte for byte, no row carries a patch. cl plan-0333 S2 (David's decision 530, cl plan-0320 R4): re-pinned to the export at 6552562a (cl main 0e6333c0 and the plan-0333 record): qt4-universe and qt4-xpath-oracle carried at last (the qt4tests pin 69636709, cl plan-0228; qt4-universe 32,654 names), their awaitingExport lines removed, now that fn:insert-before, array:subarray and fn:slice no longer trap at the Int64 bounds; FunctionSignaturesFO40 fn:update#3's $actions and FunctionSignatures40 regenerated over the 11 November 2026 draft (cl plan-0306); the other tables and grammars their revision; the qt3 files the same bytes; every carried file byte for byte, no row carries a patch.",
+ "files": [
+  {
+   "path": "Tests/export-manifest.json",
+   "kind": "manifest",
+   "sha256": "89d8f7ef96f65d42f247d5bc3d3477405a850caa8a150f72b4202b9c38588878",
+   "bytes": 12299,
+   "produced-by": "cl-xml-vocabularies f6b127b7 (cl plan-0218 S2; 90033b82 at plan-0115 S1, 61e3b4b6 at plan-0109 S1, 9ab8fc91 at plan-0100 S1, 750c870b at plan-0094 S1, c5cd2e62 at plan-0082 S1, 9c85c9a3 at plan-0071 S1), tools/export-manifest.lisp WRITE-EXPORT-MANIFEST at the end of EXPORT-ALL (cl plan-0054 S4; its header one member to a line, cl plan-0067): every file that run wrote, with its SHA-256, bytes and kind, the engine f6b127b7, \"dirty\":false. Vendored byte for byte; every row here with an \"export-path\" is held to the manifest's row of that path (plan-0065 S6, Rust plan-0049 P1, R-S1) (plan-0071 S1); cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: its 36 rows; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: its 36 rows (was 73c298b6…, cl b256e6c4); cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: its 36 rows (was 67f048fa…, cl f685a747); cl plan-0675 (decision 1148; cl plan-0664 S4, R4; cl plan-0662 R1): three rows re-pinned in place, each the cl 515dc3fd manifest's row byte for byte (its \"engine-revision\" 515dc3fd, emitter-sha256 3a81b1b3…): qt3-universe.json, qt3-xpath-oracle.json and qt4-universe.json; the engine line and every other row as at 6552562a (was 1d5adb0d…)"
+  },
+  {
+   "path": "Tests/XPathTests/Resources/qt3-cases.json",
+   "kind": "export",
+   "sha256": "eee0c3b6a0e31207cb560f288aee8a52f674319853588fd034eabb2ec4c67471",
+   "bytes": 2268068,
+   "corpus": "qt3tests-83993587711d",
+   "produced-by": "cl-xml-vocabularies fe8d5646, tools/emit-qt3-cases.lisp EXPORT-ALL (export-manifest.json, \"dirty\":false; the orchestrator's export for the ports' re-pin, byte for byte cl plan-0054's aca7dc2d export) (plan-0065 S2); plan-0071 S1: cl-xml-vocabularies 9c85c9a3's EXPORT-ALL, byte for byte, its header one member to a line (cl plan-0067, the format version unchanged), the parsed value equal; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the header gains \"environment-variables\" (cl plan-0231, decision 375); every row the same; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the same bytes",
+   "export-path": "qt3-cases.json"
+  },
+  {
+   "path": "Tests/XPathTests/Resources/qt3-regex-cases.json",
+   "kind": "export",
+   "sha256": "9dc69973948111c78fdfd872877f8ae376f2360738fef21548540ce7aedfcf4c",
+   "bytes": 1410489,
+   "corpus": "qt3tests-83993587711d",
+   "produced-by": "cl-xml-vocabularies fe8d5646, tools/emit-qt3-cases.lisp EXPORT-ALL (export-manifest.json, \"dirty\":false; the orchestrator's export for the ports' re-pin, byte for byte cl plan-0054's aca7dc2d export) (plan-0065 S2); plan-0071 S1: cl-xml-vocabularies 9c85c9a3's EXPORT-ALL, byte for byte, its header one member to a line (cl plan-0067, the format version unchanged), the parsed value equal; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the header gains \"environment-variables\" (cl plan-0231, decision 375); every row the same; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the same bytes",
+   "export-path": "qt3-regex-cases.json"
+  },
+  {
+   "path": "Tests/XPathTests/Resources/qt3-universe.json",
+   "kind": "export",
+   "sha256": "ff14210b11aab88c8fc387d69098d2e78920921697b7a2c0d15201fc3cfdbcd5",
+   "bytes": 15917299,
+   "corpus": "qt3tests-83993587711d",
+   "produced-by": "cl-xml-vocabularies fe8d5646, tools/emit-qt3-cases.lisp EXPORT-ALL (export-manifest.json, \"dirty\":false; the orchestrator's export for the ports' re-pin, byte for byte cl plan-0054's aca7dc2d export) (plan-0065 S2); plan-0071 S1: cl-xml-vocabularies 9c85c9a3's EXPORT-ALL, byte for byte, its header one member to a line (cl plan-0067, the format version unchanged), the parsed value equal; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: 22,503: + default-language-006 (cl plan-0154: the QT3 driver sets a case's default language; the catalog's fr-CA dependency is not in the export, cl plan-0215 R2), the header and the documents equal, no case changed; cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: 22,503 -> 22,509: + Lookup-025, -046, -123, -146, UnaryLookup-025, -046 (cl plan-0222: src/parser reads `?()', so the XPath route passes them and they leave the XQuery file); 13 rows gain dependencies' \"default-language\" (default-language-006 fr-CA, twelve format-integer en) and 371 rows of XQuery-only sets \"static-namespaces\" (cl plan-0220, decisions 334, 344); the header, environments and documents equal; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the header gains \"environment-variables\" {QTTEST 42, QTTEST2 other, QTTESTEMPTY \"\"} (cl plan-0231, decision 375); every row, environment and document the same; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the same bytes; cl plan-0675 (decision 1148; cl plan-0664 S4, R4; cl plan-0662 R1): cl EXPORT-ALL at cl 515dc3fd (cl plan-0664 S4's export, and cl plan-0675's own cold run of it, byte for byte): fn-transform-27's exclusion reason names no host (+19 bytes in the header's \"excluded\"), and 22,509 -> 22,511: + fn/unparsed-text fn-unparsed-text-054 (cl plan-0597, decision 1007), + prod/TreatExpr K-SeqExprTreat-13 (cl plan-0361, decision 591); both pass here (was 19ff24bb…)",
+   "export-path": "qt3-universe.json"
+  },
+  {
+   "path": "Tests/XPathTests/Resources/qt3-xquery-cases.json",
+   "kind": "export",
+   "sha256": "33d4f2358facbda41bcf1d0b9193416f5a201338cbc7eb9be45f883ef9887c18",
+   "bytes": 21135614,
+   "corpus": "qt3tests-83993587711d",
+   "produced-by": "cl-xml-vocabularies 80a8ffa3, tools/emit-qt3-cases.lisp EXPORT-ALL (byte for byte the 0e735710 export plan-0038 used); byte for byte the fe8d5646 export's (plan-0065 S2); plan-0071 S1: cl-xml-vocabularies 9c85c9a3's EXPORT-ALL, byte for byte, its header one member to a line (cl plan-0067, the format version unchanged), the parsed value equal; plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte: the same 7,896 cases, 1,438 of them re-written by cl plan-0088 S3 (the main module's IR stamped (:prolog-namespaces …), which MODULE-JSON-FIELDS does not peel: \"ir\" is the stamp, written generically, and the members under it are no longer split out; 837 rows lose \"prolog\", 39 settings under the stamp, two \"reads\"), documents 501 -> 498 (the three app/UseCaseR31 JSON files UseCaseR31-028's reads named); plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte (cl plan-0096: the stamp peeled and the reads walk mended): the same 7,896 cases, c5cd2e62's rows but for the \"reads\" of Serialization-json-59 to -63, documents 501 -> 506 (ser/json/data001-005.json); cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: 7,896 -> 7,890: - the six Lookup / UnaryLookup cases (cl plan-0222), no row changed; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the same bytes; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the header gains \"environment-variables\" {QTTEST 42, QTTEST2 other, QTTESTEMPTY \"\"} (cl plan-0307, decision 475), read by the XQuery run through the bridge (cl plan-0249's read; XQueryEnvironmentVariablesTests); XML10-5ed-Included-char-1-new's \"ir\" static-error XPST0003 (cl plan-0246; this port's reader reads it as an element, booked in ParityTests); 7,890 rows",
+   "export-path": "qt3-xquery-cases.json"
+  },
+  {
+   "path": "Tests/XQueryParserTests/Resources/qt3-xpath-oracle.json",
+   "kind": "export",
+   "sha256": "854661ad80bfa691ca522209676d7aab82b33d64a70def1473495bbc89c97a8e",
+   "bytes": 10527112,
+   "derived-from": [
+    {
+     "path": "Tests/XPathTests/Resources/qt3-universe.json",
+     "sha256": "ff14210b11aab88c8fc387d69098d2e78920921697b7a2c0d15201fc3cfdbcd5"
+    }
+   ],
+   "produced-by": "cl-xml-vocabularies fe8d5646, tools/emit-qt3-cases.lisp EXPORT-ALL (export-manifest.json, \"dirty\":false; the orchestrator's export for the ports' re-pin, byte for byte cl plan-0054's aca7dc2d export); the universe read by the CL XPath mode (plan-0035) (plan-0065 S2); plan-0071 S1: cl-xml-vocabularies 9c85c9a3's EXPORT-ALL, byte for byte, its header one member to a line (cl plan-0067, the format version unchanged), the parsed value equal; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: 22,503: + default-language-006, its parity header with it; cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: + the six Lookup / UnaryLookup rows, its parity line 22,509 / 22,508 (MapConstructor-025 alone differs, as before); cl plan-0234 S2: derived from the b256e6c4 qt3-universe.json by the same EXPORT-ALL (WRITE-ORACLE); cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the same bytes; derived from the f685a747 qt3-universe.json by the same EXPORT-ALL (WRITE-ORACLE); cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the same bytes; cl plan-0675 (decision 1148; cl plan-0664 S4, R4; cl plan-0662 R1): cl EXPORT-ALL at cl 515dc3fd: the parity line and the universe's two new cases' rows (22,511 cases, 22,510 the same; MapConstructor-025 the one difference, as before) (was c18ed707…)",
+   "export-path": "qt3-xpath-oracle.json"
+  },
+  {
+   "path": "Tests/XQueryParserTests/Resources/qt4-xpath-oracle.json",
+   "kind": "export",
+   "sha256": "00a2e70b3173d2a89b1511c20cb668eccb6fc23ba9f8157aaa33e8941c3d6306",
+   "bytes": 34170114,
+   "corpus": "qt4tests-696367099f24",
+   "produced-by": "cl-xml-vocabularies fe8d5646, tools/emit-qt3-cases.lisp EXPORT-ALL (EXPORT-QT4-ORACLE): the qt4tests XPath-route case bodies, \"ir\" by the reader's XPath 4.0 mode (XQ::PARSE-XPATH-40), \"parser\" by src/parser under 4.0, and each case's \"namespaces\" and \"xquery-only\" (cl plan-0054 S6, Q5: what plan-0046 S5's qt4-static-contexts.json supplied, equal for all 31,460 cases); corpus qt4tests c459fa05, digest 574f44925b119d11de1b4bbcfa77e0d00250fc9b15b3ae7083019116151059ad (plan-0065 S2); plan-0071 S1: cl-xml-vocabularies 9c85c9a3's EXPORT-ALL, byte for byte, its header one member to a line (cl plan-0067, the format version unchanged), the parsed value equal; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: 31,461: + default-language-006, its parity header with it; cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the six Lookup / UnaryLookup rows read by src/parser now (cl plan-0222), its parity parser-reads 30,716 -> 30,722, refused-by-parser 316 -> 310; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the same bytes; cl plan-0320 S2: HELD at f685a747 (FrozenExportTests.awaitingExport names it): 798983a4's file is the qt4tests pin 69636709 (cl plan-0228), whose 2,202 new cases trap this kernel (fn-insert-before-008, Int.min as the position: the test process dies, signal 5) and whose oracle this port's XPath 4.0 mode reads 60 rows of otherwise than the CL reader (but with, the item axis, JAxes-335 and -336, fn-format-number-limits-007's least subnormal); the re-pin to that corpus is cl plan-0320 R4",
+   "export-path": "qt4-xpath-oracle.json"
+  },
+  {
+   "path": "Tests/qt4-universe.json",
+   "kind": "export",
+   "sha256": "a6d70e95d622794de69723f4514d11d5084c710b25910ce0ad5a950652af94bb",
+   "bytes": 24965472,
+   "corpus": "qt4tests-696367099f24",
+   "produced-by": "cl-xml-vocabularies fe8d5646, tools/emit-qt3-cases.lisp EXPORT-ALL (EXPORT-QT4-UNIVERSE, cl plan-0054 S6, Q6: EXPORT-CASES inside CALL-WITH-QT4-CORPUS, subset \"qt4-universe\"): every applicable qt4tests case the CL engine passes on the XPath route that needs no schema, fn-transform-27 excluded by name, 30,376; COMMITTED and required (plan-0065 S2; plan-0046 S6's fb194c25 at 98ae45c8 held 30,298, cl plan-0054 F4); plan-0071 S1: cl-xml-vocabularies 9c85c9a3's EXPORT-ALL, byte for byte, its header one member to a line (cl plan-0067, the format version unchanged), the parsed value equal; plan-0082 S1: cl-xml-vocabularies c5cd2e62's EXPORT-ALL, byte for byte (cl plan-0080, the drafts of 28 October 2026): 30,367, the header equal, no case changed, and the nine the engine no longer passes, booked against the 28 October draft (cl plan-0080 S3), absent: char-305, char-306, fn-collection-1, fn-uri-collection-1, parse-csv-914, -915, -916, -917, -919; plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte (cl plans 0085 and 0089): 30,345, the header and the documents equal, no case changed, and the 22 the engine no longer passes, booked in cl test/qt4-gate.sexp, absent: eighteen by cl plan-0085 S3 (a function item made from a built-in carries F&O 4.0's declared types: Keywords-fn-base-uri-1, -collection-1, -document-uri-1, -element-with-id-1, -id-1, -idref-1, -lang-1, -local-name-1, -name-1, -namespace-uri-1, -nilled-1, -node-name-1, -uri-collection-1, -xml-to-json-1, instanceof122, instanceof123, instanceof402, instanceof403) and four by cl plan-0089 S4 (substantive disjointness at function coercion: every-37, some-37, fn-filter-405, fn-regex-032); plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte (cl plan-0091): 30,341, the header and the documents equal, no case changed, and four the engine no longer passes, booked against the 28 October record model in cl test/qt4-gate.sexp, absent: Lookup-451, RecordType-001a, RecordType-011, let-map-025; plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte (cl plan-0107): 30,338, the header and the documents equal, no case changed, and three the engine no longer passes, booked against the draft in cl test/qt4-gate.sexp (+FUNCTION-COERCION-DISJOINT-BOOKINGS+: fn:replace's choice-typed $replacement read at the 4.0 door, a substantively disjoint callback refused, FOTY0013; cl docs/xslt-40-draft-errata.md item 18), absent: fn-replace-117, fn-replace-270, fo-test-fn-replace-011; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: 30,334: + default-language-006, and five the engine no longer passes absent (the JNode model, cl plan-0166 / plan-0186): fn-has-children-047, fn-jkey-010, fn-jvalue-009, JAxes-304, JAxes-314; the header and the documents equal, no case changed; cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: 30,334 -> 30,340: + the six Lookup / UnaryLookup cases (cl plan-0222); 13 rows gain \"default-language\", 3 \"static-namespaces\" (cl plan-0220); cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: 30,340 -> 30,314: the header gains \"environment-variables\" (cl plan-0231, decision 375), and the 26 cases cl plan-0227 booked in qt4-gate (the XML 1.1 repertoire under 4.0) are gone; no row changed; cl plan-0320 S2: HELD at f685a747 (FrozenExportTests.awaitingExport names it): 798983a4's file is the qt4tests pin 69636709 (cl plan-0228), whose 2,202 new cases trap this kernel (fn-insert-before-008, Int.min as the position: the test process dies, signal 5) and whose oracle this port's XPath 4.0 mode reads 60 rows of otherwise than the CL reader (but with, the item axis, JAxes-335 and -336, fn-format-number-limits-007's least subnormal); the re-pin to that corpus is cl plan-0320 R4; cl plan-0675 (decision 1148; cl plan-0664 S4, R4; cl plan-0662 R1): cl EXPORT-ALL at cl 515dc3fd: the reason as qt3-universe.json's; 32,654 -> 32,699 cases, every one CL passes: the 19 that left qt4-outside-universe.json and 26 more (prod/CoerceExpr coerce-001 … -017, cl plan-0329; fn-build-uri-020, -023, cl plan-0337; PathExpr-30, cl plan-0363; fo-test-fn-scan-003, scan-007, scan-008, PathExpr-J-022, deep-equal-40-items-equal-006, K-SeqExprTreat-13, cl plan-0361), and 62 rows' \"ir\" alone (cl plan-0366: a for binding's \"over\"); 12 of the 45 pass here, no other row's verdict moved (pass 30,627 -> 30,639; cl plan-0675 F3) (was 0c46cdc2…, cl 6552562a)",
+   "export-path": "qt4-universe.json"
+  },
+  {
+   "path": "Tests/qt3-outside-universe.json",
+   "kind": "export",
+   "sha256": "d263f48412c261309d6931e317798990430db94b113d882d240197115a5f7e9a",
+   "bytes": 10274,
+   "corpus": "qt3tests-83993587711d",
+   "produced-by": "NEW (plan-0153, cl plan-0374 S2, decision 620): cl-xml-vocabularies 9069d3a3's EXPORT-ALL (play/m5-prt, not landed; \"dirty\":false), byte for byte: EXPORT-CASES :OUTSIDE, subset \"outside-universe\" — every applicable QT3 case the CL XPath route judges and does not pass, needing no schema, each with CL's verdict as \"cl\": 2 cases. Pinned by its own digest; the vendored manifest (cl 6552562a) is not re-vendored here, as the Rust port pins its grammars (Rust plans 0180, 0183): that export's other 33 rows all moved, at least by their engine revision, and re-vendoring them to an unlanded revision is the landing's re-pin (cl plan-0374 R1); cl plan-0675 (decision 1148; cl plan-0664 S4, R4; cl plan-0662 R1): cl EXPORT-ALL at cl 515dc3fd: fn-transform-27's exclusion reason names no host (+19 bytes, the header's \"excluded\"), its two cases the same (was 18f0df3b…, cl 9069d3a3)"
+  },
+  {
+   "path": "Tests/qt4-outside-universe.json",
+   "kind": "export",
+   "sha256": "2fbc796864e786af8d022249305a99182a7ea52d8b4cc30d47dad60d2eeffa55",
+   "bytes": 177325,
+   "corpus": "qt4tests-696367099f24",
+   "produced-by": "NEW (plan-0153, cl plan-0374 S2, decision 620): cl-xml-vocabularies 9069d3a3's EXPORT-ALL (play/m5-prt, not landed; \"dirty\":false), byte for byte: EXPORT-QT4-UNIVERSE :OUTSIDE, subset \"qt4-outside-universe\" — every applicable qt4tests case the CL XPath route judges and does not pass, needing no schema, each with CL's verdict as \"cl\": 157 cases. Pinned by its own digest, the manifest not re-vendored (as for qt3-outside-universe.json); cl plan-0675 (decision 1148; cl plan-0664 S4, R4; cl plan-0662 R1): cl EXPORT-ALL at cl 515dc3fd: the reason as qt3-outside-universe.json's, and 157 -> 138 cases: the 19 that left each CL passes now (cl plans 0421, 0429, 0468, 0503, 0542), in qt4-universe.json; the 138 the same rows (was 2b909e9c…, cl 9069d3a3)"
+  },
+  {
+   "path": "tools/xquery-grammar/xquery-update-grammar.json",
+   "kind": "export",
+   "sha256": "4a2551376ef06c5c3cbf6088d33431fbf812b2c6ce1df3aef9c4c6b7508c372c",
+   "bytes": 7666,
+   "produced-by": "NEW (cl plan-0490, decisions 790, 791): cl-xml-vocabularies EMIT-XQUF (tools/emit-xquery-grammar.lisp) at 8ae02873, cl plan-0489's committed copy docs/investigations/plan-0489/xquery-update-grammar.json byte for byte (not yet in an EXPORT-ALL manifest this port vendors): the XQuery Update Facility 3.0's grammar delta, format xquery-grammar-extension version 1; GrammarGenerator.merge merges it into xquery-grammar-31.json for Grammar31.generated.swift"
+  },
+  {
+   "path": "tools/xquery-grammar/xquery-grammar-31.json",
+   "kind": "export",
+   "sha256": "f3a2bbea2171f22ccba6945449927c4f35700bf0bd8bd84a9589af7a27268d5d",
+   "bytes": 120096,
+   "produced-by": "cl-xml-vocabularies fe8d5646, tools/emit-xquery-grammar.lisp, written by EXPORT-ALL (export-manifest.json): the rules as at plan-0036 / plan-0046, the header naming \"engine-revision\" fe8d5646 (cl plan-0054 S3; so the file moves with every CL commit, F3) (plan-0065 S3); plan-0071 S1: cl-xml-vocabularies 9c85c9a3's EXPORT-ALL, byte for byte, its header one member to a line (cl plan-0067, the format version unchanged), the parsed value equal but for \"engine-revision\" 9c85c9a3; plan-0082 S1: cl-xml-vocabularies c5cd2e62's EXPORT-ALL, byte for byte (cl plan-0080, the drafts of 28 October 2026); plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte, the parsed value equal but for \"engine-revision\" 750c870b; plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte, the parsed value equal but for \"engine-revision\" 9ab8fc91; plan-0109 S1: cl-xml-vocabularies 61e3b4b6's EXPORT-ALL, byte for byte, the parsed value equal but for \"engine-revision\" 61e3b4b6; plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte, the parsed value equal but for \"engine-revision\" 90033b82; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: the parsed value equal but for \"engine-revision\" f6b127b7; cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the engine revision alone",
+   "export-path": "xquery-grammar-31.json"
+  },
+  {
+   "path": "tools/xquery-grammar/xquery-grammar-xpath-31.json",
+   "kind": "export",
+   "sha256": "56d29088b0716347773bf7cc17b72eda301fe047790110ba9a3362c15e80d25b",
+   "bytes": 76311,
+   "produced-by": "cl-xml-vocabularies fe8d5646, tools/emit-xquery-grammar.lisp, written by EXPORT-ALL (export-manifest.json): the rules as at plan-0036 / plan-0046, the header naming \"engine-revision\" fe8d5646 (cl plan-0054 S3; so the file moves with every CL commit, F3) (plan-0065 S3); plan-0071 S1: cl-xml-vocabularies 9c85c9a3's EXPORT-ALL, byte for byte, its header one member to a line (cl plan-0067, the format version unchanged), the parsed value equal but for \"engine-revision\" 9c85c9a3; plan-0082 S1: cl-xml-vocabularies c5cd2e62's EXPORT-ALL, byte for byte (cl plan-0080, the drafts of 28 October 2026); plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte, the parsed value equal but for \"engine-revision\" 750c870b; plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte, the parsed value equal but for \"engine-revision\" 9ab8fc91; plan-0109 S1: cl-xml-vocabularies 61e3b4b6's EXPORT-ALL, byte for byte, the parsed value equal but for \"engine-revision\" 61e3b4b6; plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte, the parsed value equal but for \"engine-revision\" 90033b82; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: the parsed value equal but for \"engine-revision\" f6b127b7; cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the engine revision alone",
+   "export-path": "xquery-grammar-xpath-31.json"
+  },
+  {
+   "path": "tools/xquery-grammar/xquery-grammar-xpath-40.json",
+   "kind": "export",
+   "sha256": "f9ab3f40405661a29a41eb108dd1a9b3190216a340a5ad30f6188910d7e4c1ac",
+   "bytes": 44845,
+   "produced-by": "cl-xml-vocabularies fe8d5646, tools/emit-xquery-grammar.lisp, written by EXPORT-ALL (export-manifest.json): the rules as at plan-0036 / plan-0046, the header naming \"engine-revision\" fe8d5646 (cl plan-0054 S3; so the file moves with every CL commit, F3); its \"adopted-xpath\" (ForExpr, LetExpr, QuantifiedExpr, XPath) read by the XPath 4.0 mode (plan-0065 S3); plan-0071 S1: cl-xml-vocabularies 9c85c9a3's EXPORT-ALL, byte for byte, its header one member to a line (cl plan-0067, the format version unchanged), the parsed value equal but for \"engine-revision\" 9c85c9a3; plan-0082 S1: cl-xml-vocabularies c5cd2e62's EXPORT-ALL, byte for byte (cl plan-0080, the drafts of 28 October 2026); plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte, the parsed value equal but for \"engine-revision\" 750c870b; plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte, the parsed value equal but for \"engine-revision\" 9ab8fc91; plan-0109 S1: cl-xml-vocabularies 61e3b4b6's EXPORT-ALL, byte for byte, the parsed value equal but for \"engine-revision\" 61e3b4b6; plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte, the parsed value equal but for \"engine-revision\" 90033b82; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: the parsed value equal but for \"engine-revision\" f6b127b7 and \"adopted\" + ButWithExpr, IntersectExceptExpr (cl plan-0209 S2); cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the engine revision alone",
+   "export-path": "xquery-grammar-xpath-40.json"
+  },
+  {
+   "path": "Sources/XDM/SpecCodes.generated.swift",
+   "kind": "generated",
+   "sha256": "0d474eeea5ca5081e46fec8e947ba457c702ffa30afd9f47c352a7499bad6310",
+   "bytes": 150537,
+   "export-path": "generated/swift/XDM/SpecCodes.generated.swift",
+   "produced-by": "cl-xml-vocabularies 9c85c9a3, tools/emit-swift.lisp EMIT-ALL inside EXPORT-ALL (emitter version 2), byte for byte (plan-0071 S1; plan-0065 S4); plan-0082 S1: cl-xml-vocabularies c5cd2e62's EXPORT-ALL, byte for byte (cl plan-0080, the drafts of 28 October 2026); plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte: the banner's engine revision only; plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (2 -> 3) only; plan-0109 S1: cl-xml-vocabularies 61e3b4b6's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (3 -> 4) only; plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: the banner, and CXSR0002's text widened and CXSR0003 added (cl plan-0208); cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: + XQST0012 (cl plan-0242) and the engine revision; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the engine revision alone"
+  },
+  {
+   "path": "Sources/XDMGenerated/ArgConventions.generated.swift",
+   "kind": "generated",
+   "sha256": "bbd93de02c580d7497b6cca19b31d38bfa6a1bca9c1b3277793d9d4e7ff8a145",
+   "bytes": 11601,
+   "export-path": "generated/swift/XDMGenerated/ArgConventions.generated.swift",
+   "produced-by": "cl-xml-vocabularies 9c85c9a3, tools/emit-swift.lisp EMIT-ALL inside EXPORT-ALL (emitter version 2), byte for byte (plan-0071 S1; plan-0065 S4); plan-0082 S1: cl-xml-vocabularies c5cd2e62's EXPORT-ALL, byte for byte (cl plan-0080, the drafts of 28 October 2026); plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte: the banner, and fn:element-to-map-plan's convention .node -> .itemStar (cl plan-0088 S8); plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (2 -> 3) only; plan-0109 S1: cl-xml-vocabularies 61e3b4b6's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (3 -> 4) only; plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: the banner (emitter version 4 -> 5), and csv-to-arrays, jposition, subsequence-where gone (cl plan-0182, plan-0180: retired); cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the engine revision alone"
+  },
+  {
+   "path": "Sources/XDMGenerated/AtomicTypes.generated.swift",
+   "kind": "generated",
+   "sha256": "f7ed96728acea621251a4146b0361df2e7dce8789ce4dbf7145809041e1559eb",
+   "bytes": 5044,
+   "export-path": "generated/swift/XDMGenerated/AtomicTypes.generated.swift",
+   "produced-by": "cl-xml-vocabularies 9c85c9a3, tools/emit-swift.lisp EMIT-ALL inside EXPORT-ALL (emitter version 2), byte for byte (plan-0071 S1; plan-0065 S4); plan-0082 S1: cl-xml-vocabularies c5cd2e62's EXPORT-ALL, byte for byte (cl plan-0080, the drafts of 28 October 2026); plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte: the banner's engine revision only; plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (2 -> 3) only; plan-0109 S1: cl-xml-vocabularies 61e3b4b6's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (3 -> 4) only; plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the engine revision alone"
+  },
+  {
+   "path": "Sources/XDMGenerated/CastMatrix.generated.swift",
+   "kind": "generated",
+   "sha256": "e1ba708d2be524ff21bcf62e9d910412cbcc3a7e2753fae1e21a0e506a951870",
+   "bytes": 4989,
+   "export-path": "generated/swift/XDMGenerated/CastMatrix.generated.swift",
+   "produced-by": "cl-xml-vocabularies 9c85c9a3, tools/emit-swift.lisp EMIT-ALL inside EXPORT-ALL (emitter version 2), byte for byte (plan-0071 S1; plan-0065 S4); plan-0082 S1: cl-xml-vocabularies c5cd2e62's EXPORT-ALL, byte for byte (cl plan-0080, the drafts of 28 October 2026); plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte: the banner's engine revision only; plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (2 -> 3) only; plan-0109 S1: cl-xml-vocabularies 61e3b4b6's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (3 -> 4) only; plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the engine revision alone"
+  },
+  {
+   "path": "Sources/XDMGenerated/CollationCapabilities.generated.swift",
+   "kind": "generated",
+   "sha256": "47be0d4b77384f5912ba55074a562f3555eb8c3446bc7cc05c2f735c507f5630",
+   "bytes": 1314,
+   "export-path": "generated/swift/XDMGenerated/CollationCapabilities.generated.swift",
+   "produced-by": "cl-xml-vocabularies 9c85c9a3, tools/emit-swift.lisp EMIT-ALL inside EXPORT-ALL (emitter version 2), byte for byte (plan-0071 S1; plan-0065 S4); plan-0082 S1: cl-xml-vocabularies c5cd2e62's EXPORT-ALL, byte for byte (cl plan-0080, the drafts of 28 October 2026); plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte: the banner's engine revision only; plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (2 -> 3) only; plan-0109 S1: cl-xml-vocabularies 61e3b4b6's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (3 -> 4) only; plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the engine revision alone"
+  },
+  {
+   "path": "Sources/XDMGenerated/FunctionTable.generated.swift",
+   "kind": "generated",
+   "sha256": "18a98e028ca8fa15b4feb4d7eb39c0607b51a2d04197d71b1f38a17a25cb23a2",
+   "bytes": 94067,
+   "export-path": "generated/swift/XDMGenerated/FunctionTable.generated.swift",
+   "produced-by": "cl-xml-vocabularies 9c85c9a3, tools/emit-swift.lisp EMIT-ALL inside EXPORT-ALL (emitter version 2), byte for byte; an empty dictionary printed `[:' (cl plan-0067), so plan-0065's one-character port patch on FunctionTable is gone (plan-0071 S1); plan-0082 S1: cl-xml-vocabularies c5cd2e62's EXPORT-ALL, byte for byte (cl plan-0080, the drafts of 28 October 2026); plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte: the banner, and fn:element-to-map-plan's convention .node -> .itemStar (cl plan-0088 S8); plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (2 -> 3) only; plan-0109 S1: cl-xml-vocabularies 61e3b4b6's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (3 -> 4) only; plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: the banner (emitter version 4 -> 5), and 540 -> 528 rows (csv-to-arrays#1-2, subsequence-where#1-3 retired, cl plan-0182; jposition#0-1, cl plan-0180; in-scope-prefixes#0, parse-xml#0, parse-xml-fragment#0, fn: and array:sort-by#1, arities no static context has, cl plan-0149), so every function id after the first removed moves; carried in one commit with both signature files (byID is positional); cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the engine revision alone"
+  },
+  {
+   "path": "Sources/XDMGenerated/XPathIRVocabulary.generated.swift",
+   "kind": "generated",
+   "sha256": "4458f54fe782895bf7e2431496e0395a757d9a275f420e2e2af3504f3743e4a0",
+   "bytes": 11791,
+   "export-path": "generated/swift/XDMGenerated/XPathIRVocabulary.generated.swift",
+   "produced-by": "cl-xml-vocabularies 9c85c9a3, tools/emit-swift.lisp EMIT-ALL inside EXPORT-ALL (emitter version 2), byte for byte (plan-0071 S1; plan-0065 S4); plan-0082 S1: cl-xml-vocabularies c5cd2e62's EXPORT-ALL, byte for byte (cl plan-0080, the drafts of 28 October 2026); plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte: the banner's engine revision only; plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (2 -> 3) only; plan-0109 S1: cl-xml-vocabularies 61e3b4b6's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (3 -> 4) only; plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: the banner (emitter version 4 -> 5), and two heads: item (the 4.0 axis) and but-with (cl plan-0209 S2); cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the engine revision alone"
+  },
+  {
+   "path": "Sources/XPath/FunctionSignatures.generated.swift",
+   "kind": "generated",
+   "sha256": "20538e029310b97f7dc88c6d2397189313a360f1ea24abc03794099d92fe885c",
+   "bytes": 114027,
+   "export-path": "generated/swift/XPath/FunctionSignatures.generated.swift",
+   "produced-by": "cl-xml-vocabularies 9c85c9a3, tools/emit-swift.lisp EMIT-ALL inside EXPORT-ALL (emitter version 2), byte for byte (plan-0071 S1; plan-0065 S4); plan-0082 S1: cl-xml-vocabularies c5cd2e62's EXPORT-ALL, byte for byte (cl plan-0080, the drafts of 28 October 2026); plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte (cl plan-0087 S3: the table derived from F&O 3.1, the rows naming a map or array left out by EXPORTABLE-SIGNATURE-P): 94 -> 217 keys, byID 93 -> 216 rows of 540; plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte (cl plan-0096 S2, emitter version 3: map and array tests renderable): the ten rows naming a map or array (apply#2, json-doc#2, json-to-xml#2, load-xquery-module#1 and #2, parse-json#2, random-number-generator#0 and #1, transform#1, xml-to-json#2), 217 -> 227 keys, byID 216 -> 226 rows of 540; plan-0109 S1: cl-xml-vocabularies 61e3b4b6's EXPORT-ALL, byte for byte (cl plan-0105, emitter version 4): every key fn:-prefixed (fn:local#arity, the variadic fn:concat), import XDM, analyze-string#2 and #3 .namedNode(.element, fn:analyze-string-result) by key and at byID 61 and 62, and leftOut fn:error#0-3 (none): 227 keys, byID 226 rows of 540, unmoved; plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: emitter version 5 (cl plan-0149 S2): F&O 3.1's fn:error#0-3 carried (.noneType), leftOut empty, byID by the 528-row FunctionTable; cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the engine revision alone"
+  },
+  {
+   "path": "Sources/XPath/FunctionSignaturesFO40.generated.swift",
+   "export-path": "generated/swift/XPath/FunctionSignaturesFO40.generated.swift",
+   "kind": "generated",
+   "sha256": "0133c3f3c31e1bb2f6f4f23b04f0f4b592429594c276abdf0667c351c4d35da5",
+   "bytes": 127451,
+   "produced-by": "cl-xml-vocabularies 61e3b4b6, tools/emit-swift.lisp EMIT-ALL inside EXPORT-ALL (emitter version 4), byte for byte (cl plan-0096 S2b, cl plan-0105: CL's F&O 4.0 signature index, every arity F&O 4.0 declares a fn:, map:, array:, math: or xs: function at, keyed prefix:local#arity: 468 carried, 82 leftOut with their reasons). plan-0109 S3 (cl plan-0096 Q4): carried, and what Functions40.declared40 and the 4.0 door read in place of this port's own reading of FunctionSignatures40 — the 296 fn: rows both read agree, and the qt4 universe moves 0 (plan-0100 S2 measured the 9ab8fc91 file and kept the port's: it lost four qt4 verdicts read either way); plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: emitter version 5 (cl plan-0149 S2): every key carried (.choice, .enumeration, .namedRecord, .gnode, .jnode(root:value:), .mapKeyed), leftOut empty; cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the engine revision alone"
+  },
+  {
+   "path": "Sources/XPath/FunctionSignatures40.generated.swift",
+   "kind": "generated",
+   "sha256": "a5e90c05e527d279ed355459c8c0a7816d4a6e7426dd844bdc54d307bdc6bc20",
+   "bytes": 89369,
+   "generated-by": [
+    {
+     "path": "tools/fo40-signatures.py",
+     "sha256": "71c5f4322a39b4f378fee41f1ba65d3874a90466c6f421affff8470b7d501f09"
+    }
+   ],
+   "derived-from-export": [
+    {
+     "path": "specs/functions-and-operators-40.xml",
+     "sha256": "f9e678460bfd9c1d99e321abaccfe1c37dfe589ddb26ba46cf9109c759ca0bfc"
+    }
+   ],
+   "produced-by": "plan-0094 S2 (David, plan-0082 Q2, 2026-11-05: frozen): tools/fo40-signatures.py --swift over cl-xml-vocabularies specs/functions-and-operators-40.xml, the F&O 4.0 draft of 28 October 2026 (sha256 ba2a0b28…, its banner names it; the same digest at c5cd2e62, where plan-0082 S3 wrote it, and at 750c870b, where regenerating writes these bytes). The draft is no file of the 750c870b export, so \"derived-from-export\" names the path $PLAY/remote-gate/state/host-sx/cl-export-fo40-spec.patch would make it (FrozenExportTests.awaitingExport until then); its catalogue (namespace, name, arity) is held meanwhile to the carried FunctionTable's 4.0 rows (FunctionSignatures40CatalogueTests); plan-0100 S1: the 9ab8fc91 export carries the draft (cl plan-0096 S2b), and the row is held to the manifest's by path; plan-0100 S2 (David, plan-0094 Q2 \"yes and yes\"): the script reads the return type of a prototype with no parameters, a one-row table (<tr class=\"name return-type\">), which it wrote as \"\" for fifteen (math:pi and math:e; fn:true, false, system-properties, available-environment-variables, current-date, current-dateTime, current-time, default-collation, default-language, implicit-timezone, last, position, static-base-uri; the old script over the same draft writes the old bytes, the control); regenerated over the export's specs/functions-and-operators-40.xml, those fifteen lines alone moved; cl plan-0333 S2 (David's decision 530): regenerated over the 6552562a export's specs/functions-and-operators-40.xml, the draft of 11 November 2026 (cl plan-0306, sha256 f9e67846…): fn:update#3's third parameter $replacement item()* := () -> $actions map(enum('value', 'rename', 'replace', 'before', 'after'), item()*) := { 'replace': () }, fn:generate's $step spelled fn( for function(, and the banner; the script unchanged"
+  },
+  {
+   "path": "Sources/XPath/OperatorTable.generated.swift",
+   "kind": "generated",
+   "sha256": "d478d4c82c75d7b389bb01e0ff11066cc47839c6255a003828d0538882338210",
+   "bytes": 5136,
+   "export-path": "generated/swift/XPath/OperatorTable.generated.swift",
+   "produced-by": "cl-xml-vocabularies 9c85c9a3, tools/emit-swift.lisp EMIT-ALL inside EXPORT-ALL (emitter version 2), byte for byte (plan-0071 S1; plan-0065 S4); plan-0082 S1: cl-xml-vocabularies c5cd2e62's EXPORT-ALL, byte for byte (cl plan-0080, the drafts of 28 October 2026); plan-0094 S1: cl-xml-vocabularies 750c870b's EXPORT-ALL, byte for byte: the banner's engine revision only; plan-0100 S1: cl-xml-vocabularies 9ab8fc91's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (2 -> 3) only; plan-0109 S1: cl-xml-vocabularies 61e3b4b6's EXPORT-ALL, byte for byte: the banner's engine revision and emitter version (3 -> 4) only; plan-0115 S1: cl-xml-vocabularies 90033b82's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0218 S2: cl-xml-vocabularies f6b127b7's EXPORT-ALL, byte for byte: the banner's engine revision only; cl plan-0234 S2: cl-xml-vocabularies b256e6c4's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0249 S2: cl-xml-vocabularies f685a747's EXPORT-ALL (\"dirty\":false), byte for byte: the engine revision alone; cl plan-0320 S2: cl-xml-vocabularies 798983a4's EXPORT-ALL (main 79f6537f and the plan-0320 record; \"dirty\":false), byte for byte: the engine revision alone"
+  },
+  {
+   "path": "Tests/XPathTests/Resources/qt3-universe-modules.json",
+   "kind": "supplement",
+   "sha256": "524539d7b8a61d698b5a2451da4f0f43af5bed0c99f74bd10b411ef2f51bd2ca",
+   "bytes": 22620,
+   "corpus": "qt3tests-83993587711d",
+   "derived-from": [
+    {
+     "path": "Tests/XPathTests/Resources/qt3-universe.json",
+     "sha256": "ff14210b11aab88c8fc387d69098d2e78920921697b7a2c0d15201fc3cfdbcd5"
+    }
+   ],
+   "produced-by": "tools/emit-universe-modules.py over the QT3 corpus at the universe's digest (plan-0038 P3; Rust's tool, its file byte for byte); plan-0065 S2: rerun over the fe8d5646 universe (8b36b780) it writes this file byte for byte, as it does over 5a309d52 (the two normalize-unicode cases it swaps name no module); plan-0071 S1: rerun over the 9c85c9a3 export, it writes this file byte for byte; cl plan-0218 S2: rerun over the f6b127b7 universe (the control first: over the 90033b82 universe it writes 524539d7 byte for byte), it writes this file byte for byte; cl plan-0234 S2: rerun over the b256e6c4 qt3-universe.json (the control first: over the pinned one it writes this file byte for byte), it writes this file byte for byte; cl plan-0249 S2: rerun over the f685a747 qt3-universe.json (the control first: over the pinned one it writes this file byte for byte), it writes this file byte for byte; cl plan-0320 S2: its universe the same bytes at 798983a4, so not rerun; cl plan-0675 (decision 1148; cl plan-0664 S4, R4; cl plan-0662 R1): tools/emit-universe-modules.py rerun over the cl 515dc3fd universe writes this file byte for byte (its two new cases declare no module)"
+  },
+  {
+   "path": "Tests/XQueryParserTests/Resources/xquery-sample.json",
+   "kind": "supplement",
+   "sha256": "922d6b4afa22ee9d7059a2cc62ddd78d4bc493aa8b0328bfbabbe85fec9257e4",
+   "bytes": 518301,
+   "corpus": "qt3tests-83993587711d",
+   "derived-from": [
+    {
+     "path": "Tests/XPathTests/Resources/qt3-xquery-cases.json",
+     "sha256": "33d4f2358facbda41bcf1d0b9193416f5a201338cbc7eb9be45f883ef9887c18"
+    }
+   ],
+   "produced-by": "docs/investigations/plan-0036/sample.py over the XQuery export (plan-0036 S3); plan-0071 S1: rerun over the 9c85c9a3 export, it writes this file byte for byte; plan-0094 S1: rerun over the 750c870b export (the control first: over the c5cd2e62 export it writes 9be87e4e byte for byte): 164 rows, 497 features, 20 documents; plan-0100 S1: rerun over the 9ab8fc91 export, it writes c5cd2e62's 9be87e4e byte for byte again: 160 rows, 488 features, 19 documents; cl plan-0234 S2: rerun over the b256e6c4 qt3-xquery-cases.json (the control first: over the pinned one it writes this file byte for byte), it writes this file byte for byte; cl plan-0320 S2: rerun over the 798983a4 qt3-xquery-cases.json (the control first: over the pinned one it writes 9be87e4e byte for byte): 159 rows, 488 features, 19 documents — XML10-5ed-Included-char-1-new (now static-error XPST0003) in, K2-Literals-2 and XML10-5ed-Included-char-1 out"
+  },
+  {
+   "path": "Tests/XSLTTests/Resources/xslt30-cases.json",
+   "kind": "export",
+   "sha256": "1b79c6adf496365f5600100d7f396e7175ea37c7a8cbbcfe14d330bb8a5b8de4",
+   "bytes": 75675877,
+   "corpus": "xslt30-test-6f8fd9e966ae",
+   "optional": true,
+   "produced-by": "cl-xml-vocabularies 9c85c9a3 (cl main-of-record, worktree ex-9c85, clean), tools/emit-xslt30-corpus.lisp in catalogue slices: docs/investigations/plan-0042/emit-batch.lisp unchanged, 10 sets a slice, 4096 MB, unicode-90 (catalogue index 132) cut around and not exported; plan-0042/merge-export.py (plan-0068 S1's recipe; plan-0075 S3, its scripts in the state directory host-sg/c). 4,898 cases, 525 errored in CL, cap 30 per set. Parsed, it is plan-0068's e2b6c3ad export (e67f9b66..., the one plan-0071 S3's release survey ran) but for \"engine\". NOT committed (76 MB): checked when present"
+  },
+  {
+   "path": "Tests/RelaxNGTests/Resources/spectest-oracle.tsv",
+   "kind": "oracle",
+   "sha256": "d606d6bdb98d63ea1d2e3ba983ec5be359701b41ea374bf22f140c553e829f41",
+   "bytes": 22437,
+   "generated-by": [
+    {
+     "path": "tools/relaxng-oracle.sh",
+     "sha256": "35ebd6588de728f3666722bd3d39679ec6dd49c0e0830f37c9ecffe70830411f"
+    },
+    {
+     "path": "tools/relaxng-oracle.lisp",
+     "sha256": "2a41cbad55965bf47e1b0cb315c9219772acbddfa219c22927ef978b2f8e828a"
+    }
+   ],
+   "produced-by": "tools/relaxng-oracle.sh over cl-xml-vocabularies 41df38e0 (the file's header: engine 41df38e0, SBCL 2.6.9), the CL RELAX NG engine's verdicts on spectest.xml (relaxng RN0, d65c48f) (plan-0046 S3)"
+  },
+  {
+   "path": "Tests/RelaxNGTests/Resources/spectest.xml",
+   "kind": "suite",
+   "sha256": "3812289f941d4a1aa8ad0ab0f5e16f85f59d912eec710feb86b6b14a6e942a96",
+   "bytes": 135466,
+   "generated-by": [
+    {
+     "path": "tools/relaxng-oracle.sh",
+     "sha256": "35ebd6588de728f3666722bd3d39679ec6dd49c0e0830f37c9ecffe70830411f"
+    }
+   ],
+   "produced-by": "copied by tools/relaxng-oracle.sh from cl-xml-vocabularies 41df38e0 test/relaxng/ (jing-trang's suite, BSD, COPYING.jing-trang): the input spectest-oracle.tsv was measured on (plan-0046 S3)"
+  },
+  {
+   "path": "Tests/RelaxNGTests/Resources/compacttest-oracle.tsv",
+   "kind": "oracle",
+   "sha256": "2a192445e2e4effd6ab8e80ad3d1260b9611086497ef504956876d9d99f35df8",
+   "bytes": 1487,
+   "generated-by": [
+    {
+     "path": "tools/relaxng-oracle.sh",
+     "sha256": "35ebd6588de728f3666722bd3d39679ec6dd49c0e0830f37c9ecffe70830411f"
+    },
+    {
+     "path": "tools/relaxng-oracle.lisp",
+     "sha256": "2a41cbad55965bf47e1b0cb315c9219772acbddfa219c22927ef978b2f8e828a"
+    }
+   ],
+   "produced-by": "tools/relaxng-oracle.sh over cl-xml-vocabularies 41df38e0 (the file's header: engine 41df38e0, SBCL 2.6.9), the CL RELAX NG engine's verdicts on compacttest.xml (relaxng RN0, d65c48f) (plan-0046 S3)"
+  },
+  {
+   "path": "Tests/RelaxNGTests/Resources/compacttest.xml",
+   "kind": "suite",
+   "sha256": "3d541771f488d6a4efe0c788df98e16f152550d7b06ba081097a5d123d7fbe52",
+   "bytes": 55412,
+   "generated-by": [
+    {
+     "path": "tools/relaxng-oracle.sh",
+     "sha256": "35ebd6588de728f3666722bd3d39679ec6dd49c0e0830f37c9ecffe70830411f"
+    }
+   ],
+   "produced-by": "copied by tools/relaxng-oracle.sh from cl-xml-vocabularies 41df38e0 test/relaxng/ (jing-trang's suite, BSD, COPYING.jing-trang): the input compacttest-oracle.tsv was measured on (plan-0046 S3)"
+  },
+  {
+   "path": "Tests/SchematronTests/Resources/oracle",
+   "kind": "oracle",
+   "sha256": "db135fee62fa43bcbca87736e3554501a4490860c18d7109db4df5b422a7d46d",
+   "files": 3,
+   "tree": [
+    {
+     "path": "cases.tsv",
+     "sha256": "86d60767c9262bbdac520b90ddd5b84fd9a8d05a11fa0e34b03a5cc2d02fe9d5"
+    },
+    {
+     "path": "editions.tsv",
+     "sha256": "1da8c8346999e3d10600e13cbf28e6b3eb01ec8f073f2c3e39cfc577bcd29c1e"
+    },
+    {
+     "path": "findings.tsv",
+     "sha256": "bae2b56ea5f7a001afd23bf9738d3a1cb4b0bd861ebe61b013030fdb2ed02244"
+    }
+   ],
+   "generated-by": [
+    {
+     "path": "tools/schematron-oracle.sh",
+     "sha256": "46241d3d876d3c2ec1c926f28d692bd5674c7abe149064dd114e287a5787b640"
+    },
+    {
+     "path": "tools/schematron-oracle.lisp",
+     "sha256": "de12016864f3999609db3d54dca830e41761e71be9f9d4194b135fa8b588fe2b"
+    }
+   ],
+   "produced-by": "tools/schematron-oracle.sh over cl-xml-vocabularies 41df38e0 (src/schematron, test/schematron at 149a87be; SBCL 2.6.9, each file's header): cases.tsv, findings.tsv, editions.tsv (schematron SC3, ac12ab5) (plan-0046 S3)"
+  },
+  {
+   "path": "Tests/CodeDOMTests/Resources/code-dom-sample",
+   "kind": "oracle",
+   "sha256": "72ee9cdb165ec5dc24dae843fe390da72b73159ca8c690cc64c2edf0fbfac67e",
+   "files": 30,
+   "tree": [
+    {
+     "path": "library/census.tsv",
+     "sha256": "36b520fb0c7a98050eff7137263522795bcf38e98f1a9f55ddd56f21b9a8b422"
+    },
+    {
+     "path": "library/src/numbers.lisp",
+     "sha256": "a7ea295e5521a34dd1d83c54905a8e209bd5681bfa708e99d34466bd5212e54b"
+    },
+    {
+     "path": "library/src/numbers.lisp.xml",
+     "sha256": "31d9641dc0f22a9131f8f38ce85f6956e8f98605f57c9355eec6ba7b70ff1e4d"
+    },
+    {
+     "path": "library/src/package.lisp",
+     "sha256": "30ccad2b4d97a694a0c95b66554292513262b5d36bb79a73ffaeede00ef6220d"
+    },
+    {
+     "path": "library/src/package.lisp.xml",
+     "sha256": "6bc1e4f03e2340ea18e09cdb472fc30417cdd727becc2efb12977c530acaadba"
+    },
+    {
+     "path": "library/src/reader.lisp",
+     "sha256": "1280f591bb5aec900df7b6c5434845db70c069695fd6027b44fbf4b1bd22b5d1"
+    },
+    {
+     "path": "library/src/reader.lisp.xml",
+     "sha256": "25c3fd6b637283a36e3d07c3d35dfa817b870036ab82bd7e905f2ea12370c3b4"
+    },
+    {
+     "path": "library/src/records.lisp",
+     "sha256": "6d33f59fe329c57378e494f3810d42d535496fda80e344fd905c614431b71686"
+    },
+    {
+     "path": "library/src/records.lisp.xml",
+     "sha256": "5c2e9cd1f6d4eb899a998910922a46a55f22bd0e3fcf6d32c5e9f963e25d7da5"
+    },
+    {
+     "path": "library/tally.asd",
+     "sha256": "becbcf57a161d74dbe42db3a7e974451eb011f8e3bbe5853ef7dbe9efadd1f75"
+    },
+    {
+     "path": "library/tally.asd.xml",
+     "sha256": "8280577663cd91dbc357e3cb8e6d421d74f54cc3e258e28e076a48510705f615"
+    },
+    {
+     "path": "library/test/elsewhere.lisp",
+     "sha256": "83a62f0f98ddffe51106a7ac1f0215c3fab2871490569c126b1bbe83d4f8908f"
+    },
+    {
+     "path": "library/test/elsewhere.lisp.xml",
+     "sha256": "8c8a6b0eb4fd462989a85a197da60a23a21b3867dd8a7124c7bfcc3a842293d2"
+    },
+    {
+     "path": "library/test/shapes.lisp",
+     "sha256": "34fd39eac9e6b26c1d53514a0c026fc79080d74d400497148ccc62e49c3c0589"
+    },
+    {
+     "path": "library/test/shapes.lisp.xml",
+     "sha256": "ba414975beb7f1f040882d258d5f671c2a66dc44d1955c404e8f8b6cb1998019"
+    },
+    {
+     "path": "synthetic/census.tsv",
+     "sha256": "c69c1da1440e2ae6883286f8c1fa6b5b070f8c1743d1737d6b0d03a7f2a19100"
+    },
+    {
+     "path": "synthetic/src/constructs.lisp",
+     "sha256": "f9fca3c3e342c03c703da2b921333b75a580a2bb488e31547e7a97de66480592"
+    },
+    {
+     "path": "synthetic/src/constructs.lisp.xml",
+     "sha256": "bab22ab16a9917949f72c190f233fbd68eeadac972529676caada13cd57e9532"
+    },
+    {
+     "path": "synthetic/src/crlf.lisp",
+     "sha256": "a5eb46ac3a6a974ba85ce8caab7ae2cdca65ba50ebeb3e7d57e5484576218441"
+    },
+    {
+     "path": "synthetic/src/crlf.lisp.xml",
+     "sha256": "c64c3633ad7767fcda3380e72242a677575a2780b0f356a9e6e6286011b8384d"
+    },
+    {
+     "path": "synthetic/src/edge.lisp",
+     "sha256": "1c58988d26f94cd96e94804bb48c41d62dc82166d48c64d0205efd5a8e083193"
+    },
+    {
+     "path": "synthetic/src/edge.lisp.xml",
+     "sha256": "03c60d02aa6a6e89160fd1bf08c67c04499fefbcdfc9fbbb7c2391e38f708174"
+    },
+    {
+     "path": "synthetic/src/empty.lisp",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "synthetic/src/empty.lisp.xml",
+     "sha256": "392e9a11c9b9c59ad7192b877252a5c06e8b384c34ad46ed4bc6d79b7fa1d864"
+    },
+    {
+     "path": "synthetic/src/pretty.lisp",
+     "sha256": "ba8a3132e4ff403bc74ab2d5cc315eb95f4d49a1572e3d122750b29d5850cd90"
+    },
+    {
+     "path": "synthetic/src/pretty.lisp.xml",
+     "sha256": "5875afc7cb117189ad8a470c48b3b8f592826c775e0cdeaef280ead12c525fa6"
+    },
+    {
+     "path": "synthetic/src/unbalanced.lisp",
+     "sha256": "26fdae254ed0744adbe74d72dabe73f3ec0cbeedee36f04839acf2842fd9cc79"
+    },
+    {
+     "path": "synthetic/src/unbalanced.lisp.xml",
+     "sha256": "8a245d25ecc85fd0241ea307acc6a4ace5e1ea40fb0c46c7776a59dbc0937ba8"
+    },
+    {
+     "path": "synthetic/src/unclosed.lisp",
+     "sha256": "81f245528c60dbf621f350f0cd302ad5b543030bb42d94c4bd947edf5a00e88d"
+    },
+    {
+     "path": "synthetic/src/unclosed.lisp.xml",
+     "sha256": "8b9cada4c164a4f3b73294e75ae14f9d690c50fe36d0cb5342abda071a812a85"
+    }
+   ],
+   "generated-by": [
+    {
+     "path": "tools/code-dom-oracle.sh",
+     "sha256": "2006d390c0bcbab0b6a84cfba0281d9097c5efea44c2dcb9c91841556944cefe"
+    },
+    {
+     "path": "tools/code-dom-oracle.lisp",
+     "sha256": "690b7d0c2b36ec6a951ae15c5496e6d6e28113c616369d3bbc2b56611f1824fd"
+    }
+   ],
+   "produced-by": "the sample written for the fixture (library/, synthetic/) and the CL code DOM's XML of each file beside it, by tools/code-dom-oracle.sh sample (codedom, 83c8b32) (plan-0046 S3)"
+  },
+  {
+   "path": "Tests/SwiftSyntaxDOMTests/Resources/swift-dom-sample",
+   "kind": "oracle",
+   "sha256": "940a0eedea68449767096df303629ccb18092d0bccb0ca17ec7fd7604cf393ef",
+   "files": 3,
+   "tree": [
+    {
+     "path": "expected.xml",
+     "sha256": "0f5209abafbc1e75fc9da78189885482665fa4ff99071eeebbbb685b2b89a722"
+    },
+    {
+     "path": "sample.swift",
+     "sha256": "25554c814b6b0e881cb9f7d6e282b54eca8b799bab5469fd57a16ebb5fe0ddf3"
+    },
+    {
+     "path": "script.xml",
+     "sha256": "a5287d02161b65606a65ecf0fa313caa98824dc0c57c91de5501c4bf0a8cafea"
+    }
+   ],
+   "generated-by": [
+    {
+     "path": "tools/swift-dom-oracle.sh",
+     "sha256": "b34df47e122b79aa9db792f942bda63ca9c41a3f213cda7e8cacdee41a2c04c1"
+    },
+    {
+     "path": "tools/swift-dom-oracle.lisp",
+     "sha256": "64bb541c59592477c4299e28675341635b241885119c5712fa10794f1133cfb7"
+    }
+   ],
+   "produced-by": "sample.swift and script.xml written for the fixture; expected.xml the CL swift-dom editor's answer, by tools/swift-dom-oracle.sh (SwiftSyntaxDOM, 2f5bd3a) (plan-0046 S3)"
+  },
+  {
+   "path": "Tests/XDMTests/Resources/canonical-piece",
+   "kind": "oracle",
+   "sha256": "212ae736bc2993820ec16adf383a22333caf21780c03c351f36c0dbb2badc73b",
+   "files": 21,
+   "tree": [
+    {
+     "path": "PROVENANCE.md",
+     "sha256": "cd40eb0cb849ebe86ecd04c6ec690d3e464e79a93bc34cd8a027b35538a7043b"
+    },
+    {
+     "path": "attribute-order.xml",
+     "sha256": "d4c6dacf403afb7a0adb09521ecfd517de461370542d89e3846ac0dc0605d754"
+    },
+    {
+     "path": "attribute-order.xpd",
+     "sha256": "f96a4a065c9fe30c35660d62b7d3f606b4b91a413b46f8587c06af45a1b2ca94"
+    },
+    {
+     "path": "attribute-values.xml",
+     "sha256": "b462af7da986eb457302887257191c613d1a9b9c2804d5ca154eb8a3e2274c4f"
+    },
+    {
+     "path": "attribute-values.xpd",
+     "sha256": "705ad1e9c6fa46975addf668390918a4760ff6dd83e82143015cde3702fdd355"
+    },
+    {
+     "path": "comments-and-pis.xml",
+     "sha256": "f986c52558965b69a3197517317c8528f71813e8b89ad483558625ce7809cfeb"
+    },
+    {
+     "path": "comments-and-pis.xpd",
+     "sha256": "48966c3caa0d1f7e552790d315339bf3595d2ab4846de90c87352435f4e69257"
+    },
+    {
+     "path": "example.xml",
+     "sha256": "5caee403dc7c7ddb271f576c11cc3d953d4bee38ed20c99f2a6144fb1c7073d7"
+    },
+    {
+     "path": "example.xpd",
+     "sha256": "d93d4aad2d6beffab2ad9f26f16598c705123adae8b7d198d1f136e17fcc758b"
+    },
+    {
+     "path": "internal-subset.xml",
+     "sha256": "ecc650bce5f9fa18da6f7526f4bdce5a0061b9358d917407685ed954d63134b4"
+    },
+    {
+     "path": "internal-subset.xpd",
+     "sha256": "bbccc6bcebd622eca6278bf712291fcb8d34caa350e7729cf8ed40cbcd8c2922"
+    },
+    {
+     "path": "line-ends.xml",
+     "sha256": "600fa3da0fa99308d072853c87ba67b0c09179cd1b88ee45dd68c5583af8f25b"
+    },
+    {
+     "path": "line-ends.xpd",
+     "sha256": "086c45e0d5c37745ae46bd0345ed464937eb3e96f1e55aa7ab1cb0cb97a747c4"
+    },
+    {
+     "path": "namespaces.xml",
+     "sha256": "8af8833f5787376624fbe97215da6877640c8bb0bd64084ca0c4bbf34350f6b1"
+    },
+    {
+     "path": "namespaces.xpd",
+     "sha256": "c9af586fbabd46ff0a2ea4fd6703635b30e4b6d4a2be62853e7497fdc4097520"
+    },
+    {
+     "path": "non-ascii.xml",
+     "sha256": "ff0b0411bb263016a2694fb745ebd5e147724f4ebca1c5879d6d7a0b8f7a1ea3"
+    },
+    {
+     "path": "non-ascii.xpd",
+     "sha256": "70983e65d41506918861db99d2b3c9d364783783346777785e2881537355aba2"
+    },
+    {
+     "path": "text-merging.xml",
+     "sha256": "b2191fbbfc0925f8dd593d27d25293032fe8313fa0c9a9a5f1aa60105b5271b6"
+    },
+    {
+     "path": "text-merging.xpd",
+     "sha256": "8a64d551eb67de3d77cd914cd41488f8662db11b671d5f9fa4f57c3f44035c6b"
+    },
+    {
+     "path": "whitespace.xml",
+     "sha256": "5af602d5380304924d536cc92cea58086215c6dd63fe9d58c7bf8866fd7b44f8"
+    },
+    {
+     "path": "whitespace.xpd",
+     "sha256": "dc60a7a7c095b636514dc253833bdf5ca7b5c3613a620acd15eb1f5104097fb7"
+    }
+   ],
+   "produced-by": "copied from cl-xml-vocabularies test/data/canonical-piece/ at 13771572 (PROVENANCE.md): ten NAME.xml with the bytes NAME.xpd the CL engine writes for each; no generator in this repository (S4 SPM4, 54c4cc5) (plan-0046 S3)"
+  }
+ ]
+}

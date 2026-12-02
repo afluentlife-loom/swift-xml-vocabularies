@@ -1,0 +1,17 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="phase-when-true-01" features="2025">
+  <label>phase/@when true: the phase runs</label>
+  <reference>src/schematron/deltas.xml#phase-when</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas phase="p">
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:phase id="p" when="exists(/element)"><sch:active pattern="pa"/></sch:phase>
+      <sch:pattern id="pa">
+        <sch:rule context="*"><sch:assert test="false()"/></sch:rule>
+      </sch:pattern>
+    </sch:schema>
+  </schemas>
+</testcase>

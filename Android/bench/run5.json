@@ -1,0 +1,906 @@
+{
+ "loadNs": 33589500,
+ "firstModelNs": 2038084,
+ "rows": [
+  {
+   "id": "address\/country\/required",
+   "firstCompileNs": 447875,
+   "compile": {
+    "n": 100,
+    "medianNs": 38917,
+    "p95Ns": 53125,
+    "minNs": 37333,
+    "maxNs": 38341750
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "true"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 45000,
+    "p95Ns": 65458,
+    "minNs": 39208,
+    "maxNs": 11752833
+   },
+   "swift": {
+    "maxNs": 1083,
+    "medianNs": 708,
+    "minNs": 625,
+    "n": 1000,
+    "p95Ns": 750
+   }
+  },
+  {
+   "id": "address\/country\/constraint",
+   "firstCompileNs": 99500,
+   "compile": {
+    "n": 100,
+    "medianNs": 32625,
+    "p95Ns": 35833,
+    "minNs": 31916,
+    "maxNs": 72042
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "true"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 42833,
+    "p95Ns": 50250,
+    "minNs": 39208,
+    "maxNs": 9336208
+   },
+   "swift": {
+    "maxNs": 1103917,
+    "medianNs": 1750,
+    "minNs": 1667,
+    "n": 1000,
+    "p95Ns": 1833
+   }
+  },
+  {
+   "id": "address\/code\/calculate",
+   "firstCompileNs": 147625,
+   "compile": {
+    "n": 100,
+    "medianNs": 56875,
+    "p95Ns": 68750,
+    "minNs": 55166,
+    "maxNs": 811917
+   },
+   "result": [
+    {
+     "type": "xs:string",
+     "value": "AU"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 81417,
+    "p95Ns": 119250,
+    "minNs": 77708,
+    "maxNs": 13815958
+   },
+   "swift": {
+    "maxNs": 6295750,
+    "medianNs": 36167,
+    "minNs": 35667,
+    "n": 1000,
+    "p95Ns": 39125
+   }
+  },
+  {
+   "id": "address\/recognised\/calculate",
+   "firstCompileNs": 127792,
+   "compile": {
+    "n": 100,
+    "medianNs": 42625,
+    "p95Ns": 51042,
+    "minNs": 41334,
+    "maxNs": 856459
+   },
+   "result": [
+    {
+     "type": "xs:string",
+     "value": "Australia"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 47833,
+    "p95Ns": 53084,
+    "minNs": 45708,
+    "maxNs": 1714125
+   },
+   "swift": {
+    "maxNs": 630791,
+    "medianNs": 9042,
+    "minNs": 8834,
+    "n": 1000,
+    "p95Ns": 9208
+   }
+  },
+  {
+   "id": "address\/recognised\/relevant",
+   "firstCompileNs": 84916,
+   "compile": {
+    "n": 100,
+    "medianNs": 32042,
+    "p95Ns": 47042,
+    "minNs": 30583,
+    "maxNs": 834542
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "true"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 39167,
+    "p95Ns": 43000,
+    "minNs": 37041,
+    "maxNs": 1129667
+   },
+   "swift": {
+    "maxNs": 2292,
+    "medianNs": 1709,
+    "minNs": 1666,
+    "n": 1000,
+    "p95Ns": 1792
+   }
+  },
+  {
+   "id": "address\/next\/calculate",
+   "firstCompileNs": 90875,
+   "compile": {
+    "n": 100,
+    "medianNs": 43416,
+    "p95Ns": 49416,
+    "minNs": 42292,
+    "maxNs": 1022292
+   },
+   "result": [
+    {
+     "type": "xs:string",
+     "value": "Next: Australian address"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 49334,
+    "p95Ns": 55750,
+    "minNs": 47000,
+    "maxNs": 1288083
+   },
+   "swift": {
+    "maxNs": 1159333,
+    "medianNs": 9625,
+    "minNs": 9416,
+    "n": 1000,
+    "p95Ns": 9750
+   }
+  },
+  {
+   "id": "address\/name\/required",
+   "firstCompileNs": 90542,
+   "compile": {
+    "n": 100,
+    "medianNs": 30500,
+    "p95Ns": 36709,
+    "minNs": 29541,
+    "maxNs": 782583
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "true"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 34500,
+    "p95Ns": 38416,
+    "minNs": 32459,
+    "maxNs": 928250
+   },
+   "swift": {
+    "maxNs": 1167,
+    "medianNs": 667,
+    "minNs": 625,
+    "n": 1000,
+    "p95Ns": 750
+   }
+  },
+  {
+   "id": "address\/street\/required",
+   "firstCompileNs": 83667,
+   "compile": {
+    "n": 100,
+    "medianNs": 28000,
+    "p95Ns": 30625,
+    "minNs": 27334,
+    "maxNs": 515125
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "true"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 35250,
+    "p95Ns": 38625,
+    "minNs": 34000,
+    "maxNs": 1017417
+   },
+   "swift": {
+    "maxNs": 792,
+    "medianNs": 708,
+    "minNs": 625,
+    "n": 1000,
+    "p95Ns": 750
+   }
+  },
+  {
+   "id": "address\/streetLabel\/calculate",
+   "firstCompileNs": 94000,
+   "compile": {
+    "n": 100,
+    "medianNs": 33541,
+    "p95Ns": 37375,
+    "minNs": 32875,
+    "maxNs": 891708
+   },
+   "result": [
+    {
+     "type": "xs:string",
+     "value": "Street address"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 38750,
+    "p95Ns": 42584,
+    "minNs": 37458,
+    "maxNs": 974917
+   },
+   "swift": {
+    "maxNs": 26125,
+    "medianNs": 1750,
+    "minNs": 1666,
+    "n": 1000,
+    "p95Ns": 1833
+   }
+  },
+  {
+   "id": "address\/property\/relevant",
+   "firstCompileNs": 81917,
+   "compile": {
+    "n": 100,
+    "medianNs": 30583,
+    "p95Ns": 34125,
+    "minNs": 29666,
+    "maxNs": 38709
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "false"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 37500,
+    "p95Ns": 40458,
+    "minNs": 36541,
+    "maxNs": 858458
+   },
+   "swift": {
+    "maxNs": 764500,
+    "medianNs": 1750,
+    "minNs": 1666,
+    "n": 1000,
+    "p95Ns": 1792
+   }
+  },
+  {
+   "id": "address\/land\/relevant",
+   "firstCompileNs": 111875,
+   "compile": {
+    "n": 100,
+    "medianNs": 32916,
+    "p95Ns": 45875,
+    "minNs": 30458,
+    "maxNs": 650583
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "false"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 37833,
+    "p95Ns": 46708,
+    "minNs": 36416,
+    "maxNs": 968208
+   },
+   "swift": {
+    "maxNs": 302083,
+    "medianNs": 1750,
+    "minNs": 1666,
+    "n": 1000,
+    "p95Ns": 1792
+   }
+  },
+  {
+   "id": "address\/coordinates\/relevant",
+   "firstCompileNs": 65500,
+   "compile": {
+    "n": 100,
+    "medianNs": 31583,
+    "p95Ns": 35750,
+    "minNs": 30792,
+    "maxNs": 40958
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "false"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 37917,
+    "p95Ns": 40834,
+    "minNs": 36833,
+    "maxNs": 1436167
+   },
+   "swift": {
+    "maxNs": 105042,
+    "medianNs": 1750,
+    "minNs": 1666,
+    "n": 1000,
+    "p95Ns": 1792
+   }
+  },
+  {
+   "id": "address\/coordinates\/constraint",
+   "firstCompileNs": 158166,
+   "compile": {
+    "n": 100,
+    "medianNs": 63000,
+    "p95Ns": 73875,
+    "minNs": 61667,
+    "maxNs": 1456541
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "true"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 37791,
+    "p95Ns": 41916,
+    "minNs": 36459,
+    "maxNs": 1020000
+   },
+   "swift": {
+    "maxNs": 673292,
+    "medianNs": 1333,
+    "minNs": 1250,
+    "n": 1000,
+    "p95Ns": 1375
+   }
+  },
+  {
+   "id": "address\/parts\/calculate",
+   "firstCompileNs": 102666,
+   "compile": {
+    "n": 100,
+    "medianNs": 40542,
+    "p95Ns": 46166,
+    "minNs": 39666,
+    "maxNs": 190541
+   },
+   "result": [
+    {
+     "type": "xs:string",
+     "value": ""
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 43041,
+    "p95Ns": 46916,
+    "minNs": 41208,
+    "maxNs": 3137958
+   },
+   "swift": {
+    "maxNs": 29834,
+    "medianNs": 5833,
+    "minNs": 5667,
+    "n": 1000,
+    "p95Ns": 5917
+   }
+  },
+  {
+   "id": "address\/latitude\/calculate",
+   "firstCompileNs": 120084,
+   "compile": {
+    "n": 100,
+    "medianNs": 77875,
+    "p95Ns": 83958,
+    "minNs": 76917,
+    "maxNs": 104167
+   },
+   "result": [
+    {
+     "type": "xs:string",
+     "value": ""
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 62666,
+    "p95Ns": 69167,
+    "minNs": 60416,
+    "maxNs": 1241959
+   },
+   "swift": {
+    "maxNs": 793667,
+    "medianNs": 24416,
+    "minNs": 23875,
+    "n": 1000,
+    "p95Ns": 25000
+   }
+  },
+  {
+   "id": "address\/longitude\/calculate",
+   "firstCompileNs": 126083,
+   "compile": {
+    "n": 100,
+    "medianNs": 77541,
+    "p95Ns": 86041,
+    "minNs": 76125,
+    "maxNs": 925167
+   },
+   "result": [
+    {
+     "type": "xs:string",
+     "value": ""
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 59667,
+    "p95Ns": 66375,
+    "minNs": 51250,
+    "maxNs": 1112792
+   },
+   "swift": {
+    "maxNs": 965792,
+    "medianNs": 24667,
+    "minNs": 24000,
+    "n": 1000,
+    "p95Ns": 25500
+   }
+  },
+  {
+   "id": "address\/reading\/calculate",
+   "firstCompileNs": 590167,
+   "compile": {
+    "n": 100,
+    "medianNs": 33000,
+    "p95Ns": 45875,
+    "minNs": 31375,
+    "maxNs": 786709
+   },
+   "result": [
+    {
+     "type": "xs:string",
+     "value": "Latitude , longitude "
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 30584,
+    "p95Ns": 33833,
+    "minNs": 29416,
+    "maxNs": 913166
+   },
+   "swift": {
+    "maxNs": 521125,
+    "medianNs": 3500,
+    "minNs": 3333,
+    "n": 1000,
+    "p95Ns": 3542
+   }
+  },
+  {
+   "id": "address\/reading\/relevant",
+   "firstCompileNs": 71000,
+   "compile": {
+    "n": 100,
+    "medianNs": 29583,
+    "p95Ns": 37333,
+    "minNs": 28291,
+    "maxNs": 780834
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "false"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 28417,
+    "p95Ns": 30750,
+    "minNs": 27208,
+    "maxNs": 868541
+   },
+   "swift": {
+    "maxNs": 591792,
+    "medianNs": 1708,
+    "minNs": 1625,
+    "n": 1000,
+    "p95Ns": 1792
+   }
+  },
+  {
+   "id": "address\/locality\/required",
+   "firstCompileNs": 64916,
+   "compile": {
+    "n": 100,
+    "medianNs": 24750,
+    "p95Ns": 29083,
+    "minNs": 23500,
+    "maxNs": 229250
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "true"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 26250,
+    "p95Ns": 28584,
+    "minNs": 25167,
+    "maxNs": 1215750
+   },
+   "swift": {
+    "maxNs": 959,
+    "medianNs": 708,
+    "minNs": 625,
+    "n": 1000,
+    "p95Ns": 750
+   }
+  },
+  {
+   "id": "address\/region\/required",
+   "firstCompileNs": 46417,
+   "compile": {
+    "n": 100,
+    "medianNs": 25292,
+    "p95Ns": 28375,
+    "minNs": 24625,
+    "maxNs": 659708
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "true"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 27916,
+    "p95Ns": 29916,
+    "minNs": 26500,
+    "maxNs": 973167
+   },
+   "swift": {
+    "maxNs": 7541,
+    "medianNs": 1792,
+    "minNs": 1666,
+    "n": 1000,
+    "p95Ns": 1875
+   }
+  },
+  {
+   "id": "address\/region\/constraint",
+   "firstCompileNs": 96625,
+   "compile": {
+    "n": 100,
+    "medianNs": 65416,
+    "p95Ns": 72250,
+    "minNs": 62584,
+    "maxNs": 747959
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "true"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 64916,
+    "p95Ns": 70458,
+    "minNs": 62666,
+    "maxNs": 4116542
+   },
+   "swift": {
+    "maxNs": 1943125,
+    "medianNs": 31459,
+    "minNs": 30834,
+    "n": 1000,
+    "p95Ns": 32084
+   }
+  },
+  {
+   "id": "address\/postcode\/required",
+   "firstCompileNs": 70583,
+   "compile": {
+    "n": 100,
+    "medianNs": 24458,
+    "p95Ns": 32583,
+    "minNs": 22792,
+    "maxNs": 606083
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "true"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 24333,
+    "p95Ns": 26333,
+    "minNs": 23333,
+    "maxNs": 939667
+   },
+   "swift": {
+    "maxNs": 397833,
+    "medianNs": 667,
+    "minNs": 625,
+    "n": 1000,
+    "p95Ns": 750
+   }
+  },
+  {
+   "id": "address\/postcode\/constraint",
+   "firstCompileNs": 73792,
+   "compile": {
+    "n": 100,
+    "medianNs": 45958,
+    "p95Ns": 50708,
+    "minNs": 44750,
+    "maxNs": 1046375
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "true"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 43459,
+    "p95Ns": 47541,
+    "minNs": 41875,
+    "maxNs": 1034500
+   },
+   "swift": {
+    "maxNs": 1011292,
+    "medianNs": 15167,
+    "minNs": 14792,
+    "n": 1000,
+    "p95Ns": 15542
+   }
+  },
+  {
+   "id": "address\/written\/calculate",
+   "firstCompileNs": 194833,
+   "compile": {
+    "n": 100,
+    "medianNs": 139666,
+    "p95Ns": 162000,
+    "minNs": 137958,
+    "maxNs": 983542
+   },
+   "result": [
+    {
+     "type": "xs:string",
+     "value": "Ann Smith, 1 Dempster St, ESPERANCE WA 6450"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 45292,
+    "p95Ns": 54042,
+    "minNs": 43667,
+    "maxNs": 2725417
+   },
+   "swift": {
+    "maxNs": 828750,
+    "medianNs": 16000,
+    "minNs": 15708,
+    "n": 1000,
+    "p95Ns": 16250
+   }
+  },
+  {
+   "id": "address\/written\/relevant",
+   "firstCompileNs": 63542,
+   "compile": {
+    "n": 100,
+    "medianNs": 24917,
+    "p95Ns": 30083,
+    "minNs": 24208,
+    "maxNs": 776084
+   },
+   "result": [
+    {
+     "type": "xs:boolean",
+     "value": "true"
+    }
+   ],
+   "kotlin": {
+    "n": 1000,
+    "medianNs": 27625,
+    "p95Ns": 30542,
+    "minNs": 26125,
+    "maxNs": 808166
+   },
+   "swift": {
+    "maxNs": 25792,
+    "medianNs": 1709,
+    "minNs": 1625,
+    "n": 1000,
+    "p95Ns": 1792
+   }
+  }
+ ],
+ "roundTrip": {
+  "url": "ws:\/\/127.0.0.1:7360\/",
+  "first": {
+   "n": 100,
+   "medianNs": 8303959,
+   "p95Ns": 10125375,
+   "minNs": 1932916,
+   "maxNs": 33464042
+  },
+  "last": {
+   "n": 100,
+   "medianNs": 9133125,
+   "p95Ns": 51410791,
+   "minNs": 1997958,
+   "maxNs": 77313083
+  },
+  "messagesPerSet": [
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "keys": [
+   "addressingFor",
+   "continue",
+   "continueLabel",
+   "xformsInstance"
+  ]
+ }
+}

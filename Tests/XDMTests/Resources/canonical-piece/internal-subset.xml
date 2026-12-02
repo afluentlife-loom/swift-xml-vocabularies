@@ -1,0 +1,5 @@
+<!DOCTYPE d [
+<!ATTLIST d fixed CDATA #FIXED "f" plain CDATA "p">
+<!ENTITY e "entity text">
+]>
+<d plain="mine">&e;<d/></d>

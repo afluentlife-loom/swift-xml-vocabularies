@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  src/schematron/deltas.xml — what changed in ISO Schematron between the
+  editions this implementation can see, and where this implementation
+  stands on each change.
+
+  WHY A LEDGER. The 2025 edition (ISO/IEC 19757-3:2025) is not public; its
+  schemas are (github.com/Schematron/schema, branch 2025-edition), and so
+  are the enhancement proposals its editor worked through
+  (github.com/Schematron/schematron-enhancement-proposals). Each row is one
+  change, with the evidence for it:
+
+    evidence="schema"        the change is in the editions' own schemas
+                             (test/schematron/editions/); <touches> names
+                             the elements whose content model it changes, and
+                             test/schematron/editions.lisp CHECKS that every
+                             changed element is claimed and every claim is a
+                             change.
+    evidence="editor"        a semantic change: the proposal is labelled 2025
+                             and the editor's closing comment records a
+                             change to the draft. What the final text says is
+                             not visible here.
+    evidence="undetermined"  labelled 2025 and closed, with no adoption
+                             recorded in the thread.
+
+  status: implemented (with the <test> cases that show it) | untested
+  (implemented, no test yet) | partial | absent | differs (this
+  implementation does something else) | grammar (a change to what a schema
+  may contain; the compiler does not validate schemas against a grammar).
+
+  Retrieved 2026-09-30. Schemas: schema-2016 c785b593 (2018, an unofficial
+  copy of the 2016 schemas); schema 655a641 (2020 — the edition's schemas
+  with the 2021 namespace-typo fix; 755d9af declares the default namespace
+  as the URI written twice); schema f12483d (2025-edition, "changes to
+  reflect DIS comments", 2025-04-01).
+-->
+<deltas xmlns="urn:x-cl-xml-vocabularies:schematron-deltas"
+        xmlns:sch="http://purl.oclc.org/dsdl/schematron"
+        xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+
+  <!-- ================= 2016 → 2020 (schemas only) ================= -->
+
+  <delta id="properties-optional" from="2016" to="2020" evidence="schema">
+    <title>schema/properties becomes optional</title>
+    <touches element="sch:schema"/>
+    <summary>2016's schema content ends "diagnostics?, properties" — every schema without a
+      properties element was invalid against it (all 11 sample .sch files, 2026-09-30).
+      2020: properties?.</summary>
+    <status value="grammar"/>
+  </delta>
+
+  <delta id="diagnostic-role" from="2016" to="2020" evidence="schema">
+    <title>diagnostic/@role</title>
+    <touches element="sch:diagnostic"/>
+    <status value="implemented">carried to svrl:diagnostic-reference/@role<test case="diagnostic-role-01"/></status>
+  </delta>
+
+  <delta id="svrl-empty-pattern" from="2016" to="2020" evidence="schema">
+    <title>SVRL: an active pattern may fire no rule</title>
+    <touches element="svrl:schematron-output"/>
+    <summary>2016: (active-pattern, (fired-rule, …)+)+ ; 2020: (fired-rule, …)* — a pattern whose
+      rules match nothing is reportable.</summary>
+    <status value="implemented"><test case="include-recursive-01"/></status>
+  </delta>
+
+  <delta id="svrl-attribute-types" from="2016" to="2020" evidence="schema">
+    <title>SVRL: id is an NCName, role and flag are strings; fired-rule/@document</title>
+    <touches element="svrl:active-pattern"/>
+    <touches element="svrl:failed-assert"/>
+    <touches element="svrl:successful-report"/>
+    <touches element="svrl:fired-rule"/>
+    <summary>id NMTOKEN → NCName, role and flag NMTOKEN → string; fired-rule gains @document,
+      the document the rule fired in.</summary>
+    <status value="implemented">fired-rule/@document is the document-uri of the node the rule fired on; ids, roles and flags are copied as written<test case="fired-rule-document-01"/></status>
+  </delta>
+
+  <!-- ================= 2020 → 2025 (schemas + proposals) ================= -->
+
+  <delta id="library" from="2020" to="2025" evidence="schema" proposal="39" commits="58c1549 3342fbd">
+    <title>library: a second root element; extends at the top level</title>
+    <touches element="sch:library"/>
+    <touches element="sch:schema"/>
+    <summary>start = schema | library. A library holds params, lets, abstract rules, groups and
+      patterns (patterns optional); a schema may extend one (extends among its includes).</summary>
+    <status value="implemented">a top-level extends/@href naming a library splices its content into the schema<test case="library-01"/></status>
+  </delta>
+
+  <delta id="rules" from="2020" to="2025" evidence="schema" proposal="3" commits="58c1549">
+    <title>rules: a container for abstract rules</title>
+    <touches element="sch:rules"/>
+    <touches element="sch:schema"/>
+    <status value="implemented">expand.xsl resolves extends/@rule in the schema's sch:rules as well as the pattern<test case="rules-container-01"/></status>
+  </delta>
+
+  <delta id="group" from="2020" to="2025" evidence="schema" proposal="25" commits="58c1549 b3b941d">
+    <title>group: rules without if-then-else; svrl:active-group</title>
+    <touches element="sch:group"/>
+    <touches element="sch:schema"/>
+    <touches element="svrl:active-group"/>
+    <touches element="svrl:schematron-output"/>
+    <summary>In a group every rule whose context matches fires — not only the first; reported
+      as svrl:active-group.</summary>
+    <status value="implemented">a group rule ends in xsl:next-match: every matching rule fires, in rule order, in one walk<test case="group-all-rules-fire-01"/><test case="group-all-rules-fire-02"/></status>
+  </delta>
+
+  <delta id="severity" from="2020" to="2025" evidence="schema" proposal="58" commits="58c1549 b3b941d">
+    <title>assert/@severity, report/@severity, and their SVRL counterparts</title>
+    <touches element="sch:assert"/>
+    <touches element="sch:report"/>
+    <touches element="svrl:failed-assert"/>
+    <touches element="svrl:successful-report"/>
+    <status value="implemented"><test case="severity-01"/></status>
+  </delta>
+
+  <delta id="typed-variables" from="2020" to="2025" evidence="schema" proposal="1" commits="de1465c">
+    <title>let/@as: typed variables</title>
+    <touches element="sch:let"/>
+    <status value="implemented">carried onto the generated xsl:variable, so a value of another type is an error<test case="let-as-type-error-01"/></status>
+  </delta>
+
+  <delta id="dynamic-in-markup" from="2020" to="2025" evidence="schema" proposal="37" commits="7b967bc de35269">
+    <title>value-of and name inside emph, dir and span; name in diagnostics</title>
+    <touches element="sch:emph"/>
+    <touches element="sch:dir"/>
+    <touches element="sch:span"/>
+    <touches element="sch:diagnostic"/>
+    <summary>One message model (text, value-of, name, emph, dir, span, foreign) for assert, report,
+      diagnostic and property; emph may carry foreign content.</summary>
+    <status value="implemented"><test case="dynamic-in-emph-01"/></status>
+  </delta>
+
+  <delta id="svrl-names-and-roles" from="2020" to="2025" evidence="schema" proposal="5 7" commits="a532c83">
+    <title>rule/title (for fired-rule/@name); pattern/@role and group/@role; diagnostic-reference/@role</title>
+    <touches element="sch:rule"/>
+    <touches element="sch:pattern"/>
+    <touches element="svrl:diagnostic-reference"/>
+    <status value="implemented">rule/title is fired-rule/@name; pattern and group @role reach active-pattern / active-group<test case="rule-title-name-01"/><test case="pattern-role-01"/></status>
+  </delta>
+
+  <delta id="edition-attribute" from="2020" to="2025" evidence="schema" proposal="42" commits="7e3f659 0d5fffc 147ec85 745c2f4">
+    <title>schema/@schematronEdition and svrl:schematron-output/@schematronEdition</title>
+    <touches element="sch:schema"/>
+    <touches element="svrl:schematron-output"/>
+    <summary>Named schematronVersion in the 2024 commits, renamed schematronEdition to match the DIS.</summary>
+    <status value="implemented"><test case="schematron-edition-01"/></status>
+  </delta>
+
+  <delta id="flag-list" from="2020" to="2025" evidence="schema" proposal="12" commits="61be2c9">
+    <title>flag is a list of tokens</title>
+    <touches element="sch:assert"/>
+    <touches element="sch:report"/>
+    <touches element="sch:rule"/>
+    <status value="partial">the attribute is copied to SVRL as written; nothing reads it as a list</status>
+  </delta>
+
+  <delta id="params" from="2020" to="2025" evidence="schema" proposal="8 34" commits="f2ea42c f612212 8e62512 16efc79">
+    <title>schema-level params; declared parameters of abstract patterns</title>
+    <touches element="sch:schema"/>
+    <touches element="sch:param"/>
+    <touches element="sch:pattern"/>
+    <summary>A schema may declare params — values passed at validation time override their
+      defaults (#34). An abstract pattern declares its parameters, a param without a value being
+      one the instance must supply (#8), so param/@value becomes optional.</summary>
+    <status value="implemented">schema params are xsl:params (validate :parameters overrides them); abstract-pattern declarations are checked both ways; a declared value as the DEFAULT is this implementation's reading — the thread leaves it open<test case="schema-param-01"/><test case="schema-param-override-01"/><test case="abstract-param-declared-01"/><test case="abstract-param-undeclared-01"/><test case="abstract-param-missing-01"/><test case="abstract-param-default-01"/></status>
+  </delta>
+
+  <delta id="svrl-error" from="2020" to="2025" evidence="schema" proposal="69 47" commits="b3b941d bb90662 9bff057">
+    <title>svrl:error — errors reported in SVRL</title>
+    <touches element="svrl:error"/>
+    <touches element="svrl:schematron-output"/>
+    <touches element="svrl:active-pattern"/>
+    <summary>An error before validation begins makes the report error+ alone; errors during it sit
+      in the output and in active-pattern / active-group (#47: e.g. a subordinate document that
+      cannot be read).</summary>
+    <status value="differs">errors are a SCHEMATRON-ERROR condition, not SVRL</status>
+  </delta>
+
+  <delta id="phase-from" from="2020" to="2025" evidence="schema" proposal="72" commits="574aba6 5456295">
+    <title>phase/@from: where validation starts</title>
+    <touches element="sch:phase"/>
+    <summary>Proposed as @start-at; the nodes the phase's patterns are applied to.</summary>
+    <status value="implemented">the phase's patterns are applied to what @from selects (unless a pattern has @documents)<test case="phase-from-01"/><test case="phase-from-empty-01"/></status>
+  </delta>
+
+  <delta id="phase-when" from="2020" to="2025" evidence="schema" proposal="71" commits="200f135">
+    <title>phase/@when: a phase chosen by a condition on the instance</title>
+    <touches element="sch:phase"/>
+    <status value="partial">a phase whose @when is false runs nothing; how @when meets #ALL and #DEFAULT went back to the working group (#71)<test case="phase-when-false-01"/><test case="phase-when-true-01"/></status>
+  </delta>
+
+  <delta id="visit-each" from="2020" to="2025" evidence="schema" proposal="75" commits="5456295">
+    <title>rule/@visit-each: a rule applied to each item of a sequence (e.g. substrings)</title>
+    <touches element="sch:rule"/>
+    <touches element="svrl:fired-rule"/>
+    <status value="implemented">lets at the rule context; the location reported is the rule context's; an empty value leaves the rule context<test case="visit-each-01"/><test case="visit-each-empty-01"/></status>
+  </delta>
+
+  <!-- ================= 2020 → 2025 (semantics; the editor's record) ================= -->
+
+  <delta id="base-uri-fixup" from="2020" to="2025" evidence="editor" proposal="2">
+    <title>Base URI fixup for included and extended content</title>
+    <summary>"Added a new clause under '6 Semantics'."</summary>
+    <status value="implemented"><test case="include-baseuri-fixup-01"/><test case="extends-baseuri-fixup-01"/></status>
+  </delta>
+
+  <delta id="qlb-environment" from="2020" to="2025" evidence="editor" proposal="4">
+    <title>Setting up the query language environment</title>
+    <summary>"Closing as addressed in 2025 edition."</summary>
+    <status value="partial">sch:ns and schema-level xsl:key / xsl:function reach the generated stylesheet</status>
+  </delta>
+
+  <delta id="extends-href-any-rule" from="2020" to="2025" evidence="editor" proposal="9">
+    <title>extends/@href may name an abstract or a non-abstract rule</title>
+    <summary>A note on the definition of extends.</summary>
+    <status value="implemented"><test case="extends-baseuri-fixup-01"/></status>
+  </delta>
+
+  <delta id="params-in-messages" from="2020" to="2025" evidence="undetermined" proposal="10">
+    <title>Are abstract-pattern parameters expanded in messages?</title>
+    <summary>Closed on a reply that value-of is the way to put a parameter's value in a message.</summary>
+    <status value="absent">substitution reaches attributes only</status>
+  </delta>
+
+  <delta id="variables-in-properties" from="2020" to="2025" evidence="editor" proposal="13">
+    <title>The variables in scope when a property or diagnostic is expanded</title>
+    <summary>"Clarified this in latest draft for both properties and diagnostics."</summary>
+    <status value="partial">both expand inside the rule's template, so its lets are in scope</status>
+  </delta>
+
+  <delta id="pattern-definition-erratum" from="2020" to="2025" evidence="editor" proposal="18">
+    <title>Erratum: the definition of pattern (2020 §3.13)</title>
+    <status value="grammar"/>
+  </delta>
+
+  <delta id="documents-behaviour" from="2020" to="2025" evidence="editor" proposal="21 59 61">
+    <title>pattern/@documents: the pattern's rules apply only to the subordinate documents</title>
+    <summary>"Closing as clarified in the 2025 edition"; "Added a note that this is the case."</summary>
+    <status value="implemented"><test case="pattern-subordinate-document-01"/><test case="pattern-subordinate-document-02"/></status>
+  </delta>
+
+  <delta id="documents-scope" from="2020" to="2025" evidence="editor" proposal="60">
+    <title>pattern/@documents: the pattern's own variables are NOT in scope</title>
+    <summary>"Added a note about pattern variables being out of scope when evaluating @documents."</summary>
+    <status value="differs">pattern lets are global variables here, so @documents can see them</status>
+  </delta>
+
+  <delta id="deprecated-qlbs" from="2020" to="2025" evidence="editor" proposal="26">
+    <title>Deprecated query language bindings removed</title>
+    <status value="partial">queryBinding is not read: every schema runs as XSLT 3.0</status>
+  </delta>
+
+  <delta id="default-qlb" from="2020" to="2025" evidence="editor" proposal="28">
+    <title>The default query language binding is unchanged, and applies when none is given</title>
+    <status value="differs">no binding is chosen by queryBinding; the default is XSLT 3.0 here</status>
+  </delta>
+
+  <delta id="localization" from="2020" to="2025" evidence="editor" proposal="35">
+    <title>Handling of localization (xml:lang)</title>
+    <summary>"Added a new clause under '6 Semantics'."</summary>
+    <status value="implemented">language fixup as XInclude 1.1 does it, when include/extends incorporate content and when abstract rules and patterns are instantiated; svrl:text carries the in-scope xml:lang of its assert, report, diagnostic or property — the closing proposal in the thread, which the editor answered with a new clause<test case="lang-inherited-01"/><test case="lang-include-fixup-01"/><test case="lang-extends-fixup-01"/><test case="lang-diagnostic-01"/></status>
+  </delta>
+
+  <delta id="diagnostics-properties-erratum" from="2020" to="2025" evidence="editor" proposal="36">
+    <title>Erratum: assert/report @diagnostics and @properties, now covered in clause 5.5</title>
+    <status value="implemented"><test case="svrl-diagnostic-01"/><test case="svrl-property-01"/></status>
+  </delta>
+
+  <delta id="svrl-schematron-fixes" from="2020" to="2025" evidence="editor" proposal="38">
+    <title>Errors in the Schematron schema for SVRL fixed (schema d00f83a)</title>
+    <status value="grammar"/>
+  </delta>
+
+  <delta id="tvt-in-messages" from="2020" to="2025" evidence="undetermined" proposal="49">
+    <title>Text value templates in messages</title>
+    <status value="absent"/>
+  </delta>
+
+  <delta id="subject" from="2020" to="2025" evidence="editor" proposal="53 55">
+    <title>subject: its definition and the subject attribute clarified</title>
+    <status value="implemented">the location only, never what is validated: evaluated at the rule context; assert/report @subject over rule/@subject over the context — the intent stated in #55, "clarified in latest draft"<test case="subject-assert-01"/><test case="subject-rule-01"/><test case="subject-override-01"/></status>
+  </delta>
+
+  <delta id="semantics-informative" from="2020" to="2025" evidence="editor" proposal="56">
+    <title>An informative sub-clause added to clause 6 (Semantics)</title>
+    <status value="grammar"/>
+  </delta>
+
+  <delta id="dynamic-role" from="2020" to="2025" evidence="undetermined" proposal="64">
+    <title>A role computed at validation time, or per phase</title>
+    <status value="absent"/>
+  </delta>
+
+</deltas>

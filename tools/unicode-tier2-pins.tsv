@@ -1,0 +1,19 @@
+# tools/unicode-tier2-pins.tsv — test data for the OCCASIONAL tier-2 Unicode
+# run only (UnicodeTier2Tests; docs/UNICODE.md): each shipped version's own
+# NormalizationTest.txt, pinned by SHA-256. Nothing is generated from these;
+# tools/unicode-tier2-fetch.sh fetches them into the user cache
+# (${XDG_CACHE_HOME:-~/.cache}/cl-xml-vocabularies/sources, as
+# NormalizationTest-<v>.txt) and refuses a file whose hash differs.
+#
+# Retrieved from https://www.unicode.org/Public/ on 2026-10-22 (swift-l12).
+# Licence: the Unicode License v3 (https://www.unicode.org/license.txt).
+#
+# version	NormalizationTest.txt	path under Public/
+3.1.0	977203b24552540926f2bcb78adff61047307643f981540cf02fd759abd127d2	3.1-Update/NormalizationTest-3.1.0.txt
+4.1.0	8edfa4eb99575287d13f43985b4cf509bd76506fe8cf6b6d9abd67283df912f1	4.1.0/ucd/NormalizationTest.txt
+5.2.0	9290ba5ceb1e4585a659da8d5e3fa8e8e07d851f6d01c5b575329e21d1914221	5.2.0/ucd/NormalizationTest.txt
+6.0.0	1ec951edf6dc957e05b0d531b2751f2e70097222f7d84e04bc255da48d2f4c16	6.0.0/ucd/NormalizationTest.txt
+6.2.0	fd50b3345c4fa8f34ad4c585d7128959ae5d1c66e4ba85d30f5e901c39d195d0	6.2.0/ucd/NormalizationTest.txt
+7.0.0	82aa6c3ecfc45b6467f8f6f7af63e8fcd434b0483c1ee1426cc9c5fa16590922	7.0.0/ucd/NormalizationTest.txt
+9.0.0	2d48d848656b3cf889df59980ab13551988950c4ca8c5190a17c691a17f8b9bb	9.0.0/ucd/NormalizationTest.txt
+15.1.0	871238e37e3be0696ec2bd0891119a041b052da1a84485eda05a5438724b223e	15.1.0/ucd/NormalizationTest.txt

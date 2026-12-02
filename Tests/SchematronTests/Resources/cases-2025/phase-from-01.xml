@@ -1,0 +1,21 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="phase-from-01" features="2025">
+  <label>phase/@from: the phase starts where it says</label>
+  <reference>src/schematron/deltas.xml#phase-from</reference>
+  <documents>
+    <primary filename="document.xml">
+      <root xmlns=""><a/><b><a/></b></root>
+    </primary>
+  </documents>
+  <schemas phase="p">
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:phase id="p" from="/root/b"><sch:active pattern="pa"/></sch:phase>
+      <sch:pattern id="pa">
+        <sch:rule context="a"><sch:report test="true()"/></sch:rule>
+      </sch:pattern>
+    </sch:schema>
+  </schemas>
+  <expectations xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+    <expectation test="count(//svrl:successful-report) = 1"/>
+    <expectation test="//svrl:successful-report/@location = '/Q{}root[1]/Q{}b[1]/Q{}a[1]'"/>
+  </expectations>
+</testcase>

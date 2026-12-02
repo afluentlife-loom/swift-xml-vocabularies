@@ -1,0 +1,5 @@
+<file name="unclosed.lisp" path="src/unclosed.lisp"><defun name="A">(<head>defun</head><params/> a ()
+  <body><call name="LIST">(<head>list</head> <integer value="1">1</integer></call></body></defun>
+<defun name="B">(<head>defun</head><params/> b () <body><integer value="2">2</integer></body>)</defun><string value="tail"/>
+  "tail" <!--; comment-->
+</file>

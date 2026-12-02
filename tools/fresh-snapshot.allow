@@ -1,0 +1,16 @@
+# tools/fresh-snapshot.allow — hits tools/fresh-snapshot.sh does not count, in
+# any file: ROW<TAB>PERL-REGEX<TAB>WHY. Only a third-party project's own
+# repository that IS the source (a dependency, a test suite or a work the
+# text cites), never this project's own home or account — but for ONE row,
+# the project's DECLARED PUBLIC PLACE (cl decisions 1189, 1196 and 1197): the
+# organisation the public repositories are published under, which
+# Package.swift names swift-heddle at. The scan's hit is the organisation's
+# address, never a repository's, so the row cannot tell the public
+# repository from a private one beside it (cl plan-0693 F2); the private
+# account and the organisation's bare name stay refused.
+host-url	^(?:https?://)?github\.com/swiftlang$	Package.swift and Package.resolved: swift-syntax, the dependency SwiftSyntaxDOM is built on
+host-url	^(?:https?://)?github\.com/w3c$	the W3C XSLT 3.0 test suite's repository, the source tools/extract-*.py and the pinned cases read
+host-url	^(?:https?://)?github\.com/qt4cg$	the QT4 community group's qt4tests repository, the source of the QT4 cases (a frozen CL export)
+host-url	^(?:https?://)?github\.com/[Ss]chematron$	the Schematron project's repositories: the conformance suite (vendored) and the schema and proposals Sources/Schematron/Resources/deltas.xml cites
+host-url	^(?:https?://)?github\.com/morishin$	docs/TRIE-INTERNING.md: the third-party trie package the assessment weighs
+host-url	^(?:https?://)?github\.com/afluentlife[-]loom$	the declared public place (cl decision 1197): Package.swift and Package.resolved name the public swift-heddle repository there

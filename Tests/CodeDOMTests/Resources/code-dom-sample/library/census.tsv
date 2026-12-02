@@ -1,0 +1,8 @@
+path	status	ms	warnings
+src/numbers.lisp	ok	13	
+src/package.lisp	ok	7	
+src/reader.lisp	ok	11	
+src/records.lisp	ok	2	
+tally.asd	ok	1	
+test/elsewhere.lisp	ok	0	
+test/shapes.lisp	ok	1	

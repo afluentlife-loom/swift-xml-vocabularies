@@ -1,0 +1,17 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="valid" id="phase-from-empty-01" features="2025">
+  <label>phase/@from selecting nothing validates nothing</label>
+  <reference>src/schematron/deltas.xml#phase-from</reference>
+  <documents>
+    <primary filename="document.xml">
+      <root xmlns=""><a/><b><a/></b></root>
+    </primary>
+  </documents>
+  <schemas phase="p">
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:phase id="p" from="/nothing"><sch:active pattern="pa"/></sch:phase>
+      <sch:pattern id="pa">
+        <sch:rule context="*"><sch:assert test="false()"/></sch:rule>
+      </sch:pattern>
+    </sch:schema>
+  </schemas>
+</testcase>

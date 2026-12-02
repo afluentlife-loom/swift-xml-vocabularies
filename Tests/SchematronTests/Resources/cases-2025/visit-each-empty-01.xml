@@ -1,0 +1,21 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="visit-each-empty-01" features="2025">
+  <label>visit-each selecting nothing leaves the rule context</label>
+  <reference>src/schematron/deltas.xml#visit-each</reference>
+  <documents>
+    <primary filename="document.xml">
+      <p xmlns="">foo bar foo</p>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:pattern>
+        <sch:rule context="p" visit-each="()">
+          <sch:report test="self::p"/>
+        </sch:rule>
+      </sch:pattern>
+    </sch:schema>
+  </schemas>
+  <expectations xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+    <expectation test="count(//svrl:successful-report) = 1"/>
+  </expectations>
+</testcase>

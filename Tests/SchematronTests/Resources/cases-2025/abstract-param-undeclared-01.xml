@@ -1,0 +1,19 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="error" id="abstract-param-undeclared-01" features="2025">
+  <label>An instance may supply only declared parameters</label>
+  <reference>src/schematron/deltas.xml#params</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:pattern abstract="true" id="abs">
+        <sch:param name="context"/>
+        <sch:param name="placeholder"/>
+        <sch:rule context="$context"><sch:assert test="$placeholder = 0"/></sch:rule>
+      </sch:pattern>
+      <sch:pattern is-a="abs"><sch:param name="context" value="element"/><sch:param name="placeholder" value="1"/><sch:param name="extra" value="2"/></sch:pattern>
+    </sch:schema>
+  </schemas>
+</testcase>

@@ -1,0 +1,21 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="rules-container-01" features="2025">
+  <label>An abstract rule in rules is extended from any pattern</label>
+  <reference>src/schematron/deltas.xml#rules</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:rules>
+        <sch:rule abstract="true" id="ar"><sch:report test="true()"/></sch:rule>
+      </sch:rules>
+      <sch:pattern>
+        <sch:rule context="/">
+          <sch:extends rule="ar"/>
+        </sch:rule>
+      </sch:pattern>
+    </sch:schema>
+  </schemas>
+</testcase>

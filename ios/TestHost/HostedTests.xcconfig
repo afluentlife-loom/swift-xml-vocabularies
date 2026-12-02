@@ -1,0 +1,19 @@
+// Every test target of ios/TestHost.xcodeproj (cl plan-0359). Each is one
+// of the package's test targets, under the package's name, its sources
+// the package's Tests/NAME, built against the package's products.
+//
+// The two settings that make a bundle APP-HOSTED: xcodebuild refuses a
+// tool-hosted test bundle on a device destination ("Tool-hosted testing is
+// unavailable on device destinations"), and these name the empty TestHost
+// app as the process the bundle is injected into and linked against.
+TEST_HOST = $(BUILT_PRODUCTS_DIR)/TestHost.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TestHost
+BUNDLE_LOADER = $(TEST_HOST)
+
+// XCTest itself is built for iOS 17: a bundle for 16 links with a warning
+// for each of XCTest and libXCTestSwiftSupport. The libraries keep the
+// package's iOS 16; only the test bundles say 17.
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+
+GENERATE_INFOPLIST_FILE = YES
+PRODUCT_NAME = $(TARGET_NAME)
+PRODUCT_BUNDLE_IDENTIFIER = $(TEST_HOST_BUNDLE_PREFIX).$(PRODUCT_NAME:rfc1034identifier)

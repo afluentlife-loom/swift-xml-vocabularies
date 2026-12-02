@@ -1,0 +1,8 @@
+path	status	ms	warnings
+src/constructs.lisp	warned	2	A numeric argument was ignored in #2x. | A numeric argument was ignored in #2x.
+src/crlf.lisp	ok	0	
+src/edge.lisp	ok	0	
+src/empty.lisp	ok	0	
+src/pretty.lisp	ok	0	
+src/unbalanced.lisp	warned	0	src/unbalanced.lisp: damaged form at character 56: unmatched close parenthesis | src/unbalanced.lisp: damaged form at character 58: # followed by a terminator
+src/unclosed.lisp	warned	0	src/unclosed.lisp: unbalanced parentheses; read resumed at each ( in column 0 | src/unclosed.lisp: damaged form at character 0: LIST

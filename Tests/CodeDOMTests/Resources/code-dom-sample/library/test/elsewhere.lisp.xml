@@ -1,0 +1,11 @@
+<file name="elsewhere.lisp" path="test/elsewhere.lisp"><!--;;;; elsewhere.lisp — a file whose package, and one qualifier, exist in-->
+<!--;;;; no image. A reader that interns as it goes stops at the first form.-->
+<call name="IN-PACKAGE">(<head>in-package</head> <symbol name="TALLY-FIXTURE-NO-SUCH-PACKAGE">#:tally-fixture-no-such-package</symbol>)</call>
+
+<defun name="CALLS-ELSEWHERE">(<head>defun</head> calls-elsewhere <params>(<symbol name="X">x</symbol>)</params>
+  <body><call name="FROB" package="TALLY-FIXTURE-NO-SUCH-QUALIFIER">(<head>tally-fixture-no-such-qualifier:frob</head> <symbol name="X">x</symbol>
+                                        <keyword name="KEY">:key</keyword> <integer value="1">1</integer>)</call></body>)</defun>
+
+<defun name="AFTER-THE-UNKNOWN-TOKEN">(<head>defun</head><params/> after-the-unknown-token ()
+  <body><symbol name="TALLY-FIXTURE-UNIQUE-TOKEN-7Q">tally-fixture-unique-token-7q</symbol></body>)</defun>
+</file>

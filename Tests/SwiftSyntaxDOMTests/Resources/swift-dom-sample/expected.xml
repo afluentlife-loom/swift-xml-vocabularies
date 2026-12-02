@@ -1,0 +1,1278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by tools/swift-dom-oracle.sh from the CL swift-dom editor: do not edit. -->
+<results file="sample.swift">
+  <step n="1" name="rename a func" status="ok" reason="edit" revision="1" created="" retired="" inserted="" changed="1 2 12 13 26 28 141 142 146">
+    <splice offset="347" removed="describe" inserted="summary"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+func main() {
+    var c = Counter(name: "clicks")
+    c.increment()
+    c.increment(by: 2)
+    print(c.describe(), Shape.circle(radius: 1).area)
+}
+</text>
+  </step>
+  <step n="2" name="a string's value" status="ok" reason="edit" revision="2" created="443 444 445 446 447" retired="363 364 365 366 367" inserted="443 444 447" changed="1 2 329 330 340 342 343 344 348 349 352 354 358 359 362">
+    <splice offset="672" removed="&quot;clicks&quot;" inserted="&quot;taps \&quot;now\&quot;&quot;"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 2)
+    print(c.describe(), Shape.circle(radius: 1).area)
+}
+</text>
+  </step>
+  <step n="3" name="an integer's value" status="ok" reason="edit" revision="3" created="448" retired="396" inserted="448" changed="1 2 329 330 340 342 382 383 391 392 395">
+    <splice offset="726" removed="2" inserted="5"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 5)
+    print(c.describe(), Shape.circle(radius: 1).area)
+}
+</text>
+  </step>
+  <step n="4" name="a statement after one" status="ok" reason="edit" revision="4" created="449 450 451 452 453 454 455 456 457 458 459 460 461 462 463 464 465" retired="" inserted="449" changed="1 2 329 330 340 342">
+    <splice offset="705" removed="" inserted="&#10;    c.increment(by: 10)"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(c.describe(), Shape.circle(radius: 1).area)
+}
+</text>
+  </step>
+  <step n="5" name="a member before a documented one" status="ok" reason="edit" revision="5" created="466 467 468 469 470 471 472 473 474 475 476 477 478 479 480 481 482 483 484 485 486 487 488 489" retired="" inserted="466" changed="1 2 12 13 26 28">
+    <splice offset="213" removed="" inserted="    func reset() { count = 0 }&#10;"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    func reset() { count = 0 }
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(c.describe(), Shape.circle(radius: 1).area)
+}
+</text>
+  </step>
+  <step n="6" name="append a statement" status="ok" reason="edit" revision="6" created="490 491 492 493 494 495 496 497 498 499 500 501 502 503 504" retired="" inserted="490" changed="1 2 329 330 340 342">
+    <splice offset="837" removed="" inserted="&#10;    print(&quot;done&quot;)"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    func reset() { count = 0 }
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(c.describe(), Shape.circle(radius: 1).area)
+    print("done")
+}
+</text>
+  </step>
+  <step n="7" name="append an argument" status="ok" reason="edit" revision="7" created="505 506 507 508 509 510 511 512 513 514" retired="" inserted="505 506" changed="1 2 329 330 340 342 399 400 404 418">
+    <splice offset="836" removed="" inserted=", separator: &quot; &quot;"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    func reset() { count = 0 }
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(c.describe(), Shape.circle(radius: 1).area, separator: " ")
+    print("done")
+}
+</text>
+  </step>
+  <step n="8" name="set a labelled argument" status="ok" reason="edit" revision="8" created="515 516 517 518 519" retired="510 511 512 513 514" inserted="515 516 519" changed="1 2 329 330 340 342 399 400 404 506 509">
+    <splice offset="849" removed="&quot; &quot;" inserted="&quot;, &quot;"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    func reset() { count = 0 }
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(c.describe(), Shape.circle(radius: 1).area, separator: ", ")
+    print("done")
+}
+</text>
+  </step>
+  <step n="9" name="undo it" status="ok" reason="undo" revision="9" created="510 511 512 513 514" retired="515 516 517 518 519" inserted="510 511 514" changed="1 2 329 330 340 342 399 400 404 506 509">
+    <splice offset="849" removed="&quot;, &quot;" inserted="&quot; &quot;"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    func reset() { count = 0 }
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(c.describe(), Shape.circle(radius: 1).area, separator: " ")
+    print("done")
+}
+</text>
+  </step>
+  <step n="10" name="redo it" status="ok" reason="redo" revision="10" created="515 516 517 518 519" retired="510 511 512 513 514" inserted="515 516 519" changed="1 2 329 330 340 342 399 400 404 506 509">
+    <splice offset="849" removed="&quot; &quot;" inserted="&quot;, &quot;"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    func reset() { count = 0 }
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(c.describe(), Shape.circle(radius: 1).area, separator: ", ")
+    print("done")
+}
+</text>
+  </step>
+  <step n="11" name="delete a member" status="ok" reason="edit" revision="11" created="" retired="466 467 468 469 470 471 472 473 474 475 476 477 478 479 480 481 482 483 484 485 486 487 488 489" inserted="" changed="1 2 12 13 26 28">
+    <splice offset="213" removed="    func reset() { count = 0 }&#10;" inserted=""/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(c.describe(), Shape.circle(radius: 1).area, separator: ", ")
+    print("done")
+}
+</text>
+  </step>
+  <step n="12" name="delete an argument" status="ok" reason="edit" revision="12" created="" retired="405 406 407 408 409 410 411 412 413 414 415 416 417" inserted="" changed="1 2 329 330 340 342 399 400 404">
+    <splice offset="763" removed="c.describe(), " inserted=""/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area, separator: ", ")
+    print("done")
+}
+</text>
+  </step>
+  <step n="13" name="delete the last argument" status="ok" reason="edit" revision="13" created="" retired="505 506 507 508 509 515 516 517 518 519" inserted="" changed="1 2 329 330 340 342 399 400 404 418">
+    <splice offset="791" removed=", separator: &quot;, &quot;" inserted=""/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+</text>
+  </step>
+  <step n="14" name="a top-level declaration" status="ok" reason="edit" revision="14" created="520 521 522 523 524 525 526 527 528 529" retired="" inserted="520" changed="1 2">
+    <splice offset="630" removed="" inserted="&#10;&#10;typealias Count = Int"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+</text>
+  </step>
+  <step n="15" name="refused: unbalanced" status="refused" reason="damaged" revision="14">
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+</text>
+  </step>
+  <step n="16" name="refused: an identifier made a keyword" status="refused" reason="damaged" revision="14">
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+</text>
+  </step>
+  <step n="17" name="refused: not an atom" status="refused" reason="notAnAtom" revision="14">
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count += n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+</text>
+  </step>
+  <step n="18" name="replace an expression, its comment kept" status="ok" reason="edit" revision="15" created="530 531 532 533 534 535 536" retired="132 133 134 135 136 137 138" inserted="530" changed="1 2 12 13 26 28 100 101 127 129 130 131">
+    <splice offset="300" removed="count += n" inserted="count -= n"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count -= n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), square(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+</text>
+  </step>
+  <step n="19" name="replace text in a node" status="ok" reason="edit" revision="16" created="537 538 539 540" retired="217 219 222 223" inserted="537 538 539 540" changed="1 2 188 189 194 196 197 198 202 216 218 220 221">
+    <splice offset="456" removed="square(side" inserted="box(side"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count -= n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), box(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+</text>
+  </step>
+  <step n="20" name="refused: anchor absent" status="refused" reason="anchor" revision="16">
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count -= n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), box(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+</text>
+  </step>
+  <step n="21" name="refused: anchor twice" status="refused" reason="anchor" revision="16">
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count -= n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), box(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+</text>
+  </step>
+  <step n="22" name="an empty struct" status="ok" reason="edit" revision="17" created="541 542 543 544 545 546 547 548 549 550" retired="" inserted="541" changed="1 2">
+    <splice offset="832" removed="" inserted="&#10;&#10;struct Empty {}"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count -= n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), box(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+
+struct Empty {}
+</text>
+  </step>
+  <step n="23" name="append into empty braces" status="ok" reason="edit" revision="18" created="551 552 553 554 555 556 557 558 559 560 561 562 563 564" retired="549" inserted="551" changed="1 2 541 542 547">
+    <splice offset="848" removed="" inserted="&#10;    var x = 1&#10;"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count -= n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), box(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment()
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+
+struct Empty {
+    var x = 1
+}
+</text>
+  </step>
+  <step n="24" name="append into empty parens" status="ok" reason="edit" revision="19" created="565 566 567 568 569 570" retired="379" inserted="565" changed="1 2 329 330 340 342 370 371">
+    <splice offset="724" removed="" inserted="by: 3"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count -= n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), box(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment(by: 3)
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+
+struct Empty {
+    var x = 1
+}
+</text>
+  </step>
+  <step n="25" name="refused: append to a token" status="refused" reason="notAList" revision="19">
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count -= n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), box(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment(by: 3)
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+
+struct Empty {
+    var x = 1
+}
+</text>
+  </step>
+  <step n="26" name="one transaction, two edits" status="ok" reason="edit" revision="21" created="" retired="203 204 205 206 207 208 209 210 211 212 213 214 215" inserted="" changed="1 2 541 542 546 188 189 194 196 197 198 202">
+    <splice offset="846" removed="Empty" inserted="Blank"/>
+    <splice offset="432" removed="circle(radius: Double), " inserted=""/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count -= n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case box(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment(by: 3)
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+
+struct Blank {
+    var x = 1
+}
+</text>
+  </step>
+  <step n="27" name="undo the transaction" status="ok" reason="undo" revision="22" created="203 204 205 206 207 208 209 210 211 212 213 214 215" retired="" inserted="203" changed="1 2 541 542 546 188 189 194 196 197 198 202">
+    <splice offset="432" removed="" inserted="circle(radius: Double), "/>
+    <splice offset="846" removed="Blank" inserted="Empty"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    public mutating func increment(by n: Int = 1) {
+        count -= n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), box(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment(by: 3)
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+
+struct Empty {
+    var x = 1
+}
+</text>
+  </step>
+  <step n="28" name="a modifier, space-separated" status="ok" reason="edit" revision="23" created="571 572" retired="" inserted="571" changed="1 2 12 13 26 28 100 101 103">
+    <splice offset="244" removed="" inserted="nonisolated "/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    nonisolated public mutating func increment(by n: Int = 1) {
+        count -= n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), box(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment(by: 3)
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+
+struct Empty {
+    var x = 1
+}
+</text>
+  </step>
+  <step n="29" name="a parameter on its own line" status="ok" reason="edit" revision="24" created="573 574 575 576 577 578 579 580 581 582 583 584 585" retired="" inserted="573 574" changed="1 2 12 13 26 28 100 101 110 111 113 114">
+    <splice offset="300" removed="" inserted=", times k: Int = 1"/>
+    <text>import Foundation
+
+/// A counter, for the swift-dom differential.
+public struct Counter: Equatable {
+    public private(set) var count = 0
+    let name: String
+
+    public init(name: String) { self.name = name }
+
+    /// Add N (default 1).
+    nonisolated public mutating func increment(by n: Int = 1, times k: Int = 1) {
+        count -= n   // never negative
+    }
+
+    func summary() -&gt; String {
+        "\(name): \(count) — ✓"
+    }
+}
+
+enum Shape {
+    case circle(radius: Double), box(side: Double)
+
+    var area: Double {
+        switch self {
+        case .circle(let r): return .pi * r * r
+        case .square(let s): return s * s
+        }
+    }
+}
+
+typealias Count = Int
+
+func main() {
+    var c = Counter(name: "taps \"now\"")
+    c.increment(by: 3)
+    c.increment(by: 10)
+    c.increment(by: 5)
+    print(Shape.circle(radius: 1).area)
+    print("done")
+}
+
+struct Empty {
+    var x = 1
+}
+</text>
+  </step>
+</results>

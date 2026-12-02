@@ -1,0 +1,47 @@
+# engine 41df38e0 (src/schematron, test/schematron at 149a87be), SBCL 2.6.9
+suite	case	schema	kind	location	test	id	role	flag	severity	text
+conformance	extends-recursive	1	successful-report	/	true()					
+conformance	include-recursive	1	successful-report	/	true()					
+conformance	let-value-element-content-01	1	failed-assert	/	count(html:p) = 1					
+conformance	pattern-abstract-01	1	failed-assert	/Q{}element[1]	1 = 0					
+conformance	pattern-subordinate-document-01	1	successful-report	/	root					
+conformance	pattern-subordinate-document-02	1	successful-report	/	root					
+conformance	rule-abstract-01	1	successful-report	/Q{}element[1]	self::element					
+conformance	rule-context-attribute-01	1	failed-assert	/Q{tag:dmaus@dmaus.name,2019:Schematron:Testsuite}element[1]/@attribute	false()					
+conformance	rule-context-comment-01	1	failed-assert	/Q{tag:dmaus@dmaus.name,2019:Schematron:Testsuite}root[1]/comment()[1]	false()					
+conformance	rule-context-element-01	1	failed-assert	/Q{}element[1]	false()					
+conformance	rule-context-pi-01	1	failed-assert	/Q{tag:dmaus@dmaus.name,2019:Schematron:Testsuite}root[1]/processing-instruction(processing-instruction)[1]	false()					
+conformance	rule-context-root-01	1	failed-assert	/	false()					
+conformance	rule-context-text-01	1	failed-assert	/Q{tag:dmaus@dmaus.name,2019:Schematron:Testsuite}root[1]/text()[1]	false()					
+conformance	svrl-diagnostic-01	1	successful-report	/	true()					
+conformance	svrl-diagnostic-02	1	successful-report	/	true()					
+conformance	svrl-name-nopath-01	1	successful-report	/Q{}element[1]	true()					\n            element\n          
+conformance	svrl-name-path-01	1	successful-report	/Q{}element[1]	true()					\n            value\n          
+conformance	svrl-property-01	1	successful-report	/	true()					
+conformance	svrl-property-copy-of	1	failed-assert	/Q{}element[1]	false()					
+conformance	svrl-value-of-01	1	successful-report	/Q{}element[1]	true()					\n            Text content\n          
+cases-2025	abstract-param-declared-01	1	failed-assert	/Q{}element[1]	1 = 0					
+cases-2025	abstract-param-default-01	1	failed-assert	/Q{}element[1]	1 = 0					
+cases-2025	diagnostic-role-01	1	failed-assert	/	false()					
+cases-2025	dynamic-in-emph-01	1	failed-assert	/	false()					Found element.
+cases-2025	group-all-rules-fire-01	1	successful-report	/Q{}element[1]	true()	r1				
+cases-2025	group-all-rules-fire-01	1	successful-report	/Q{}element[1]	true()	r2				
+cases-2025	group-all-rules-fire-02	1	failed-assert	/Q{}element[1]	false()					
+cases-2025	lang-diagnostic-01	1	failed-assert	/	false()					Wrong.
+cases-2025	lang-extends-fixup-01	1	successful-report	/	true()					Trouvé.
+cases-2025	lang-include-fixup-01	1	successful-report	/	true()					Gefunden.
+cases-2025	lang-inherited-01	1	failed-assert	/	false()					Falsch.
+cases-2025	library-01	1	successful-report	/	true()					
+cases-2025	phase-from-01	1	successful-report	/Q{}root[1]/Q{}b[1]/Q{}a[1]	true()					
+cases-2025	phase-when-true-01	1	failed-assert	/Q{}element[1]	false()					
+cases-2025	rules-container-01	1	successful-report	/	true()					
+cases-2025	severity-01	1	failed-assert	/	false()				warning	
+cases-2025	subject-assert-01	1	successful-report	/Q{}table[1]	true()					
+cases-2025	subject-assert-01	1	successful-report	/Q{}table[1]	true()					
+cases-2025	subject-override-01	1	successful-report	/Q{}table[1]/Q{}row[1]	true()					
+cases-2025	subject-override-01	1	successful-report	/Q{}table[1]/Q{}row[2]	true()					
+cases-2025	subject-rule-01	1	successful-report	/Q{}table[1]	true()					
+cases-2025	subject-rule-01	1	successful-report	/Q{}table[1]	true()					
+cases-2025	visit-each-01	1	successful-report	/Q{}p[1]	. = 'foo'					
+cases-2025	visit-each-01	1	successful-report	/Q{}p[1]	. = 'foo'					
+cases-2025	visit-each-empty-01	1	successful-report	/Q{}p[1]	self::p					

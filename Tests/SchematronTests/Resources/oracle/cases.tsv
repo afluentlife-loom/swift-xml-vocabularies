@@ -1,0 +1,84 @@
+# engine 41df38e0 (src/schematron, test/schematron at 149a87be), SBCL 2.6.9
+suite	case	schema	verdict	outcome	stage	fired	failed	reports
+conformance	extends-baseuri-fixup	1	pass	valid		1	0	0
+conformance	extends-recursive	1	pass	invalid		1	0	1
+conformance	include-baseuri-fixup	1	pass	valid		1	0	0
+conformance	include-recursive	1	pass	invalid		1	0	1
+conformance	let-name-collision-error-01	1	pass	error	compile	0	0	0
+conformance	let-name-collision-error-02	1	pass	error	compile	0	0	0
+conformance	let-name-collision-error-03	1	pass	error	compile	0	0	0
+conformance	let-name-collision-error-04	1	pass	error	compile	0	0	0
+conformance	let-name-collision-error-05	1	pass	error	compile	0	0	0
+conformance	let-name-collision-error-06	1	pass	error	compile	0	0	0
+conformance	let-pattern-global-01	1	pass	valid		2	0	0
+conformance	let-reference-undefined-01	1	pass	error	generated	0	0	0
+conformance	let-reference-undefined-02	1	pass	error	generated	0	0	0
+conformance	let-reference-undefined-03	1	pass	error	generated	0	0	0
+conformance	let-reference-undefined-04	1	pass	error	generated	0	0	0
+conformance	let-reference-undefined-05	1	pass	error	generated	0	0	0
+conformance	let-reference-undefined-06	1	pass	error	generated	0	0	0
+conformance	let-reference-undefined-07	1	pass	error	generated	0	0	0
+conformance	let-rule-global-01	1	pass	valid		1	0	0
+conformance	let-rule-global-02	1	pass	valid		1	0	0
+conformance	let-scope-pattern-01	1	fail	error	compile	0	0	0
+conformance	let-scope-phase-01	1	pass	valid		1	0	0
+conformance	let-scope-rule-01	1	pass	valid		2	0	0
+conformance	let-value-element-content-01	1	fail	invalid		1	1	0
+conformance	let-value-element-content-01	2	fail	valid		1	0	0
+conformance	pattern-abstract-01	1	pass	invalid		1	1	0
+conformance	pattern-subordinate-document-01	1	pass	invalid		1	0	1
+conformance	pattern-subordinate-document-02	1	pass	invalid		1	0	1
+conformance	rule-abstract-01	1	pass	invalid		1	0	1
+conformance	rule-abstract-02	1	pass	error	expand	0	0	0
+conformance	rule-context-attribute-01	1	pass	invalid		1	1	0
+conformance	rule-context-comment-01	1	pass	invalid		1	1	0
+conformance	rule-context-element-01	1	pass	invalid		1	1	0
+conformance	rule-context-pi-01	1	pass	invalid		1	1	0
+conformance	rule-context-root-01	1	pass	invalid		1	1	0
+conformance	rule-context-text-01	1	pass	invalid		1	1	0
+conformance	rule-context-variable-01	1	pass	valid		1	0	0
+conformance	rule-context-variable-02	1	pass	valid		1	0	0
+conformance	rule-context-variable-03	1	pass	valid		1	0	0
+conformance	rule-order-01	1	pass	valid		1	0	0
+conformance	schema-default-phase-01	1	pass	valid		1	0	0
+conformance	schema-default-phase-02	1	pass	valid		1	0	0
+conformance	xslt-key-01	1	pass	valid		1	0	0
+conformance	xslt-key-element-content-01	1	pass	valid		1	0	0
+conformance	svrl-diagnostic-01	1	pass	invalid		1	0	1
+conformance	svrl-diagnostic-02	1	pass	invalid		1	0	1
+conformance	svrl-name-nopath-01	1	pass	invalid		1	0	1
+conformance	svrl-name-path-01	1	pass	invalid		1	0	1
+conformance	svrl-property-01	1	pass	invalid		1	0	1
+conformance	svrl-property-copy-of	1	pass	invalid		1	1	0
+conformance	svrl-value-of-01	1	pass	invalid		1	0	1
+cases-2025	abstract-param-declared-01	1	pass	invalid		1	1	0
+cases-2025	abstract-param-default-01	1	pass	invalid		1	1	0
+cases-2025	abstract-param-missing-01	1	pass	error	expand	0	0	0
+cases-2025	abstract-param-undeclared-01	1	pass	error	expand	0	0	0
+cases-2025	diagnostic-role-01	1	pass	invalid		1	1	0
+cases-2025	dynamic-in-emph-01	1	pass	invalid		1	1	0
+cases-2025	fired-rule-document-01	1	pass	valid		1	0	0
+cases-2025	group-all-rules-fire-01	1	pass	invalid		2	0	2
+cases-2025	group-all-rules-fire-02	1	pass	invalid		2	1	0
+cases-2025	lang-diagnostic-01	1	pass	invalid		1	1	0
+cases-2025	lang-extends-fixup-01	1	pass	invalid		1	0	1
+cases-2025	lang-include-fixup-01	1	pass	invalid		1	0	1
+cases-2025	lang-inherited-01	1	pass	invalid		1	1	0
+cases-2025	let-as-type-error-01	1	pass	error	generated	0	0	0
+cases-2025	library-01	1	pass	invalid		2	0	1
+cases-2025	pattern-role-01	1	pass	valid		1	0	0
+cases-2025	phase-from-01	1	pass	invalid		1	0	1
+cases-2025	phase-from-empty-01	1	pass	valid		0	0	0
+cases-2025	phase-when-false-01	1	pass	valid		0	0	0
+cases-2025	phase-when-true-01	1	pass	invalid		1	1	0
+cases-2025	rule-title-name-01	1	pass	valid		1	0	0
+cases-2025	rules-container-01	1	pass	invalid		1	0	1
+cases-2025	schema-param-01	1	pass	valid		1	0	0
+cases-2025	schema-param-override-01	1	pass	valid		1	0	0
+cases-2025	schematron-edition-01	1	pass	valid		1	0	0
+cases-2025	severity-01	1	pass	invalid		1	1	0
+cases-2025	subject-assert-01	1	pass	invalid		2	0	2
+cases-2025	subject-override-01	1	pass	invalid		2	0	2
+cases-2025	subject-rule-01	1	pass	invalid		2	0	2
+cases-2025	visit-each-01	1	pass	invalid		1	0	2
+cases-2025	visit-each-empty-01	1	pass	invalid		1	0	1

@@ -1,0 +1,19 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="abstract-param-default-01" features="2025">
+  <label>A declared value is the default when the instance omits it</label>
+  <reference>src/schematron/deltas.xml#params</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:pattern abstract="true" id="abs">
+        <sch:param name="context"/>
+        <sch:param name="placeholder" value="1"/>
+        <sch:rule context="$context"><sch:assert test="$placeholder = 0"/></sch:rule>
+      </sch:pattern>
+      <sch:pattern is-a="abs"><sch:param name="context" value="element"/></sch:pattern>
+    </sch:schema>
+  </schemas>
+</testcase>

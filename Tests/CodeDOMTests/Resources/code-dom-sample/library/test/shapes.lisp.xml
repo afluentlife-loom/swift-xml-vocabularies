@@ -1,0 +1,62 @@
+<file name="shapes.lisp" path="test/shapes.lisp"><!--;;;; shapes.lisp — the shapes a reader gets wrong first.-->
+<!--;;;; Dotted tails, keyword heads, (setf NAME) definitions, and constructs-->
+<!--;;;; where a name or a list stands in a definer's own positions.-->
+<call name="IN-PACKAGE">(<head>in-package</head> <symbol name="TALLY/TEST">#:tally/test</symbol>)</call>
+<defparameter name="*UNQUOTED-TAILS*">
+<!--;;; Dotted tails. A tail the reader makes an atom — ,x ,@x #(…) — and a-->
+<!--;;; backquoted tail stay whole; a tail the reader makes a list splices.-->
+(<head>defparameter</head> *unquoted-tails* <backquote>`<list>(<list>(<symbol name="KA">ka</symbol> . <unquote>,<symbol name="X">x</symbol></unquote>)</list> <list>(<symbol name="KB">kb</symbol> . <unquote-splicing>,@<symbol name="Y">y</symbol></unquote-splicing>)</list>)</list></backquote>)</defparameter>
+
+<defparameter name="*OTHER-TAILS*">(<head>defparameter</head> *other-tails* <backquote>`<list>(<list>(<symbol name="KC">kc</symbol> . <vector>#(<integer value="1">1</integer> <integer value="2">2</integer>)</vector>)</list> <list>(<symbol name="KD">kd</symbol> . <backquote>`<symbol name="Z">z</symbol></backquote>)</list>)</list></backquote>)</defparameter>
+
+<defparameter name="*LIST-TAIL*">(<head>defparameter</head> *list-tail* <quote operator="quote">'<call name="A">(<head>a</head> . (<symbol name="B">b</symbol> <symbol name="C">c</symbol>))</call></quote>)</defparameter>
+
+<defparameter name="*PROPER-TWIN*">(<head>defparameter</head> *proper-twin* <quote operator="quote">'<call name="A">(<head>a</head> <symbol name="B">b</symbol> <symbol name="C">c</symbol>)</call></quote>)</defparameter>
+
+<defparameter name="*ATOM-TAIL*">(<head>defparameter</head> *atom-tail* <quote operator="quote">'<list>(<symbol name="E">e</symbol> . <symbol name="F">f</symbol>)</list></quote>)</defparameter>
+<defparameter name="*KEYWORD-HEADS*">
+<!--;;; A keyword names no operator: a list it heads is data, whatever the-->
+<!--;;; keyword's name.-->
+(<head>defparameter</head> *keyword-heads*
+  <quote operator="quote">'<list>(<call name="LET">(<head>:let</head> <string value="let">"let"</string> <string value=":=">":="</string> <string value="return">"return"</string>)</call> <call name="LET*">(<head>:let*</head> <string value="a">"a"</string> <string value="b">"b"</string>)</call> <call name="DEFUN">(<head>:defun</head> <string value="f">"f"</string> <string value="g">"g"</string>)</call>
+    <call name="WHEN">(<head>:when</head> <string value="w">"w"</string> <string value="x">"x"</string>)</call> <call name="QUOTE">(<head>:quote</head> <string value="q">"q"</string>)</call> <call name="FUNCTION">(<head>:function</head> <string value="h">"h"</string>)</call> <call name="LAMBDA">(<head>:lambda</head> <string value="l">"l"</string> <string value="m">"m"</string>)</call>)</list></quote>)</defparameter>
+<defstruct name="POINT">
+<!--;;; Definer shapes.-->
+(<head>defstruct</head> <options>(<head>point</head> <call name="CONSTRUCTOR">(<head>:constructor</head> <symbol name="MAKE-POINT">make-point</symbol> <call name="X">(<head>x</head> <symbol name="Y">y</symbol>)</call>)</call>)</options>
+  <docstring value="A point.">"A point."</docstring>
+  <slots><slot name="X">(<head>x</head> <integer value="0">0</integer> <keyword name="TYPE">:type</keyword> <symbol name="FIXNUM">fixnum</symbol>)</slot>
+  <slot name="Y">y</slot></slots>)</defstruct>
+
+<defstruct name="BARE">(<head>defstruct</head> bare <slots><slot name="A">a</slot> <slot name="B">b</slot></slots>)</defstruct>
+
+<defun name="(SETF POINT-PAIR)">(<head>defun</head> (setf point-pair) <params>(<symbol name="VALUE">value</symbol> <symbol name="POINT">point</symbol>)</params>
+  <body><call name="SETF">(<head>setf</head> <call name="POINT-X">(<head>point-x</head> <symbol name="POINT">point</symbol>)</call> <call name="CAR">(<head>car</head> <symbol name="VALUE">value</symbol>)</call>
+        <call name="POINT-Y">(<head>point-y</head> <symbol name="POINT">point</symbol>)</call> <call name="CDR">(<head>cdr</head> <symbol name="VALUE">value</symbol>)</call>)</call></body>)</defun>
+
+<defmethod name="(SETF SLOT-OF)" qualifiers="AFTER">(<head>defmethod</head> (setf slot-of) :after <params>(<symbol name="VALUE">value</symbol> <call name="OBJECT">(<head>object</head> <symbol name="CONS">cons</symbol>)</call>)</params>
+  <body><symbol name="VALUE">value</symbol></body>)</defmethod>
+
+<defmacro name="DEFINE-THING">(<head>defmacro</head> define-thing <params>(<symbol name="NAME">name</symbol> <symbol name="PARAMS">params</symbol> <symbol name="SUPERS">supers</symbol> <symbol name="BINDINGS">bindings</symbol> <symbol name="CLAUSES">clauses</symbol>)</params>
+  <body><backquote>`<progn operator="progn">(<head>progn</head>
+     <defun name=",name">(<head>defun</head> ,name <params><unquote>,<symbol name="PARAMS">params</symbol></unquote></params> <body><let operator="let">(<head>let</head> <bindings><unquote>,<symbol name="BINDINGS">bindings</symbol></unquote></bindings> <body><call name="LIST">(<head>list</head> <unquote-splicing>,@<symbol name="PARAMS">params</symbol></unquote-splicing>)</call></body>)</let></body>)</defun>
+     <defclass name=",name" superclasses=",supers">(<head>defclass</head> ,name <superclasses><unquote>,<symbol name="SUPERS">supers</symbol></unquote></superclasses><slots/> ())</defclass>
+     <let operator="let">(<head>let</head> <bindings>(<feature expression="sbcl" polarity="+">#+sbcl <call name="B">(<head>b</head> <integer value="1">1</integer>)</call></feature>)</bindings> <body><symbol name="B">b</symbol></body>)</let>
+     <case operator="case">(<head>case</head> <keyform><symbol name="K">k</symbol></keyform> <unquote-splicing>,@<symbol name="CLAUSES">clauses</symbol></unquote-splicing>)</case>)</progn></backquote></body>)</defmacro>
+
+<defun name="SEQUENTIAL">(<head>defun</head> sequential <params>(<symbol name="A">a</symbol>)</params>
+  <body><let-star operator="let*">(<head>let*</head> <bindings>(<binding name="B">(<head>b</head> <symbol name="A">a</symbol>)</binding> <binding name="C">(<head>c</head> <symbol name="B">b</symbol>)</binding>)</bindings>
+    <body><do-star operator="do*">(<head>do*</head> <list>(<call name="I">(<head>i</head> <integer value="0">0</integer> <call name="1+">(<head>1+</head> <symbol name="I">i</symbol>)</call>)</call>)</list> <list>(<call name="&gt;">(<head>&gt;</head> <symbol name="I">i</symbol> <symbol name="C">c</symbol>)</call>)</list> <call name="PRINT">(<head>print</head> <symbol name="B">b</symbol>)</call>)</do-star></body>)</let-star></body>)</defun>
+
+<defun name="CONDITIONAL">(<head>defun</head><params/> conditional ()
+  <body><feature expression="sbcl" polarity="+">#+sbcl <call name="SBCL-ONLY">(<head>sbcl-only</head>)</call></feature>
+  <feature expression="sbcl" polarity="-">#-sbcl <call name="ELSEWHERE">(<head>elsewhere</head>)</call></feature>
+  <backquote>`<call name="A">(<head>a</head> <unquote>,<call name="B">(<head>b</head>)</call></unquote> <unquote-splicing>,@<call name="C">(<head>c</head>)</call></unquote-splicing>)</call></backquote></body>)</defun>
+
+<call name="DEFTEST">(<head>deftest</head> <symbol name="SCAN-COUNTS-WORDS">scan-counts-words</symbol> <symbol name="NIL">()</symbol>
+  <call name="IS">(<head>is</head> <call name="=">(<head>=</head> <integer value="3">3</integer> <call name="COUNT-WORDS" package="TALLY">(<head>tally:count-words</head> <string value="one two three">"one two three"</string>)</call>)</call>)</call>
+  <call name="IS">(<head>is</head> <call name="EQUAL">(<head>equal</head> <quote operator="quote">'<symbol name="NIL">()</symbol></quote> <call name="SCAN" package="TALLY">(<head>tally:scan</head> <string value="">""</string>)</call>)</call>)</call>)</call>
+
+<call name="DEFTEST">(<head>deftest</head> <symbol name="SUMMARIES-ADD-UP">summaries-add-up</symbol> <symbol name="NIL">()</symbol>
+  <let operator="let">(<head>let</head> <bindings>(<binding name="RECORDS">(<head>records</head> <call name="LIST">(<head>list</head> <call name="MAKE-COUNTS" package="TALLY">(<head>tally:make-counts</head> <keyword name="WORDS">:words</keyword> <integer value="2">2</integer>)</call> <call name="MAKE-COUNTS" package="TALLY">(<head>tally:make-counts</head> <keyword name="WORDS">:words</keyword> <integer value="5">5</integer>)</call>)</call>)</binding>)</bindings>
+    <body><call name="IS">(<head>is</head> <call name="=">(<head>=</head> <integer value="7">7</integer> <call name="COUNTS-WORDS" package="TALLY">(<head>tally:counts-words</head> <call name="TOTAL" package="TALLY">(<head>tally::total</head> <symbol name="RECORDS">records</symbol>)</call>)</call>)</call>)</call></body>)</let>)</call>
+</file>

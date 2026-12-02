@@ -1,0 +1,45 @@
+# tools/unicode-pins.tsv — the Unicode Character Database versions this
+# package generates tables from: ONE ROW PER VERSION. Read by
+# tools/unicode-tables.sh (fetch, verify, generate) and by
+# Tests/XPathTests/UnicodeTableDriftTests.swift (the drift guard).
+#
+# Each row pins three files by SHA-256: UnicodeData.txt (general
+# categories, canonical combining classes, decomposition mappings),
+# CompositionExclusions.txt (the composition exclusions UAX #15 §5 lists;
+# the singletons and non-starter decompositions are derived from
+# UnicodeData) and Blocks.txt (the `\p{IsX}` block ranges). A file whose
+# hash is not the pinned one is REFUSED: a moved upstream is a message,
+# not a silently different table.
+#
+# Retrieved from https://www.unicode.org/Public/ — 15.1.0 and 9.0.0 on
+# 2026-10-22 (swift-l10), the other five on 2026-10-22 (swift-l12).
+# Licence: the Unicode License v3 (https://www.unicode.org/license.txt),
+# which permits redistribution of the data and of tables derived from it
+# with the copyright notice; the generated files carry it.
+#
+# scope: `default` is generated into Sources/XPath as Swift
+# (UnicodeTables_<v>.generated.swift): the version a run gets when it asks
+# for none. Exactly one row; UnicodeDatabase.shipped names it. `bundled`
+# is generated into Sources/XPath/Resources/Unicode/ucd-<v>.bin, a compact
+# binary the engine loads on first use (UnicodeDatabase.forVersion).
+#
+# source: where the three files are, under https://www.unicode.org/Public/.
+# `ucd` is the layout of 4.1.0 and later: <v>/ucd/<Name>.txt. Earlier
+# releases are flat directories whose files carry their own revision
+# numbers, so the row names the three paths (UnicodeData, then
+# CompositionExclusions, then Blocks), comma-separated. 3.1.0 is
+# 3.1-Update/, whose Blocks file is revision 4 and its exclusions
+# revision 3; both are that release's own (its ReadMe-3.1.0.txt).
+#
+# A new Unicode version is a new row here, `zsh tools/unicode-tables.sh`,
+# and `swift test`: see docs/UNICODE.md.
+#
+# version	scope	UnicodeData.txt	CompositionExclusions.txt	Blocks.txt	source
+15.1.0	default	2fc713e6a31a87c4850a37fe2caffa4218180fadb5de86b43a143ddb4581fb86	59d2d9e3dfdf0a999cf9dae11d594f053631222679a2f5710315ea07f7fe82af	443ee0524a775bf021777c296f5b591b5611c8aef6bc922887d27b0bc13892b5	ucd
+9.0.0	bundled	68dfc414d28257b9b5d6ddbb8b466c768c00ebdf6cbf7784364a9b6cad55ee8f	5623df16856ad4007c60bdfff6f054e087521becd24cb4006be69c3a1d851aee	612127d4889032e55d82522e4a0c19793bda8aa8da14ecb3c696d17c83e6be13	ucd
+7.0.0	bundled	bfa3da58ea982199829e1107ac5a9a544b83100470a2d0cc28fb50ec234cb840	8be553529f7dd22e3e0ffa25eb3f1743f5243bbfe868559be73bf3a163c21913	7f5a1b4a346c6cdbe948d3baf50fc31fff29c26bcd4ad422dc1fbcc1c23b0bde	ucd
+6.2.0	bundled	8b2cd18247527aa08ec320c3352b6a01b95d63199f20b3b593ea5d5217bdd170	3b3f5051bd74e21df7f2b1b264ead48be626cdeefb061c04ce7280a2358efff9	4d839959fc2666da30014a07e09c222104c32f4491d4c943e0697ee0a4c81e02	ucd
+6.0.0	bundled	90b45b777346bef027556f9c6cb3ea5d7d745bd60d6762855c08d8a22d34f771	02aeca0fdf5df2b753e3a8f597858ba6e70786cfedb9f9ef2f1f380a5e30302f	bddae53925efebe265e170e9dfd34811a584e5f59d2b18e3d9f9c7f5c8eb9c08	ucd
+5.2.0	bundled	e066e0685b870d0c205530e827c18f76ddf01293c26adbfbec9338f27b239f85	cce4d3cb4b3a81e02ae913badea930af55f9505c1517b2905cae84006572274d	5d4594643c0b46ca5124f8bf3f840e624c18e7ab232d268120f0ef0097547c12	ucd
+4.1.0	bundled	a9f03f6a061ee210c53e33782288a208bed48c65c70d307b2b214989cedfdab0	1003a6896078e77532a017b135762501ff0a540ba33694e32b6177f093ebe6b2	00519447128049219595ca8649d50160b613eb30fcfdb05acdac5da5287e8bd5	ucd
+3.1.0	bundled	8e57884da0da3a66782b8a6332a601fccbcae9ed0060e12501aca02fa56ffecd	49a9f44c794034717f7b1484278a7f953cd141733e2c20baff1219ee7d25e549	00cdecb26876e7576abb724e39fafb78be24c2f34fe59b94deb70e8262f7bba5	3.1-Update/UnicodeData-3.1.0.txt,3.1-Update/CompositionExclusions-3.txt,3.1-Update/Blocks-4.txt

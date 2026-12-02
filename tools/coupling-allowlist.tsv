@@ -1,0 +1,5 @@
+# tools/coupling-allowlist.tsv — the library files allowed one coupling that
+# tools/coupling-check.sh would otherwise refuse. One row per file and rule:
+#   FILE<TAB>RULE<TAB>REASON
+# FILE is relative to the package root (Sources/...); RULE is a rule name from
+# the check's table. A row without a reason is not a row. Empty on 2026-10-22.

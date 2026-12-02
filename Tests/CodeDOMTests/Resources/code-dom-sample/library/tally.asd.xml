@@ -1,0 +1,112 @@
+<file name="tally.asd" path="tally.asd"><!--;;;; tally.asd — system definitions for TALLY, a small made-up library-->
+<!--;;;; that counts words, lines and characters in text. Written as a-->
+<!--;;;; fixture for the code DOM reader: one file shaped like a real-->
+<!--;;;; multi-system .asd, with nothing in it that belongs to anyone.-->
+
+<call name="DEFSYSTEM">(<head>defsystem</head> <string value="tally">"tally"</string>
+  <keyword name="DESCRIPTION">:description</keyword> <string value="Word, line and character statistics over text.">"Word, line and character statistics over text."</string>
+  <keyword name="VERSION">:version</keyword> <string value="0.3.1">"0.3.1"</string>
+  <keyword name="AUTHOR">:author</keyword> <string value="Example Author">"Example Author"</string>
+  <keyword name="LICENSE">:license</keyword> <string value="MIT">"MIT"</string>
+  <keyword name="SERIAL">:serial</keyword> <symbol name="T">t</symbol>
+  <keyword name="DEPENDS-ON">:depends-on</keyword> <list>(<string value="tally/core">"tally/core"</string> <string value="tally/records">"tally/records"</string> <string value="tally/report">"tally/report"</string>)</list>
+  <keyword name="IN-ORDER-TO">:in-order-to</keyword> <list>(<call name="TEST-OP">(<head>test-op</head> <call name="TEST-OP">(<head>test-op</head> <string value="tally/test">"tally/test"</string>)</call>)</call>)</list>)</call>
+
+<call name="DEFSYSTEM">(<head>defsystem</head> <string value="tally/core">"tally/core"</string>
+  <keyword name="DESCRIPTION">:description</keyword> <string value="The scanner and the counting loop.">"The scanner and the counting loop."</string>
+  <keyword name="AUTHOR">:author</keyword> <string value="Example Author">"Example Author"</string>
+  <keyword name="LICENSE">:license</keyword> <string value="MIT">"MIT"</string>
+  <keyword name="PATHNAME">:pathname</keyword> <string value="src/">"src/"</string>
+  <keyword name="COMPONENTS">:components</keyword> <list>(<call name="FILE">(<head>:file</head> <string value="package">"package"</string>)</call>
+               <call name="FILE">(<head>:file</head> <string value="reader">"reader"</string> <keyword name="DEPENDS-ON">:depends-on</keyword> <list>(<string value="package">"package"</string>)</list>)</call>
+               <call name="FILE">(<head>:file</head> <string value="numbers">"numbers"</string> <keyword name="DEPENDS-ON">:depends-on</keyword> <list>(<string value="package">"package"</string>)</list>)</call>)</list>)</call>
+
+<call name="DEFSYSTEM">(<head>defsystem</head> <string value="tally/records">"tally/records"</string>
+  <keyword name="DESCRIPTION">:description</keyword> <string value="Records for the counts, with their own equality.">"Records for the counts, with their own equality."</string>
+  <keyword name="AUTHOR">:author</keyword> <string value="Example Author">"Example Author"</string>
+  <keyword name="LICENSE">:license</keyword> <string value="MIT">"MIT"</string>
+  <keyword name="DEPENDS-ON">:depends-on</keyword> <list>(<string value="tally/core">"tally/core"</string>)</list>
+  <keyword name="PATHNAME">:pathname</keyword> <string value="src/">"src/"</string>
+  <keyword name="COMPONENTS">:components</keyword> <list>(<call name="FILE">(<head>:file</head> <string value="records">"records"</string>)</call>)</list>)</call>
+
+<call name="DEFSYSTEM">(<head>defsystem</head> <string value="tally/report">"tally/report"</string>
+  <keyword name="DESCRIPTION">:description</keyword> <string value="Plain-text and CSV reports.">"Plain-text and CSV reports."</string>
+  <keyword name="AUTHOR">:author</keyword> <string value="Example Author">"Example Author"</string>
+  <keyword name="LICENSE">:license</keyword> <string value="MIT">"MIT"</string>
+  <keyword name="DEPENDS-ON">:depends-on</keyword> <list>(<string value="tally/records">"tally/records"</string>)</list>
+  <keyword name="COMPONENTS">:components</keyword> <list>(<call name="MODULE">(<head>:module</head> <string value="report">"report"</string>
+                <keyword name="PATHNAME">:pathname</keyword> <string value="src/report/">"src/report/"</string>
+                <keyword name="SERIAL">:serial</keyword> <symbol name="T">t</symbol>
+                <keyword name="COMPONENTS">:components</keyword> <list>(<call name="FILE">(<head>:file</head> <string value="text">"text"</string>)</call>
+                             <call name="FILE">(<head>:file</head> <string value="csv">"csv"</string>)</call>)</list>)</call>)</list>)</call>
+<call name="DEFSYSTEM">
+<!--;;; Optional back ends. A feature expression decides which one loads;-->
+<!--;;; the reader keeps both branches whatever the image's features are.-->
+(<head>defsystem</head> <string value="tally/fast-io">"tally/fast-io"</string>
+  <keyword name="DESCRIPTION">:description</keyword> <string value="Byte-level input, where the implementation allows it.">"Byte-level input, where the implementation allows it."</string>
+  <keyword name="AUTHOR">:author</keyword> <string value="Example Author">"Example Author"</string>
+  <keyword name="LICENSE">:license</keyword> <string value="MIT">"MIT"</string>
+  <keyword name="DEPENDS-ON">:depends-on</keyword> <list>(<string value="tally/core">"tally/core"</string>
+               <feature expression="sbcl" polarity="+">#+sbcl <string value="sb-posix">"sb-posix"</string></feature>
+               <feature expression="sbcl" polarity="-">#-sbcl <string value="tally/portable-io">"tally/portable-io"</string></feature>)</list>
+  <keyword name="COMPONENTS">:components</keyword> <list>(<feature expression="(or sbcl ccl)" polarity="+">#+(or sbcl ccl) <call name="FILE">(<head>:file</head> <string value="src/fast-io">"src/fast-io"</string>)</call></feature>
+               <feature expression="(or sbcl ccl)" polarity="-">#-(or sbcl ccl) <call name="FILE">(<head>:file</head> <string value="src/slow-io">"src/slow-io"</string>)</call></feature>)</list>)</call>
+
+<call name="DEFSYSTEM">(<head>defsystem</head> <string value="tally/portable-io">"tally/portable-io"</string>
+  <keyword name="DESCRIPTION">:description</keyword> <string value="Character-level input, everywhere.">"Character-level input, everywhere."</string>
+  <keyword name="AUTHOR">:author</keyword> <string value="Example Author">"Example Author"</string>
+  <keyword name="LICENSE">:license</keyword> <string value="MIT">"MIT"</string>
+  <keyword name="COMPONENTS">:components</keyword> <list>(<call name="FILE">(<head>:file</head> <string value="src/slow-io">"src/slow-io"</string>)</call>)</list>)</call>
+
+<call name="DEFSYSTEM">(<head>defsystem</head> <string value="tally/cli">"tally/cli"</string>
+  <keyword name="DESCRIPTION">:description</keyword> <string value="A command-line front end.">"A command-line front end."</string>
+  <keyword name="AUTHOR">:author</keyword> <string value="Example Author">"Example Author"</string>
+  <keyword name="LICENSE">:license</keyword> <string value="MIT">"MIT"</string>
+  <keyword name="DEPENDS-ON">:depends-on</keyword> <list>(<string value="tally">"tally"</string> <string value="tally/report">"tally/report"</string>)</list>
+  <keyword name="BUILD-OPERATION">:build-operation</keyword> <string value="program-op">"program-op"</string>
+  <keyword name="BUILD-PATHNAME">:build-pathname</keyword> <string value="bin/tally">"bin/tally"</string>
+  <keyword name="ENTRY-POINT">:entry-point</keyword> <string value="tally/cli:main">"tally/cli:main"</string>
+  <keyword name="COMPONENTS">:components</keyword> <list>(<call name="FILE">(<head>:file</head> <string value="src/cli">"src/cli"</string>)</call>)</list>)</call>
+
+<call name="DEFSYSTEM">(<head>defsystem</head> <string value="tally/test">"tally/test"</string>
+  <keyword name="DESCRIPTION">:description</keyword> <string value="Unit tests.">"Unit tests."</string>
+  <keyword name="AUTHOR">:author</keyword> <string value="Example Author">"Example Author"</string>
+  <keyword name="LICENSE">:license</keyword> <string value="MIT">"MIT"</string>
+  <keyword name="DEPENDS-ON">:depends-on</keyword> <list>(<string value="tally">"tally"</string> <string value="tally/fixtures">"tally/fixtures"</string>)</list>
+  <keyword name="PATHNAME">:pathname</keyword> <string value="test/">"test/"</string>
+  <keyword name="COMPONENTS">:components</keyword> <list>(<call name="FILE">(<head>:file</head> <string value="suite">"suite"</string>)</call>
+               <call name="FILE">(<head>:file</head> <string value="reader-tests">"reader-tests"</string> <keyword name="DEPENDS-ON">:depends-on</keyword> <list>(<string value="suite">"suite"</string>)</list>)</call>
+               <call name="FILE">(<head>:file</head> <string value="records-tests">"records-tests"</string> <keyword name="DEPENDS-ON">:depends-on</keyword> <list>(<string value="suite">"suite"</string>)</list>)</call>)</list>
+  <keyword name="PERFORM">:perform</keyword> <call name="TEST-OP">(<head>test-op</head> <call name="O">(<head>o</head> <symbol name="C">c</symbol>)</call>
+             <call name="DECLARE">(<head>declare</head> <call name="IGNORE">(<head>ignore</head> <symbol name="O">o</symbol> <symbol name="C">c</symbol>)</call>)</call>
+             <call name="SYMBOL-CALL" package="UIOP">(<head>uiop:symbol-call</head> <keyword name="TALLY/TEST">:tally/test</keyword> <quote operator="quote">'<symbol name="RUN-ALL">#:run-all</symbol></quote>)</call>)</call>)</call>
+
+<call name="DEFSYSTEM">(<head>defsystem</head> <string value="tally/fixtures">"tally/fixtures"</string>
+  <keyword name="DESCRIPTION">:description</keyword> <string value="Source files the tests read.">"Source files the tests read."</string>
+  <keyword name="AUTHOR">:author</keyword> <string value="Example Author">"Example Author"</string>
+  <keyword name="LICENSE">:license</keyword> <string value="MIT">"MIT"</string>
+  <keyword name="PATHNAME">:pathname</keyword> <string value="test/fixtures/">"test/fixtures/"</string>
+  <keyword name="COMPONENTS">:components</keyword> <list>(<call name="STATIC-FILE">(<head>:static-file</head> <string value="short.txt">"short.txt"</string>)</call>
+               <call name="STATIC-FILE">(<head>:static-file</head> <string value="long.txt">"long.txt"</string>)</call>)</list>)</call>
+
+<call name="DEFSYSTEM">(<head>defsystem</head> <string value="tally/bench">"tally/bench"</string>
+  <keyword name="DESCRIPTION">:description</keyword> <string value="Throughput over generated text.">"Throughput over generated text."</string>
+  <keyword name="AUTHOR">:author</keyword> <string value="Example Author">"Example Author"</string>
+  <keyword name="LICENSE">:license</keyword> <string value="MIT">"MIT"</string>
+  <keyword name="DEPENDS-ON">:depends-on</keyword> <list>(<string value="tally">"tally"</string>)</list>
+  <keyword name="COMPONENTS">:components</keyword> <list>(<call name="FILE">(<head>:file</head> <string value="bench/generate">"bench/generate"</string>)</call>
+               <call name="FILE">(<head>:file</head> <string value="bench/run">"bench/run"</string> <keyword name="DEPENDS-ON">:depends-on</keyword> <list>(<string value="bench/generate">"bench/generate"</string>)</list>)</call>)</list>)</call>
+
+<call name="DEFSYSTEM">(<head>defsystem</head> <string value="tally/docs">"tally/docs"</string>
+  <keyword name="DESCRIPTION">:description</keyword> <string value="The manual, built from docstrings.">"The manual, built from docstrings."</string>
+  <keyword name="AUTHOR">:author</keyword> <string value="Example Author">"Example Author"</string>
+  <keyword name="LICENSE">:license</keyword> <string value="MIT">"MIT"</string>
+  <keyword name="DEFSYSTEM-DEPENDS-ON">:defsystem-depends-on</keyword> <list>(<string value="tally/core">"tally/core"</string>)</list>
+  <keyword name="COMPONENTS">:components</keyword> <list>(<call name="FILE">(<head>:file</head> <string value="docs/extract">"docs/extract"</string>)</call>)</list>)</call>
+
+<call name="DEFSYSTEM">(<head>defsystem</head> <string value="tally/all">"tally/all"</string>
+  <keyword name="DESCRIPTION">:description</keyword> <string value="Everything above, for a full build.">"Everything above, for a full build."</string>
+  <keyword name="AUTHOR">:author</keyword> <string value="Example Author">"Example Author"</string>
+  <keyword name="LICENSE">:license</keyword> <string value="MIT">"MIT"</string>
+  <keyword name="DEPENDS-ON">:depends-on</keyword> <list>(<string value="tally">"tally"</string> <string value="tally/cli">"tally/cli"</string> <string value="tally/test">"tally/test"</string> <string value="tally/bench">"tally/bench"</string> <string value="tally/docs">"tally/docs"</string>)</list>)</call>
+</file>

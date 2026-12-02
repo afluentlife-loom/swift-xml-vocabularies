@@ -1,0 +1,20 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="subject-override-01" features="2025">
+  <label>An assertion's subject overrides its rule's</label>
+  <reference>src/schematron/deltas.xml#subject</reference>
+  <documents>
+    <primary filename="document.xml">
+      <table xmlns=""><row/><row/></table>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+      <sch:pattern>
+        <sch:rule context="row" subject="parent::table"><sch:report test="true()" subject="."/></sch:rule>
+      </sch:pattern>
+    </sch:schema>
+  </schemas>
+  <expectations xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+    <expectation test="//svrl:successful-report/@location = '/Q{}table[1]/Q{}row[1]'"/>
+    <expectation test="//svrl:successful-report/@location = '/Q{}table[1]/Q{}row[2]'"/>
+  </expectations>
+</testcase>

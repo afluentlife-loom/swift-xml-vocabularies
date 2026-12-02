@@ -1,0 +1,19 @@
+<testcase xmlns="tag:dmaus@dmaus.name,2019:Schematron:Testsuite" expect="invalid" id="lang-inherited-01" features="2025">
+  <label>A message carries the in-scope xml:lang of its assert</label>
+  <reference>src/schematron/deltas.xml#localization</reference>
+  <documents>
+    <primary filename="document.xml">
+      <element xmlns=""/>
+    </primary>
+  </documents>
+  <schemas>
+    <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:lang="de">
+      <sch:pattern>
+        <sch:rule context="/"><sch:assert test="false()">Falsch.</sch:assert></sch:rule>
+      </sch:pattern>
+    </sch:schema>
+  </schemas>
+  <expectations xmlns:svrl="http://purl.oclc.org/dsdl/svrl">
+    <expectation test="//svrl:failed-assert/svrl:text/@xml:lang = 'de'"/>
+  </expectations>
+</testcase>

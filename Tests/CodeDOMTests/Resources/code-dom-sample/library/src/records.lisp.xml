@@ -1,0 +1,112 @@
+<file name="records.lisp" path="src/records.lisp"><!--;;;; records.lisp — the counts as records, and the macros that build them.-->
+
+<call name="IN-PACKAGE">(<head>in-package</head> <symbol name="TALLY">#:tally</symbol>)</call>
+
+<!--;;; The records-->
+
+<define-record name="COUNTS">(<head>define-record</head> <options>(<head>counts</head> <call name="CONC-NAME">(<head>:conc-name</head> <symbol name="COUNTS-">counts-</symbol>)</call>
+                       <call name="CONSTRUCTOR">(<head>:constructor</head> <symbol name="MAKE-COUNTS">make-counts</symbol>)</call>
+                       <call name="COPIER">(<head>:copier</head> <symbol name="COPY-COUNTS">copy-counts</symbol>)</call>
+                       <call name="PREDICATE">(<head>:predicate</head> <symbol name="COUNTS-P">counts-p</symbol>)</call>)</options>
+  <docstring value="Words, lines and characters of one input.">"Words, lines and characters of one input."</docstring>
+  <slots><slot name="WORDS">(<head>words</head> <integer value="0">0</integer> <keyword name="TYPE">:type</keyword> <symbol name="FIXNUM">fixnum</symbol>)</slot>
+  <slot name="LINES">(<head>lines</head> <integer value="0">0</integer> <keyword name="TYPE">:type</keyword> <symbol name="FIXNUM">fixnum</symbol>)</slot>
+  <slot name="CHARS">(<head>chars</head> <integer value="0">0</integer> <keyword name="TYPE">:type</keyword> <symbol name="FIXNUM">fixnum</symbol>)</slot>
+  <slot name="CACHE">(<head>cache</head> <symbol name="NIL">nil</symbol> <keyword name="EQUALITY">:equality</keyword> <symbol name="NIL">nil</symbol>)</slot></slots>)</define-record>
+
+<define-record name="NAMED-COUNTS">(<head>define-record</head> <options>(<head>named-counts</head> <call name="INCLUDE">(<head>:include</head> <symbol name="COUNTS">counts</symbol>)</call>
+                             <call name="PRINT-OBJECT">(<head>:print-object</head> <symbol name="PRINT-NAMED-COUNTS">print-named-counts</symbol>)</call>
+                             <call name="MODE">(<head>:mode</head> <keyword name="DEV">:dev</keyword>)</call>)</options>
+  <docstring value="COUNTS with the name of the input they came from.">"COUNTS with the name of the input they came from."</docstring>
+  <slots><slot name="NAME">(<head>name</head> <string value="">""</string> <keyword name="TYPE">:type</keyword> <symbol name="STRING">string</symbol> <keyword name="READ-ONLY">:read-only</keyword> <symbol name="T">t</symbol>)</slot></slots>)</define-record>
+
+<define-record name="PAIR">(<head>define-record</head> <options>(<head>pair</head>)</options> <slots><slot name="LEFT">left</slot> <slot name="RIGHT">right</slot></slots>)</define-record>
+
+<defun name="PRINT-NAMED-COUNTS">(<head>defun</head> print-named-counts <params>(<symbol name="RECORD">record</symbol> <symbol name="STREAM">stream</symbol>)</params>
+  <body><call name="PRINT-UNREADABLE-OBJECT">(<head>print-unreadable-object</head> <call name="RECORD">(<head>record</head> <symbol name="STREAM">stream</symbol> <keyword name="TYPE">:type</keyword> <symbol name="T">t</symbol>)</call>
+    <call name="FORMAT">(<head>format</head> <symbol name="STREAM">stream</symbol> <string value="~A: ~D words">"~A: ~D words"</string> <call name="NAMED-COUNTS-NAME">(<head>named-counts-name</head> <symbol name="RECORD">record</symbol>)</call> <call name="COUNTS-WORDS">(<head>counts-words</head> <symbol name="RECORD">record</symbol>)</call>)</call>)</call></body>)</defun>
+
+<defclass name="REPORT" superclasses="">(<head>defclass</head><superclasses/> report ()
+  <slots>(<slot name="TITLE">(<head>title</head> <keyword name="INITARG">:initarg</keyword> <keyword name="TITLE">:title</keyword> <keyword name="INITFORM">:initform</keyword> <string value="Report">"Report"</string> <keyword name="ACCESSOR">:accessor</keyword> <symbol name="REPORT-TITLE">report-title</symbol>
+          <keyword name="DOCUMENTATION">:documentation</keyword> <string value="Printed above the table.">"Printed above the table."</string>)</slot>
+   <slot name="ROWS">(<head>rows</head> <keyword name="INITFORM">:initform</keyword> <call name="MAKE-ARRAY">(<head>make-array</head> <integer value="0">0</integer> <keyword name="ADJUSTABLE">:adjustable</keyword> <symbol name="T">t</symbol> <keyword name="FILL-POINTER">:fill-pointer</keyword> <symbol name="T">t</symbol>)</call> <keyword name="READER">:reader</keyword> <symbol name="REPORT-ROWS">report-rows</symbol>)</slot>)</slots>
+  <call name="DOCUMENTATION">(<head>:documentation</head> <string value="A table of named counts, in the order they were added.">"A table of named counts, in the order they were added."</string>)</call>)</defclass>
+
+<defclass name="CSV-REPORT" superclasses="REPORT">(<head>defclass</head> csv-report <superclasses>(<symbol name="REPORT">report</symbol>)</superclasses>
+  <slots>(<slot name="SEPARATOR">(<head>separator</head> <keyword name="INITARG">:initarg</keyword> <keyword name="SEPARATOR">:separator</keyword> <keyword name="INITFORM">:initform</keyword> <character value=",">#\,</character>)</slot>)</slots>)</defclass>
+
+<!--;;; Macros-->
+
+<defmacro name="WITH-COUNTS">(<head>defmacro</head> with-counts <params>(<call name="VAR">(<head>var</head> <symbol name="&amp;REST">&amp;rest</symbol> <symbol name="INITARGS">initargs</symbol>)</call> <symbol name="&amp;BODY">&amp;body</symbol> <symbol name="BODY">body</symbol>)</params>
+  <docstring value="Bind VAR to fresh COUNTS made from INITARGS around BODY.">"Bind VAR to fresh COUNTS made from INITARGS around BODY."</docstring>
+  <body><backquote>`<let operator="let">(<head>let</head> <bindings>(<binding name=",var">(,var <call name="MAKE-COUNTS">(<head>make-counts</head> <unquote-splicing>,@<symbol name="INITARGS">initargs</symbol></unquote-splicing>)</call>)</binding>)</bindings>
+     <body><unquote-splicing>,@<symbol name="BODY">body</symbol></unquote-splicing>
+     <unquote>,<symbol name="VAR">var</symbol></unquote></body>)</let></backquote></body>)</defmacro>
+
+<defmacro name="DEFINE-COUNTER">(<head>defmacro</head> define-counter <params>(<symbol name="NAME">name</symbol> <call name="TEXT">(<head>text</head>)</call> <symbol name="&amp;BODY">&amp;body</symbol> <symbol name="BODY">body</symbol>)</params>
+  <docstring value="Define NAME as a function of TEXT returning a fixnum count.">"Define NAME as a function of TEXT returning a fixnum count."</docstring>
+  <body><let operator="let">(<head>let</head> <bindings>(<binding name="DOC">(<head>doc</head> <call name="FORMAT">(<head>format</head> <symbol name="NIL">nil</symbol> <string value="Count ~(~A~) in TEXT.">"Count ~(~A~) in TEXT."</string> <symbol name="NAME">name</symbol>)</call>)</binding>)</bindings>
+    <body><backquote>`<progn operator="progn">(<head>progn</head>
+       <call name="DECLAIM">(<head>declaim</head> <call name="FTYPE">(<head>ftype</head> <function-ref operator="function">(<head>function</head> <call name="STRING">(<head>string</head>)</call> <symbol name="FIXNUM">fixnum</symbol>)</function-ref> <unquote>,<symbol name="NAME">name</symbol></unquote>)</call>)</call>
+       <defun name=",name">(<head>defun</head> ,name <params>(<unquote>,<symbol name="TEXT">text</symbol></unquote>)</params>
+         <body><unquote>,<symbol name="DOC">doc</symbol></unquote>
+         <call name="THE">(<head>the</head> <symbol name="FIXNUM">fixnum</symbol> <progn operator="progn">(<head>progn</head> <unquote-splicing>,@<symbol name="BODY">body</symbol></unquote-splicing>)</progn>)</call></body>)</defun>)</progn></backquote></body>)</let></body>)</defmacro>
+
+<call name="DEFINE-COUNTER">(<head>define-counter</head> <symbol name="COUNT-VOWELS">count-vowels</symbol> <call name="TEXT">(<head>text</head>)</call>
+  <call name="COUNT-IF">(<head>count-if</head> <lambda operator="lambda">(<head>lambda</head> (<params><symbol name="CHAR">char</symbol></params>) <body><call name="FIND">(<head>find</head> <symbol name="CHAR">char</symbol> <string value="aeiou">"aeiou"</string>)</call></body>)</lambda> <symbol name="TEXT">text</symbol>)</call>)</call>
+
+<defmacro name="TALLY-CASE">(<head>defmacro</head> tally-case <params>(<symbol name="KIND">kind</symbol> <symbol name="&amp;BODY">&amp;body</symbol> <symbol name="CLAUSES">clauses</symbol>)</params>
+  <docstring value="CASE over KIND, with an error clause added when none is given.">"CASE over KIND, with an error clause added when none is given."</docstring>
+  <body><backquote>`<case operator="case">(<head>case</head> <keyform><unquote>,<symbol name="KIND">kind</symbol></unquote></keyform>
+     <unquote-splicing>,@<symbol name="CLAUSES">clauses</symbol></unquote-splicing>
+     <unquote-splicing>,@<unless operator="unless">(<head>unless</head> <call name="ASSOC">(<head>assoc</head> <quote operator="quote">'<symbol name="OTHERWISE">otherwise</symbol></quote> <symbol name="CLAUSES">clauses</symbol>)</call>
+         <backquote>`<list>(<call name="OTHERWISE">(<head>otherwise</head> <call name="ERROR">(<head>error</head> <string value="no clause for ~S">"no clause for ~S"</string> <unquote>,<symbol name="KIND">kind</symbol></unquote>)</call>)</call>)</list></backquote>)</unless></unquote-splicing>)</case></backquote></body>)</defmacro>
+
+<!--;;; Adding up-->
+
+<defun name="ADD-COUNTS">(<head>defun</head> add-counts <params>(<symbol name="A">a</symbol> <symbol name="B">b</symbol>)</params>
+  <docstring value="A new COUNTS holding the sums of A's and B's.">"A new COUNTS holding the sums of A's and B's."</docstring>
+  <body><call name="MAKE-COUNTS">(<head>make-counts</head> <keyword name="WORDS">:words</keyword> <call name="+">(<head>+</head> <call name="COUNTS-WORDS">(<head>counts-words</head> <symbol name="A">a</symbol>)</call> <call name="COUNTS-WORDS">(<head>counts-words</head> <symbol name="B">b</symbol>)</call>)</call>
+               <keyword name="LINES">:lines</keyword> <call name="+">(<head>+</head> <call name="COUNTS-LINES">(<head>counts-lines</head> <symbol name="A">a</symbol>)</call> <call name="COUNTS-LINES">(<head>counts-lines</head> <symbol name="B">b</symbol>)</call>)</call>
+               <keyword name="CHARS">:chars</keyword> <call name="+">(<head>+</head> <call name="COUNTS-CHARS">(<head>counts-chars</head> <symbol name="A">a</symbol>)</call> <call name="COUNTS-CHARS">(<head>counts-chars</head> <symbol name="B">b</symbol>)</call>)</call>)</call></body>)</defun>
+
+<defun name="TOTAL">(<head>defun</head> total <params>(<symbol name="RECORDS">records</symbol>)</params>
+  <docstring value="The sum of RECORDS, a list of COUNTS.">"The sum of RECORDS, a list of COUNTS."</docstring>
+  <body><let operator="let">(<head>let</head> <bindings>(<binding name="SUM">(<head>sum</head> <call name="MAKE-COUNTS">(<head>make-counts</head>)</call>)</binding>)</bindings>
+    <body><dolist operator="dolist">(<head>dolist</head> <call name="RECORD">(<head>record</head> <symbol name="RECORDS">records</symbol> <symbol name="SUM">sum</symbol>)</call>
+      <call name="SETF">(<head>setf</head> <symbol name="SUM">sum</symbol> <call name="ADD-COUNTS">(<head>add-counts</head> <symbol name="SUM">sum</symbol> <symbol name="RECORD">record</symbol>)</call>)</call>)</dolist></body>)</let></body>)</defun>
+
+<defun name="REPEAT-COUNTS">(<head>defun</head> repeat-counts <params>(<symbol name="RECORD">record</symbol> <symbol name="TIMES">times</symbol>)</params>
+  <docstring value="RECORD added to itself TIMES times.">"RECORD added to itself TIMES times."</docstring>
+  <body><let operator="let">(<head>let</head> <bindings>(<binding name="SUM">(<head>sum</head> <call name="MAKE-COUNTS">(<head>make-counts</head>)</call>)</binding>)</bindings>
+    <body><dotimes operator="dotimes">(<head>dotimes</head> <call name="I">(<head>i</head> <symbol name="TIMES">times</symbol> <symbol name="SUM">sum</symbol>)</call>
+      <call name="DECLARE">(<head>declare</head> <call name="IGNORABLE">(<head>ignorable</head> <symbol name="I">i</symbol>)</call>)</call>
+      <call name="SETF">(<head>setf</head> <symbol name="SUM">sum</symbol> <call name="ADD-COUNTS">(<head>add-counts</head> <symbol name="SUM">sum</symbol> <symbol name="RECORD">record</symbol>)</call>)</call>)</dotimes></body>)</let></body>)</defun>
+
+<defun name="COUNTS-FROM-PLIST">(<head>defun</head> counts-from-plist <params>(<symbol name="PLIST">plist</symbol>)</params>
+  <body><destructuring-bind operator="destructuring-bind">(<head>destructuring-bind</head> <call name="&amp;KEY">(<head>&amp;key</head> <call name="WORDS">(<head>words</head> <integer value="0">0</integer>)</call> <call name="LINES">(<head>lines</head> <integer value="0">0</integer>)</call> <call name="CHARS">(<head>chars</head> <integer value="0">0</integer>)</call> <symbol name="&amp;ALLOW-OTHER-KEYS">&amp;allow-other-keys</symbol>)</call> <symbol name="PLIST">plist</symbol>
+    <call name="MAKE-COUNTS">(<head>make-counts</head> <keyword name="WORDS">:words</keyword> <symbol name="WORDS">words</symbol> <keyword name="LINES">:lines</keyword> <symbol name="LINES">lines</symbol> <keyword name="CHARS">:chars</keyword> <symbol name="CHARS">chars</symbol>)</call>)</destructuring-bind></body>)</defun>
+
+<defun name="SPLIT-COUNTS">(<head>defun</head> split-counts <params>(<symbol name="RECORD">record</symbol>)</params>
+  <body><multiple-value-bind operator="multiple-value-bind">(<head>multiple-value-bind</head> <call name="QUOTIENT">(<head>quotient</head> <symbol name="REMAINDER">remainder</symbol>)</call> <call name="FLOOR">(<head>floor</head> <call name="COUNTS-WORDS">(<head>counts-words</head> <symbol name="RECORD">record</symbol>)</call> <integer value="2">2</integer>)</call>
+    <call name="VALUES">(<head>values</head> <call name="MAKE-COUNTS">(<head>make-counts</head> <keyword name="WORDS">:words</keyword> <symbol name="QUOTIENT">quotient</symbol>)</call>
+            <call name="MAKE-COUNTS">(<head>make-counts</head> <keyword name="WORDS">:words</keyword> <call name="+">(<head>+</head> <symbol name="QUOTIENT">quotient</symbol> <symbol name="REMAINDER">remainder</symbol>)</call>)</call>)</call>)</multiple-value-bind></body>)</defun>
+
+<defun name="COUNTS-ALIST">(<head>defun</head> counts-alist <params>(<symbol name="RECORD">record</symbol>)</params>
+  <docstring value="RECORD as a dotted alist, the shape a CSV writer wants.">"RECORD as a dotted alist, the shape a CSV writer wants."</docstring>
+  <body><backquote>`<list>(<list>(<symbol name="WORDS">words</symbol> . <unquote>,<call name="COUNTS-WORDS">(<head>counts-words</head> <symbol name="RECORD">record</symbol>)</call></unquote>)</list>
+    <list>(<symbol name="LINES">lines</symbol> . <unquote>,<call name="COUNTS-LINES">(<head>counts-lines</head> <symbol name="RECORD">record</symbol>)</call></unquote>)</list>
+    <list>(<symbol name="CHARS">chars</symbol> . <unquote>,<call name="COUNTS-CHARS">(<head>counts-chars</head> <symbol name="RECORD">record</symbol>)</call></unquote>)</list>)</list></backquote></body>)</defun>
+
+<defun name="RECORD-KEY">(<head>defun</head> record-key <params>(<symbol name="RECORD">record</symbol>)</params>
+  <body><case operator="case">(<head>case</head> <keyform><call name="TYPE-OF">(<head>type-of</head> <symbol name="RECORD">record</symbol>)</call></keyform>
+    <clause key="NAMED-COUNTS">((named-counts) <body><call name="NAMED-COUNTS-NAME">(<head>named-counts-name</head> <symbol name="RECORD">record</symbol>)</call></body>)</clause>
+    <clause key="COUNTS PAIR">((counts pair) <body><string value="">""</string></body>)</clause>
+    <clause key="otherwise">(<head>otherwise</head> <body><symbol name="NIL">nil</symbol></body>)</clause>)</case></body>)</defun>
+
+<defun name="SAME-COUNTS-P">(<head>defun</head> same-counts-p <params>(<symbol name="A">a</symbol> <symbol name="B">b</symbol>)</params>
+  <body><call name="RECORD=">(<head>record=</head> <symbol name="A">a</symbol> <symbol name="B">b</symbol>)</call></body>)</defun>
+
+<defun name="COUNTS-TABLE">(<head>defun</head><params/> counts-table ()
+  <body><call name="MAKE-RECORD-TABLE">(<head>make-record-table</head>)</call></body>)</defun>
+</file>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The edit script the CL swift-dom editor (the reference) and the Swift
+     SwiftSyntaxEditor both run over sample.swift; expected.xml is what the
+     CL editor did, step by step (tools/swift-dom-oracle.sh). Each step
+     selects its node(s) by XPath in the CURRENT revision. -->
+<script file="sample.swift">
+  <step name="rename a func" op="set-atom" select="//func[@name='describe']/token[@kind='identifier']" value="summary"/>
+  <step name="a string's value" op="set-atom" select="//call[@callee='Counter']//string" value="taps &quot;now&quot;"/>
+  <step name="an integer's value" op="set-atom" select="//call[@callee='c.increment']//integer" value="5"/>
+  <step name="a statement after one" op="insert-after" select="//func[@name='main']//call[@callee='c.increment'][1]" source="c.increment(by: 10)"/>
+  <step name="a member before a documented one" op="insert-before" select="//struct/members//func[@name='increment']" source="func reset() { count = 0 }"/>
+  <step name="append a statement" op="append" select="//func[@name='main']" source="print(&quot;done&quot;)"/>
+  <step name="append an argument" op="append" select="//call[@callee='print'][1]" source="separator: &quot; &quot;"/>
+  <step name="set a labelled argument" op="set-property" select="//call[@callee='print'][1]" key="separator" source="&quot;, &quot;"/>
+  <step name="undo it" op="undo"/>
+  <step name="redo it" op="redo"/>
+  <step name="delete a member" op="delete" select="//func[@name='reset']"/>
+  <step name="delete an argument" op="delete" select="//call[@callee='print'][1]/arguments/argument[1]"/>
+  <step name="delete the last argument" op="delete" select="//call[@callee='print'][1]/arguments/argument[last()]"/>
+  <step name="a top-level declaration" op="insert-after" select="//enum[@name='Shape']" source="typealias Count = Int"/>
+  <step name="refused: unbalanced" op="replace" select="//func[@name='main']//call[1]" source="foo("/>
+  <step name="refused: an identifier made a keyword" op="set-atom" select="//func[@name='main']/token[@kind='identifier']" value="if"/>
+  <step name="refused: not an atom" op="set-atom" select="//func[@name='main']" value="x"/>
+  <step name="replace an expression, its comment kept" op="replace" select="//func[@name='increment']//sequence" source="count -= n"/>
+  <step name="replace text in a node" op="replace-text" select="//enum" old="square(side" new="box(side"/>
+  <step name="refused: anchor absent" op="replace-text" select="//enum" old="zzz" new="y"/>
+  <step name="refused: anchor twice" op="replace-text" select="//enum" old="case" new="when"/>
+  <step name="an empty struct" op="insert-after" select="//func[@name='main']" source="struct Empty {}"/>
+  <step name="append into empty braces" op="append" select="//struct[@name='Empty']" source="var x = 1"/>
+  <step name="append into empty parens" op="append" select="//call[@callee='c.increment'][not(.//argument)]" source="by: 3"/>
+  <step name="refused: append to a token" op="append" select="//func[@name='main']/token[@kind='identifier']" source="x"/>
+  <step name="one transaction, two edits" op="transaction">
+    <step op="set-atom" select="//struct[@name='Empty']/token[@kind='identifier']" value="Blank"/>
+    <step op="delete" select="//enum//case-element[@name='circle']"/>
+  </step>
+  <step name="undo the transaction" op="undo"/>
+  <step name="a modifier, space-separated" op="insert-before" select="//func[@name='increment']/modifiers/modifier[1]" source="nonisolated"/>
+  <step name="a parameter on its own line" op="insert-after" select="//func[@name='increment']//param" source="times k: Int = 1"/>
+</script>

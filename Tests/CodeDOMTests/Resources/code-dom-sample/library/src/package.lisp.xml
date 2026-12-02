@@ -1,0 +1,29 @@
+<file name="package.lisp" path="src/package.lisp"><!--;;;; package.lisp — the packages of TALLY.-->
+
+<defpackage name="TALLY">(<head>defpackage</head> #:tally
+  <call name="USE">(<head>:use</head> <symbol name="CL">#:cl</symbol>)</call>
+  <call name="NICKNAMES">(<head>:nicknames</head> <symbol name="TLY">#:tly</symbol>)</call>
+  <call name="IMPORT-FROM">(<head>:import-from</head> <symbol name="UIOP">#:uiop</symbol> <symbol name="READ-FILE-STRING">#:read-file-string</symbol> <symbol name="GETENV">#:getenv</symbol>)</call>
+  <call name="SHADOW">(<head>:shadow</head> <symbol name="COUNT">#:count</symbol>)</call>
+  <call name="EXPORT">(<head>:export</head> <symbol name="SCAN">#:scan</symbol> <symbol name="SUMMARISE">#:summarise</symbol> <symbol name="COUNT-WORDS">#:count-words</symbol>
+           <symbol name="COUNTS">#:counts</symbol> <symbol name="MAKE-COUNTS">#:make-counts</symbol> <symbol name="COUNTS-WORDS">#:counts-words</symbol> <symbol name="COUNTS-LINES">#:counts-lines</symbol> <symbol name="COUNTS-CHARS">#:counts-chars</symbol>
+           <symbol name="REPORT">#:report</symbol> <symbol name="CSV-REPORT">#:csv-report</symbol>)</call>)</defpackage>
+
+<defpackage name="TALLY/CLI">(<head>defpackage</head> #:tally/cli
+  <call name="USE">(<head>:use</head> <symbol name="CL">#:cl</symbol> <symbol name="TALLY">#:tally</symbol>)</call>
+  <call name="LOCAL-NICKNAMES">(<head>:local-nicknames</head> <call name="A">(<head>#:a</head> <symbol name="ALEXANDRIA">#:alexandria</symbol>)</call>)</call>
+  <call name="EXPORT">(<head>:export</head> <symbol name="MAIN">#:main</symbol>)</call>)</defpackage>
+
+<call name="IN-PACKAGE">(<head>in-package</head> <symbol name="TALLY/CLI">#:tally/cli</symbol>)</call>
+
+<defun name="MAIN">(<head>defun</head> main <params>(<symbol name="&amp;OPTIONAL">&amp;optional</symbol> <call name="ARGUMENTS">(<head>arguments</head> <call name="COMMAND-LINE-ARGUMENTS" package="UIOP">(<head>uiop:command-line-arguments</head>)</call>)</call>)</params>
+  <docstring value="Print a summary for each file named in ARGUMENTS.">"Print a summary for each file named in ARGUMENTS."</docstring>
+  <body><call name="WHEN-LET" package="ALEXANDRIA">(<head>alexandria:when-let</head> <list>(<call name="PATHS">(<head>paths</head> <call name="REMOVE-IF">(<head>remove-if</head> <function-ref operator="function">#'<symbol name="DIRECTORY-PATHNAME-P" package="UIOP">uiop:directory-pathname-p</symbol></function-ref> <symbol name="ARGUMENTS">arguments</symbol>)</call>)</call>)</list>
+    <dolist operator="dolist">(<head>dolist</head> <call name="PATH">(<head>path</head> <symbol name="PATHS">paths</symbol>)</call>
+      <call name="FORMAT">(<head>format</head> <symbol name="T">t</symbol> <string value="~A~%">"~A~%"</string> <call name="SUMMARISE" package="TALLY">(<head>tally:summarise</head> <call name="READ-FILE-STRING" package="UIOP">(<head>uiop:read-file-string</head> <symbol name="PATH">path</symbol>)</call>)</call>)</call>)</dolist>
+    <call name="QUIT" package="UIOP">(<head>uiop:quit</head> <integer value="0">0</integer>)</call>)</call></body>)</defun>
+
+<defun name="ENVIRONMENT-WIDTH">(<head>defun</head><params/> environment-width ()
+  <body><let operator="let">(<head>let</head> <bindings>(<binding name="VALUE">(<head>value</head> <call name="GETENV" package="TALLY">(<head>tally::getenv</head> <string value="COLUMNS">"COLUMNS"</string>)</call>)</binding>)</bindings>
+    <body><or operator="or">(<head>or</head> <and operator="and">(<head>and</head> <symbol name="VALUE">value</symbol> <call name="PARSE-INTEGER">(<head>parse-integer</head> <symbol name="VALUE">value</symbol> <keyword name="JUNK-ALLOWED">:junk-allowed</keyword> <symbol name="T">t</symbol>)</call>)</and> <integer value="80">80</integer>)</or></body>)</let></body>)</defun>
+</file>
