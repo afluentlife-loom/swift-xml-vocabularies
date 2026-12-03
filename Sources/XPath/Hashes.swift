@@ -1,6 +1,6 @@
 import Foundation
 
-/// fn:hash's five algorithms (F&O 4.0 §5.3.18: "Conforming implementations
+/// fn:hash's five algorithms (spec:fn-40#func-hash “fn:hash”: "Conforming implementations
 /// must support … MD5 … SHA-1 … SHA-256 … BLAKE3 … CRC-32"), written out so
 /// the package needs no platform crypto library (it builds for Android too).
 /// Each answers the digest's octets; CRC-32 its 32-bit value big-endian.

@@ -1,10 +1,10 @@
 import Foundation
 import XDM
 
-/// fn:serialize (F&O 3.1 §14.1.1): the parameters in both forms (an
+/// fn:serialize (F&O 3.1 §14.7.3): the parameters in both forms (an
 /// output:serialization-parameters element, or a map), sequence
 /// normalization (Serialization 3.1 §2), and the json and adaptive
-/// methods (§10, §11), which are about XDM values. Declared and not
+/// methods (Serialization 3.1 §9, Serialization 3.1 §10), which are about XDM values. Declared and not
 /// implemented until plan-0019 S3 (101 QT3 cases).
 ///
 /// MARKUP is the host's. The xml, html and xhtml methods write nodes,
@@ -28,7 +28,7 @@ extension FunctionLibrary {
 /// checked. A value; the host's writer maps it onto its own.
 public struct SerializationRequest {
     public var method = "xml"
-    /// fn:serialize's default is yes (F&O 3.1 §14.1.1, the options table).
+    /// fn:serialize's default is yes (F&O 3.1 §14.7.3, the options table).
     public var omitXMLDeclaration = true
     /// "yes", "no" or "omit".
     public var standalone = "omit"
@@ -73,7 +73,7 @@ public struct SerializationRequest {
     /// PARAMETERS: (), a map, or an output:serialization-parameters
     /// element (or its document). Public for fn:transform's
     /// serialization-params, read "as fn:serialize reads its $params"
-    /// (F&O 3.1 §16.3.2; plan-0028 S2).
+    /// (F&O 3.1 §14.7.3; plan-0028 S2).
     public init(parameters: XDMSequence) throws {
         self.init()
         guard let first = parameters.first else { return }
@@ -232,7 +232,7 @@ public struct SerializationRequest {
         }
     }
 
-    // MARK: The map form (F&O 3.1 §14.1.1, the option conventions §1.7)
+    // MARK: The map form (F&O 3.1 §14.7.3, the option conventions §1.7)
 
     mutating func readMap(_ map: XDMMap) throws {
         for key in map.keys {
@@ -352,7 +352,7 @@ public enum XPathSerialization {
         }
         // an encoding that cannot hold a character: the markup methods write
         // it as a character reference, a CDATA section closed and reopened
-        // around it (§5.1.5; QT3 K2-Serialization-35)
+        // around it (Serialization 3.1 §5.1.5; QT3 K2-Serialization-35)
         if ["US-ASCII", "ASCII"].contains(request.encoding.uppercased()),
            ["xml", "html", "xhtml"].contains(request.method) {
             text = asciiReferences(text)
@@ -480,7 +480,7 @@ public enum XPathSerialization {
         return try serialize([.node(node)], inner, env)
     }
 
-    // MARK: The adaptive method (Serialization 3.1 §11)
+    // MARK: The adaptive method (Serialization 3.1 §10)
 
     static func adaptive(_ item: Item, _ request: SerializationRequest, _ env: XPathEnvironment) throws -> String {
         switch item {
@@ -504,7 +504,7 @@ public enum XPathSerialization {
         case .array(let array):
             return "[" + (try array.members.map { try adaptiveSequence($0, request, env) }).joined(separator: ",") + "]"
         case .jnode(let j):
-            // Serialization 4.0 §11: "If the ·jkey· property is absent
+            // spec:ser-40#adaptive-output “Adaptive Output Method”: "If the ·jkey· property is absent
             // (that is, for a parentless JNode), in the format jtree(V)
             // … If the ·jkey· property is present, then in the format
             // jnode(K: V)"
@@ -578,7 +578,7 @@ public enum XPathSerialization {
     }
 
     /// A double's adaptive form is its canonical form with an exponent
-    /// ("1.0e0" for 1, §11).
+    /// ("1.0e0" for 1, Serialization 3.1 §10).
     static func doubleAdaptive(_ canonical: String) -> String {
         if canonical.contains("E") { return canonical.replacingOccurrences(of: "E", with: "e") }
         guard let d = Double(canonical) else { return canonical }
@@ -647,7 +647,7 @@ struct JSONOutput {
         case .node(let n):
             return string(try XPathSerialization.node(n, method: request.jsonNodeOutputMethod, request, env))
         case .jnode(let j):
-            // Serialization 4.0 §9.1: "A JNode is serialized by
+            // spec:ser-40#serializing-json-items “Serializing Items”: "A JNode is serialized by
             // serializing its ·jvalue· property"
             return try self.item(j.value)
         case .function:

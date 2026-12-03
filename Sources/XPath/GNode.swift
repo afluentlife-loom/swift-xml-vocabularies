@@ -1,7 +1,7 @@
 import Foundation
 import XDM
 
-/// A GNode (XDM 4.0 §6 Generic Nodes): an XNode or a JNode. The doors XPath
+/// A GNode (spec:xdm-40#generic-nodes “Generic Nodes (GNodes)”): an XNode or a JNode. The doors XPath
 /// 4.0 widens from "node" to "GNode" — the path operator and axis steps,
 /// the node comparisons, the set operators, document order — take this;
 /// every other door goes on taking `.node` only (plan-0053, design B).
@@ -33,7 +33,7 @@ enum GNode {
         case j(JNodeIdentity)
     }
 
-    /// Identity: an XNode's object; a JNode's tree and route (XDM 4.0 §8.5).
+    /// Identity: an XNode's object; a JNode's tree and route (spec:xdm-40#id-JNodes “JNodes”).
     var key: Key {
         switch self {
         case .x(let n): return .x(ObjectIdentifier(n))
@@ -43,7 +43,7 @@ enum GNode {
 
     func isSame(as other: GNode) -> Bool { key == other.key }
 
-    /// Document order, strict (XDM 4.0 §6): within a JTree the JNode's own
+    /// Document order, strict (spec:xdm-40#document-order “Document Order”): within a JTree the JNode's own
     /// order; "If any GNode in a given GTree T1 precedes any node in a
     /// different tree T2, then all GNodes in T1 are before all GNodes in
     /// T2" — so every XNode is put before every JNode, stably.
@@ -66,7 +66,7 @@ enum GNode {
 
 extension Array where Element == Item {
     /// GNodes with duplicates removed by GNode identity, in document order
-    /// (XPath 4.0 §4.7.3: "duplicate GNodes are eliminated based on GNode
+    /// (spec:xpath-40#id-path-operator “Path Operator (/)”: "duplicate GNodes are eliminated based on GNode
     /// identity. The resulting GNode sequence is returned in document
     /// order"). Every item must be a GNode.
     func gnodesInDocumentOrder() -> [Item] {
@@ -82,7 +82,7 @@ extension Array where Element == Item {
 
 // MARK: - The JNode node tests and item types
 
-/// The first argument of a JNodeType, XPath 4.0 §3.2.12: `*' (or none),
+/// The first argument of a JNodeType, spec:xpath-40#id-jnode-types “JNode Types”: `*' (or none),
 /// the root selector `()', or a constant the jkey must equal.
 public enum JNodeKey: Equatable, @unchecked Sendable {
     case wildcard
@@ -98,7 +98,7 @@ public enum JNodeKey: Equatable, @unchecked Sendable {
     }
 }
 
-/// A DynamicNodeTest `{E}` (XPath 4.0 §4.7.5.3, §4.7.5.4): the expression,
+/// A DynamicNodeTest `{E}` (spec:xpath-40#id-selectors-for-xnodes “Selectors for XNodes”, spec:xpath-40#id-selectors-for-JNodes “Selectors for JNodes”): the expression,
 /// or — once a step has evaluated it, "with an absent focus and coerced to
 /// a required type of xs:anyAtomicType*" — its value A. Equal by identity.
 public final class DynamicNodeTest: Equatable {
@@ -117,7 +117,7 @@ public final class DynamicNodeTest: Equatable {
 
     public static func == (a: DynamicNodeTest, b: DynamicNodeTest) -> Bool { a === b }
 
-    /// XPath 4.0 §4.7.5.3: "An XNode satisfies the NodeTest if its node
+    /// spec:xpath-40#id-selectors-for-xnodes “Selectors for XNodes”: "An XNode satisfies the NodeTest if its node
     /// kind is the principal node kind of the axis and either (a) its node
     /// name or (b) its local name is equal to one of the items present in
     /// A, under the rules of the atomic-equal function."
@@ -127,7 +127,7 @@ public final class DynamicNodeTest: Equatable {
         return keys.contains { let k = MapKey($0); return k == qname || k == local }
     }
 
-    /// §4.7.5.4: "A JNode satisfies the DynamicNodeTest if the value of its
+    /// spec:xpath-40#id-selectors-for-JNodes “Selectors for JNodes”: "A JNode satisfies the DynamicNodeTest if the value of its
     /// ·jkey· property is equal to one of the values present in A, under
     /// the rules of the atomic-equal function."
     func matches(_ j: XDMJNode) -> Bool {
@@ -139,15 +139,15 @@ public final class DynamicNodeTest: Equatable {
 
 extension NodeTest {
     /// Does the JNode J, reached on a step's axis, satisfy this node test?
-    /// XPath 4.0 §4.7.5.4 Selectors for JNodes: "If the selector takes the
+    /// spec:xpath-40#id-selectors-for-JNodes “Selectors for JNodes”: "If the selector takes the
     /// form *, then it matches every JNode (including one whose ·jkey·
     /// property is absent). If the selector takes the form of an NCName,
     /// then it matches every JNode whose ·jkey· property is an atomic item
     /// … that is equal to this NCName under the rules of the
     /// fn:atomic-equal function. If the selector takes the form of any
     /// other EQName or wildcard, then it matches every JNode whose ·jkey·
-    /// property is a matching xs:QName"; node() is the GNode type (§3.2.10)
-    /// and a JNodeType its own judgment (§3.2.12); no XNode kind test
+    /// property is a matching xs:QName"; node() is the GNode type (spec:xpath-40#id-generalized-node-types “Generalized Node Types”)
+    /// and a JNodeType its own judgment (spec:xpath-40#id-jnode-types “JNode Types”); no XNode kind test
     /// matches a JNode. As the CL engine's JNODE-TEST-MATCHES-P.
     ///
     /// A known limit: an unprefixed name test under a non-empty default
@@ -180,7 +180,7 @@ extension NodeTest {
 }
 
 extension SequenceType {
-    /// XPath 4.0 §3.2.12 JNode Types: "A JNodeType matches a JNode"; "If the
+    /// spec:xpath-40#id-jnode-types “JNode Types”: "A JNodeType matches a JNode"; "If the
     /// first argument is … a value that must match the value of the ·jkey·
     /// property of the JNode, according to the rules of the atomic-equal
     /// function"; for `()', "the ·jkey· property must be absent: that is,

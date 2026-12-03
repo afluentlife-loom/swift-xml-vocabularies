@@ -6,6 +6,7 @@ import XDM
 // step whose derivative is notAllowed is the error: no later node can make
 // the instance valid again, so the walk stops there and names it.
 
+/// The technique: spec:doc-swift-validation#derivatives (implements) “What is left of the pattern”.
 final class Validator {
     private let b: PatternBuilder
 

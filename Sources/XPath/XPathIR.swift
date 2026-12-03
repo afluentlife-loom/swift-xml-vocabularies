@@ -15,8 +15,10 @@ import Foundation
 import XDM
 
 /// A compiled XPath expression.
+///
+/// The technique: spec:doc-swift-evaluation#expression-tree (implements) “An expression is a tree of cases”.
 public indirect enum XPathIR {
-    // Primary expressions (§2.4.2)
+    // Primary expressions (XPath 3.1 §3.1)
     case literal(String)
     case number(Double)
     case integer(Int64)
@@ -46,12 +48,12 @@ public indirect enum XPathIR {
 
     /// XPath 1.0 COMPATIBILITY MODE for the subtree (XPath 3.1 §2.1.1):
     /// what an XSLT element with an effective version below 2.0 is
-    /// evaluated in (XSLT 3.0 §3.9). It changes arithmetic (§3.5),
-    /// general comparisons (§3.7.2) and the function conversion rules
-    /// (§3.1.5.2). plan-0028 S3.
+    /// evaluated in (XSLT 3.0 §3.9). It changes arithmetic (XPath 3.1 §3.5),
+    /// general comparisons (XPath 3.1 §3.7.2) and the function conversion rules
+    /// (XPath 3.1 §3.1.5.2). plan-0028 S3.
     case withXPath10Compatibility(XPathIR)
 
-    // Arithmetic (§3.4)
+    // Arithmetic (XPath 3.1 §3.5)
     case add(XPathIR, XPathIR)
     case subtract(XPathIR, XPathIR)
     case multiply(XPathIR, XPathIR)
@@ -66,7 +68,7 @@ public indirect enum XPathIR {
     /// history the CL grammar records at its UNARY-EXPR production.
     case positive(XPathIR)
 
-    // Value comparisons (§3.5.1) — singleton-to-singleton, strict.
+    // Value comparisons (XPath 3.1 §3.7.1) — singleton-to-singleton, strict.
     case valueEqual(XPathIR, XPathIR)
     case valueNotEqual(XPathIR, XPathIR)
     case valueLessThan(XPathIR, XPathIR)
@@ -74,7 +76,7 @@ public indirect enum XPathIR {
     case valueGreaterThan(XPathIR, XPathIR)
     case valueGreaterOrEqual(XPathIR, XPathIR)
 
-    // General comparisons (§3.5.2) — existential over the product.
+    // General comparisons (XPath 3.1 §3.7.2) — existential over the product.
     case generalEqual(XPathIR, XPathIR)
     case generalNotEqual(XPathIR, XPathIR)
     case generalLessThan(XPathIR, XPathIR)
@@ -82,26 +84,26 @@ public indirect enum XPathIR {
     case generalGreaterThan(XPathIR, XPathIR)
     case generalGreaterOrEqual(XPathIR, XPathIR)
 
-    // Logical (§3.6)
+    // Logical (XPath 3.1 §3.8)
     case and(XPathIR, XPathIR)
     case or(XPathIR, XPathIR)
 
-    // Conditional (§3.8)
+    // Conditional (XPath 3.1 §3.12)
     case `if`(XPathIR, XPathIR, XPathIR)
 
-    // Range (§3.3.1)
+    // Range (XPath 3.1 §3.4.1)
     case range(XPathIR, XPathIR)
 
     // Sequence constructor (`,`)
     case sequence([XPathIR])
 
-    // Binding expressions (§3.7 / §3.9 / §3.10)
+    // Binding expressions (XPath 3.1 §3.9, §3.10, §3.13)
     case `for`([Binding], XPathIR)
     case `let`([Binding], XPathIR)
     case some([Binding], XPathIR)
     case every([Binding], XPathIR)
 
-    // Paths and steps (§3.3). Mirrors the CL IR's shape: a path is a
+    // Paths and steps (XPath 3.1 §3.3). Mirrors the CL IR's shape: a path is a
     // list of steps, the first of which may be `.root`, the context
     // item, or an arbitrary expression seeding the node set (so
     // `$var/foo` works with no context item).
@@ -112,12 +114,12 @@ public indirect enum XPathIR {
     /// A primary expression with postfix predicates, `E[p]`.
     case filter(XPathIR, [XPathIR])
 
-    // Node comparisons (§10.1)
+    // Node comparisons (XPath 3.1 §3.7.3)
     case nodeIs(XPathIR, XPathIR)
     case nodePrecedes(XPathIR, XPathIR)
     case nodeFollows(XPathIR, XPathIR)
 
-    // Sequence set operators (§3.3.5) — node sets, document order.
+    // Sequence set operators (XPath 3.1 §3.4.2) — node sets, document order.
     case union(XPathIR, XPathIR)
     case intersect(XPathIR, XPathIR)
     case except(XPathIR, XPathIR)
@@ -149,7 +151,7 @@ public indirect enum XPathIR {
     /// anywhere else rather than inventing a meaning.
     case argumentPlaceholder
 
-    // Map and array constructors (§3.11.1, §3.11.2).
+    // Map and array constructors (XPath 3.1 §3.11.1, §3.11.2).
     case mapConstructor([(key: XPathIR, value: XPathIR)])
     case squareArray([XPathIR])
     /// `array { E }` — members are the ITEMS of the enclosed
@@ -200,7 +202,7 @@ public indirect enum XPathIR {
         case expression(XPathIR)
     }
 
-    /// `E instance of T` (§3.11.1).
+    /// `E instance of T` (XPath 3.1 §3.14.1).
     case instanceOf(XPathIR, SequenceType)
 
     /// `treat as` — an ASSERTION, not a conversion: the value passes
@@ -213,10 +215,10 @@ public indirect enum XPathIR {
     /// `castable as` — would that conversion succeed?
     case castableAs(XPathIR, SequenceType)
 
-    /// `A || B` (§3.4.1) and `A ! B` (§3.14).
+    /// `A || B` (XPath 3.1 §3.6) and `A ! B` (XPath 3.1 §3.15).
     case stringConcat(XPathIR, XPathIR)
     case simpleMap(XPathIR, XPathIR)
-    /// `A -> B`, XPath 4.0 §4.20 Pipeline operator: B evaluated once with
+    /// `A -> B`, spec:xpath-40#id-pipeline-operator “Pipeline operator”: B evaluated once with
     /// the whole of A as its context value (plan-0046 S6).
     case pipeline(XPathIR, XPathIR)
     /// `A but with B`, spec:xpath-40#id-with-expression “The but with

@@ -13,6 +13,8 @@ import Foundation
 /// IR, every environment select.
 ///
 /// Rust's crates/xpath-ir/src/parse/parity.rs (plan-0030) is the model.
+///
+/// The technique: spec:doc-swift-grammar#two-readers (implements) “Two readers check each other”.
 public enum Parity {
     public enum Outcome: Sendable {
         case same
@@ -406,7 +408,7 @@ public enum Parity {
         return rows
     }
 
-    /// XQuery 4.0 §2.1.4's prefixes beyond XQuery 3.1's
+    /// spec:xquery-40#id-namespaces-and-qnames “Namespaces and QNames”'s prefixes beyond XQuery 3.1's
     /// (+XQUERY-40-PREDECLARED-NAMESPACES+).
     static let xquery40PredeclaredNamespaces: [(String, String)] = [
         ("output", "http://www.w3.org/2010/xslt-xquery-serialization"),

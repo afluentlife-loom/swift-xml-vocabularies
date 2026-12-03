@@ -67,10 +67,10 @@ public struct SequenceType: Equatable, Sendable {
         /// since a wildcard name constrains nothing.
         ///
         /// With the DOCUMENT kind it is `document-node(element(NAME))`:
-        /// the name is the document element's (§2.5.5.3).
+        /// the name is the document element's (XPath 3.1 §2.5.5.2).
         case namedNode(NodeKind, QName)
 
-        /// XPath 4.0 §3.2.12 JNode Types, `jnode(K, T)': a JNode whose jkey
+        /// spec:xpath-40#id-jnode-types “JNode Types”, `jnode(K, T)': a JNode whose jkey
         /// is K (or any, or absent for the root selector) and whose jvalue
         /// matches T when given (plan-0053). Only a 4.0 evaluation holds a
         /// JNode; under XPath 3.1 the type is never written.
@@ -95,22 +95,22 @@ public struct SequenceType: Equatable, Sendable {
         /// are how a downstream project's folds carry their state.
         case map(key: String?, value: SequenceType?)
 
-        /// `array(*)` (nil) or `array(T)` (§2.5.5.9).
+        /// `array(*)` (nil) or `array(T)` (XPath 3.1 §2.5.5.9).
         case array(SequenceType?)
 
-        /// XPath 4.0 §3.2.5 Choice Item Types (plan-0051): "An item matches
+        /// spec:xpath-40#id-choice-item-types “Choice Item Types” (plan-0051): "An item matches
         /// a ChoiceItemType if it matches any of the alternatives listed
         /// within the parentheses." Only the XPath 4.0 grammar writes one.
         case choice([ItemType])
 
-        /// XPath 4.0 §3.2.6 Enumeration Types (plan-0051): an enumeration
+        /// spec:xpath-40#id-enumeration-types “Enumeration Types” (plan-0051): an enumeration
         /// type with a single value E "matches an item S if and only if (a) S
         /// is an instance of xs:string, and (b) S is equal to E when compared
         /// using Unicode codepoint collation"; several values are "a union of
         /// singleton enumeration types". Only the XPath 4.0 grammar writes one.
         case enumeration([String])
 
-        /// XPath 4.0 §3.2.10 Record Types (plan-0051): `record(*)' (nil) or a
+        /// spec:xpath-40#id-record-test “Record Types” (plan-0051): `record(*)' (nil) or a
         /// structural `record(F1 as T1, …)'. "A record R matches a structural
         /// record type T if … For every field F in the definition of T, R
         /// contains an entry (K, V) such that K is the same key as the field
@@ -119,7 +119,7 @@ public struct SequenceType: Equatable, Sendable {
         /// record(*) matches any record". A map that is no record matches none.
         case record([RecordField]?)
 
-        /// XPath 4.0 §3.2.10.2 Labeled Record Types (plan-0130): one of F&O
+        /// spec:xpath-40#id-labeled-record-types “Labeled Record Types” (plan-0130): one of F&O
         /// 4.0's built-in labeled record types (Appendix C, BuiltInRecords),
         /// by its local name in the fn namespace — "An item matches a
         /// labeled record type T only if it is a record that is explicitly
@@ -140,7 +140,7 @@ public struct SequenceType: Equatable, Sendable {
         /// `map((xs:NCName | enum('')), xs:anyURI)' (cl emitter version 5,
         /// plan-0149 S2; cl plan-0218). `.map(key:value:)' keeps the rows whose
         /// key is an atomic type's local name. Matched as a map test is (XPath
-        /// 4.0 §3.2.8.1): every key an instance of K, every value of V.
+        /// 4.0 spec:xpath-40#id-map-test “Map Types”): every key an instance of K, every value of V.
         case mapKeyed(key: ItemType, value: SequenceType)
 
         /// node() under XPath 4.0, a GNode — "The type node() is equivalent
@@ -177,7 +177,7 @@ public struct SequenceType: Equatable, Sendable {
                 : .staticallyInvalid(.XPST0051, "Q{\(name.namespaceURI)}\(name.localName)")
         }
 
-        /// Is this a generalized atomic type (XPath 4.0 §3.2.5, §3.2.6): an
+        /// Is this a generalized atomic type (spec:xpath-40#id-choice-item-types “Choice Item Types”, spec:xpath-40#id-enumeration-types “Enumeration Types”): an
         /// atomic type, an enumeration, or a choice of them?
         public var isGeneralizedAtomic: Bool {
             switch self {
@@ -260,7 +260,7 @@ public struct SequenceType: Equatable, Sendable {
     }
 
     /// Is a value of type TYPENAME an instance of WANTED — the spine's
-    /// question, with the two union types (§2.5.4.2) answered here:
+    /// question, with the two union types (XPath 3.1 §2.5.1) answered here:
     /// xs:numeric holds the four numeric types and what derives from
     /// them, xs:error holds nothing.
     static func atomic(_ typeName: String, isInstanceOf wanted: String) -> Bool {
@@ -312,7 +312,7 @@ public struct SequenceType: Equatable, Sendable {
     static func itemTypeIsSubtype(_ a: ItemType, of b: ItemType) -> Bool {
         if case .anyItem = b { return true }
         if case .anyItem = a { return false }
-        // XPath 4.0 §3.3.2 (plan-0051): a choice is within B when every
+        // spec:xpath-40#id-enumeration-types “Enumeration Types” (plan-0051): a choice is within B when every
         // alternative is; A is within a choice when it is within an
         // alternative; an enumeration "T is a subtype of an enumeration type
         // U if the enumerated values of T are a subset of the enumerated
@@ -327,7 +327,7 @@ public struct SequenceType: Equatable, Sendable {
             return itemTypeIsSubtype(.atomic("string"), of: b)
         case (_, .enumeration), (.enumeration, _):
             return false
-        // XPath 4.0 §3.3.2.9 Subtyping Structural Record Types: record(*) ⊑
+        // spec:xpath-40#id-item-subtype-simple-records “Subtyping Simple Record Types” Subtyping Structural Record Types: record(*) ⊑
         // map(xs:string, item()*); a typed record ⊑ map(K, V) when K is
         // xs:string or xs:anyAtomicType and every field's type ⊑ V; two
         // structural records when they declare the same fields, each type ⊑
@@ -343,7 +343,7 @@ public struct SequenceType: Equatable, Sendable {
             return (x ?? [RecordField(name: "", type: SequenceType(.anyItem, .zeroOrMore))]).allSatisfy { $0.type.isSubtype(of: v) }
         case (.record, .function(.wildcard)):
             return true
-        // XPath 4.0 §3.3.2.10 Subtyping of Labeled Record Types (plan-0130):
+        // spec:xpath-40#id-item-subtype-labeled-records “Subtyping of Labeled Record Types” (plan-0130):
         // "If A and B are both references to labeled record types, then A ⊆
         // B is true if and only if A and B are references to the same
         // labeled record type"; a labeled record is a record, so within
@@ -362,7 +362,7 @@ public struct SequenceType: Equatable, Sendable {
             return false
         case (.record, _), (_, .record):
             return false
-        // XPath 4.0 §3.3.2.5.5 Subtyping JNodes (plan-0053, as the CL
+        // spec:xpath-40#id-item-subtype-jnodes “Subtyping JNodes” (plan-0053, as the CL
         // engine's JNODE-TYPE-SUBTYPE-P): "A is jnode() (or equivalently,
         // jnode(*)) and B is node()"; "A is jnode(C) and B is jnode(), for
         // any constant C"; "A is jnode(*, T) and B is jnode(), for any
@@ -386,7 +386,7 @@ public struct SequenceType: Equatable, Sendable {
         }
         switch (a, b) {
         case (.atomic(let x), .atomic(let y)):
-            // xs:numeric is a UNION type (§2.5.4), not a base type, so
+            // xs:numeric is a UNION type (XPath 3.1 §2.5.1), not a base type, so
             // membership in it is not a walk up the emitted spine —
             // the spine has no such node, and asking it would answer
             // false for every numeric.
@@ -420,7 +420,7 @@ public struct SequenceType: Equatable, Sendable {
             return xk == yk && xn == yn
         // map(K, V) ⊑ map(K2, V2) when K ⊑ K2 and V ⊑ V2; map(*) only of
         // itself; likewise array(T); and both are function items, of
-        // function(*) (§2.5.6.2).
+        // function(*) (XPath 3.1 §2.5.6.2).
         case (.map(let k1, let v1), .map(let k2, let v2)):
             guard let k2, let v2 else { return true }
             guard let k1, let v1 else { return false }
@@ -622,7 +622,7 @@ public struct SequenceType: Equatable, Sendable {
             return false
         case (.atomic(let wanted), .atomic(let value)):
             return Self.atomic(value.xsdTypeName, isInstanceOf: wanted)
-        // Function tests. Maps and arrays ARE function items (§2.5.5.3)
+        // Function tests. Maps and arrays ARE function items (XPath 3.1 §2.5.5.7)
         // and match function(*) — a map is a function from key to
         // value, an array from position to member, which is exactly
         // why `$map(key)` and `$array(1)` are call syntax.
@@ -662,7 +662,7 @@ public struct SequenceType: Equatable, Sendable {
             // A map or array is a function item: neither an atomic
             // value nor a node, so it matches neither kind of test.
             return false
-        // Map and array tests (§2.5.5.8, §2.5.5.9): `map(*)` any map;
+        // Map and array tests (XPath 3.1 §2.5.5.8, §2.5.5.9): `map(*)` any map;
         // `map(K, V)` every key an instance of K and every value of V;
         // `array(T)` every member an instance of T.
         case (.map(let key, let value), .map(let map)):
@@ -676,7 +676,7 @@ public struct SequenceType: Equatable, Sendable {
             return (1...max(array.count, 1)).allSatisfy { position in
                 array.count == 0 || member.matches((try? array.get(position)) ?? [], space: space)
             }
-        // XPath 4.0 §3.2.10 Generalized Node Types: "The type node() is
+        // spec:xpath-40#id-generalized-node-types “Generalized Node Types”: "The type node() is
         // equivalent to the choice type jnode() | xnode()" — only a 4.0
         // evaluation holds a JNode (plan-0053); every other item type
         // here is an XNode, atomic, function, map or array test, which no

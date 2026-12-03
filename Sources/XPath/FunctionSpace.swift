@@ -45,6 +45,8 @@ import XDMGenerated
 /// and running one needs the transformer, which exists per transform
 /// rather than per compile — so the space holds only a trampoline for
 /// them and the compiled body stays on the `Stylesheet`.
+///
+/// The technique: spec:doc-swift-evaluation#function-ids (implements) “A function is found once, and is then a number”.
 public final class FunctionSpace: Sendable {
 
     // MARK: - Vocabulary
@@ -285,7 +287,7 @@ public final class FunctionSpace: Sendable {
     }
 
     /// The declared signature at a given arity, synthesising the
-    /// variadic case: a named reference FIXES the arity (§3.1.6), so
+    /// variadic case: a named reference FIXES the arity (XPath 3.1 §3.1.6), so
     /// `concat#3` has an ordinary three-parameter function type even
     /// though `fn:concat` has no variadic TYPE in the language.
     ///
@@ -318,7 +320,7 @@ public final class FunctionSpace: Sendable {
 /// row was left on one of them (plan-0133 S1: 107 rows of the 3.1 space, 316
 /// of the 4.0 one). XPath 3.1 §3.1.5.1: "Each argument value is converted to
 /// the corresponding parameter type in F's signature by applying the
-/// function conversion rules"; XPath 4.0 §4.6.2.1, "the declared type
+/// function conversion rules"; spec:xpath-40#id-eval-static-function-call “Evaluating Static Function Calls”, "the declared type
 /// associated with the corresponding parameter in the function declaration,
 /// defaulting to item()*". What a function declares nothing for is declared
 /// item()*, which every value already matches: Coercion elides it.

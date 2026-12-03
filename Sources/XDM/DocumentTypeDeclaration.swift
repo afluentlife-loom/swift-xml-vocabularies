@@ -7,11 +7,11 @@ import Foundation
 /// declarations, whose element-only content models decide which whitespace
 /// is element content whitespace (XML 1.0 §2.10; XDM 3.1 §6.7.3).
 ///
-/// Read from the internal subset (§2.8), then from the external subset and
+/// Read from the internal subset (XML 1.0 §2.8), then from the external subset and
 /// external parameter entities when the loader has a resolver for them —
-/// a non-validating processor may read them or not (§5.1); the CL engine
+/// a non-validating processor may read them or not (XML 1.0 §5.1); the CL engine
 /// does, and the two are each other's oracle. One that is not read stops
-/// the processing of later entity and attribute-list declarations (§5.1:
+/// the processing of later entity and attribute-list declarations (XML 1.0 §5.1:
 /// "it MUST NOT process entity declarations or attribute-list declarations
 /// encountered after a reference to a parameter entity that is not read")
 /// unless the document is standalone.

@@ -3,7 +3,7 @@ import XDM
 import XPath
 @testable import XSLT
 
-/// F&O §16.6.2 — one value per execution.
+/// F&O 3.1 §15.3 — one value per execution.
 final class CurrentDateTimeTests: XCTestCase {
 
     private let sheet = """

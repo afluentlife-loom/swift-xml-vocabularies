@@ -4,7 +4,7 @@
 import XCTest
 import XDM
 
-/// LAW L4 — which declaration a call resolves to (spec §6.4).
+/// LAW L4 — which declaration a call resolves to (docs/function-space-spec.md §6.4).
 ///
 /// Only the laws whose ANSWER changes are here. Resolution as it
 /// already works — forward references, mutual recursion, two arities
@@ -37,7 +37,7 @@ final class ResolutionTests: XCTestCase {
         """
     }
 
-    // MARK: - Import precedence (XSLT 3.0 §3.10.3, §10.3.1)
+    // MARK: - Import precedence (XSLT 3.0 §3.11.3, §10.3.1)
 
     /// The IMPORTING module wins. Today the imported one does, because
     /// `xsl:import` is written before the local declaration and the
@@ -55,7 +55,7 @@ final class ResolutionTests: XCTestCase {
 
     /// …and still wins when the import is written LAST. Precedence is
     /// a property of the import relation, not of where the element sits
-    /// (§3.10.3); if this passes only in the order above, what was
+    /// (XSLT 3.0 §3.11.3); if this passes only in the order above, what was
     /// built is still document order wearing a new name.
     func testTheImportingModuleWinsWhereverTheImportIsWritten() throws {
         try pendingUntilD()
@@ -86,7 +86,7 @@ final class ResolutionTests: XCTestCase {
     }
 
     /// Two declarations at equal precedence are XTSE0770 UNLESS a
-    /// third at higher precedence exists (§10.3.1). The exception is
+    /// third at higher precedence exists (XSLT 3.0 §10.3.1). The exception is
     /// the half a pre-pass gets wrong: it is not enough to detect the
     /// clash, the winner has to be looked for first.
     func testADuplicateIsForgivenWhenAHigherPrecedenceDeclarationExists() throws {
@@ -160,7 +160,7 @@ final class ResolutionTests: XCTestCase {
         }
     }
 
-    /// A losing declaration is not callable by any route (spec §6.4
+    /// A losing declaration is not callable by any route (docs/function-space-spec.md §6.4
     /// phase 2: "Losers are not callable, not visible to
     /// `function-available`, not to `function-lookup`"). The overridden
     /// body must not be reachable through a function item either.

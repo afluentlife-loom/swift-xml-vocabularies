@@ -1,7 +1,7 @@
 import Foundation
 import XDM
 
-/// The `map:` and `array:` function libraries (§17.1, §17.3).
+/// The `map:` and `array:` function libraries (F&O 3.1 §17.1, F&O 3.1 §17.3).
 ///
 /// Kept in their own namespaces rather than folded into `fn:`, because
 /// that is where the spec puts them and because the exporter has to
@@ -172,7 +172,7 @@ public enum MapArrayLibrary {
             return [.atomic(.number(.integer(BigInt(try requireArray(args[0], name).count))))]
 
         case ("sort", 1), ("sort", 2), ("sort", 3):
-            // §17.3.17: the members are the units, the key function
+            // F&O 3.1 §17.3.17: the members are the units, the key function
             // takes a whole member (function(item()*)); the same
             // deep-less-than as fn:sort, over the same door.
             let array = try requireArray(args[0], name)
@@ -211,12 +211,12 @@ public enum MapArrayLibrary {
         case ("subarray", 2), ("subarray", 3):
             let array = try requireArray(args[0], name)
             let start = try requireInteger(args[1], "array:subarray")
-            // F&O 3.1 §17.3.8: a start past the end is FOAY0001, whatever
+            // F&O 3.1 §17.3.5: a start past the end is FOAY0001, whatever
             // length the two-argument form would compute (QT3 d1e76078)
             if start < 1 || start > array.count + 1 {
                 throw XDMError(.FOAY0001, "array:subarray start \(start) is out of bounds")
             }
-            // F&O 4.0 §15.2.24, `$length as xs:integer? := ()': an empty
+            // spec:fn-40#func-array-subarray “array:subarray”, `$length as xs:integer? := ()': an empty
             // length is to the end (under 4.0 the conversion passes it,
             // plan-0133; under 3.1 its xs:integer refuses it)
             let length = args.count > 2 && !args[2].isEmpty
@@ -266,7 +266,7 @@ public enum MapArrayLibrary {
             let array = try requireArray(args[0], name)
             let predicate = try FunctionLibrary.requireFunction(args[1], "array:filter")
             return [.array(XDMArray(try array.members.filter { member in
-                // An xs:boolean, not an effective boolean value (§17.3.15).
+                // An xs:boolean, not an effective boolean value (F&O 3.1 §17.3.13).
                 let verdict = try predicate.invoke([member])
                 guard let keep = try FunctionLibrary.booleanVerdict(verdict) else {
                     throw XDMError(.XPTY0004, "array:filter's predicate must return xs:boolean")

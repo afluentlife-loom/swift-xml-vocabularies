@@ -327,7 +327,7 @@ public enum Serializer {
         if seen[name.prefix] == name.namespaceURI { return }
         seen[name.prefix] = name.namespaceURI
         // A prefix is declared at most once on an element (XML 1.0 §3.1,
-        // WFC: Unique Att Spec; Namespaces in XML 1.0 §6.3). When a
+        // WFC: Unique Att Spec; XML Names §6.3). When a
         // declaration the element CARRIES binds the prefix the name needs
         // to another URI, the tree breaks XDM 3.1 §3.3.3 ("the prefix must
         // be one that has a binding to the namespace URI of the element
@@ -635,7 +635,7 @@ extension Serializer {
     /// as "&#xD;", "&#xA;", "&#x9;", "&#x85;", and "&#x2028;", or their
     /// equivalents" — otherwise a reparse normalises line ends (XML 1.0
     /// §2.11, and XML 1.1's NEL and LINE SEPARATOR) and attribute
-    /// whitespace (§3.3.3). And the control characters, which "MUST be
+    /// whitespace (XML 1.0 §3.3.3). And the control characters, which "MUST be
     /// output as character references" in both (`isRestrictedInXML10` for
     /// the ones version 1.0 cannot write at all). Decimal, as the oracle
     /// writes them.

@@ -1,6 +1,6 @@
 import Foundation
 
-/// A JNode (XDM 4.0 §8.5): "A JNode is a kind of item used to represent a
+/// A JNode (spec:xdm-40#id-JNodes “JNodes”): "A JNode is a kind of item used to represent a
 /// value within the context of a tree of maps and arrays. A root JNode
 /// represents a map or array; a non-root JNode represents a member of an
 /// array or an entry in a map."
@@ -13,16 +13,16 @@ import Foundation
 /// or XSLT 3.0 evaluation constructs one: the constructors are fn:jtree,
 /// array:members and the implicit wrapping of a path, all 4.0-only.
 ///
-/// IDENTITY is XDM 4.0 §8.5's definition: "The identity of a root JNode is
+/// IDENTITY is spec:xdm-40#id-JNodes “JNodes”'s definition: "The identity of a root JNode is
 /// established when the root JNode is constructed", and "two non-root
 /// JNodes are identical by definition if and only if their jparents are
 /// identical and their jposition and jkey properties are equal". So a JNode
 /// IS its tree's creation ordinal and its path of child indexes: two routes
 /// to the same entry give two objects that are the same JNode, with no
 /// interning cache and no parent-child reference cycle. A root is fresh
-/// per construction (F&O 4.0 §16.1.1 allows reuse; neither engine does).
+/// per construction (spec:fn-40#func-jtree “fn:jtree” allows reuse; neither engine does).
 ///
-/// DOCUMENT ORDER (XDM 4.0 §6): "The root JNode precedes any other JNode",
+/// DOCUMENT ORDER (spec:xdm-40#document-order “Document Order”): "The root JNode precedes any other JNode",
 /// siblings in j-children order, and one tree's GNodes all on one side of
 /// another's — the tree ordinal, then the child-index path compared
 /// lexicographically, which is preorder.
@@ -54,7 +54,7 @@ public final class XDMJNode {
 
     private static let counter = OrdinalCounter()
 
-    /// A fresh root JNode whose jvalue is VALUE (F&O 4.0 §16.1.1 fn:jtree:
+    /// A fresh root JNode whose jvalue is VALUE (spec:fn-40#func-jtree “fn:jtree”:
     /// "it returns a root JNode whose jvalue property is $input, and whose
     /// jparent, jposition, and jkey properties are absent").
     /// KEY is the jkey of fn:update's processed C, the one root that has one
@@ -75,7 +75,7 @@ public final class XDMJNode {
         return node
     }
 
-    /// XDM 4.0 §8.5 dm:j-children, built by the JNode's kind, which its
+    /// spec:xdm-40#id-JNodes “JNodes” dm:j-children, built by the JNode's kind, which its
     /// jvalue gives (spec:xdm-40#id-JNodes “JNodes”: "JNodes can be
     /// classified as one of four kinds, based on the ·jvalue· property"),
     /// as the CL engine's DOM::%J-CHILDREN: a Sequence JNode (two or more
@@ -84,7 +84,7 @@ public final class XDMJNode {
     /// or array item is the child's own value, its members or entries one
     /// level further down; an Array JNode one per member (jkey the 1-based
     /// index); a Map JNode one per entry (jkey the key, in the map's entry
-    /// order: XPath 4.0 §2.7.1 "The children of a JNode that wraps a map
+    /// order: spec:xpath-40#id-document-order “Document Order” "The children of a JNode that wraps a map
     /// follow the ordering of the entries in the map"); a Leaf none. Until
     /// cl plan-0355 (decision 579) a Sequence JNode's children were the
     /// members and entries of the arrays and maps among its items, so
@@ -134,12 +134,12 @@ public final class XDMJNode {
     /// The route step of the item axis's J: below every child index.
     public static let itemStep = -1
 
-    /// Identity (XDM 4.0 §8.5): the same tree and the same route in it.
+    /// Identity (spec:xdm-40#id-JNodes “JNodes”): the same tree and the same route in it.
     public func isSameJNode(as other: XDMJNode) -> Bool {
         tree == other.tree && path == other.path
     }
 
-    /// Document order (XDM 4.0 §6), strict.
+    /// Document order (spec:xdm-40#document-order “Document Order”), strict.
     public func precedes(_ other: XDMJNode) -> Bool {
         if tree != other.tree { return tree < other.tree }
         return path.lexicographicallyPrecedes(other.path)
@@ -155,7 +155,7 @@ public struct JNodeIdentity: Hashable {
 }
 
 /// Is ITEM a map or an array: an item that has j-children as a jvalue, and
-/// the item F&O 4.0 §16.1.1 says a path wraps implicitly.
+/// the item spec:fn-40#func-jtree “fn:jtree” says a path wraps implicitly.
 public func isJTreeContainer(_ item: Item) -> Bool {
     switch item {
     case .map, .array: return true

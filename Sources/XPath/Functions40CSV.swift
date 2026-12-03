@@ -1,21 +1,21 @@
 import Foundation
 import XDM
 
-/// F&O 4.0 §17.5 Functions on CSV data (plan-0051 S3): fn:parse-csv and
+/// spec:fn-40#csv-functions “Functions on CSV Data” (plan-0051 S3): fn:parse-csv and
 /// fn:csv-to-xml, ported from the CL engine's src/fn/fn40-csv.lisp (cl
 /// 98ae45c8), whose scanner it keeps; fn:csv-to-arrays, which that file
 /// carries from the draft of 15 September, is not in the 13 October draft
 /// and is not offered. The text is read once into rows of strings.
 extension Functions40 {
     static let csvRows: [Row] = [
-        // §17.5.7 fn:parse-csv($value as xs:string?, $options as map(*)? :=
+        // spec:fn-40#func-parse-csv “fn:parse-csv”($value as xs:string?, $options as map(*)? :=
         // {}) as fn:parsed-csv-structure-record?
         fn("parse-csv", 1...2) { args, env in
             let o = try CSV40.options(args.count > 1 ? args[1] : [], CSV40.tableOptions, "fn:parse-csv")
             guard let v = args[0].first else { _ = try CSV40.table("", o); return [] }
             return [try CSV40.record(v.stringValue, o, env.functions)]
         },
-        // §17.5.10 fn:csv-to-xml($value as xs:string?, $options as map(*)? :=
+        // spec:fn-40#func-csv-to-xml “fn:csv-to-xml”($value as xs:string?, $options as map(*)? :=
         // {}) as document-node(fn:csv)?
         fn("csv-to-xml", 1...2) { args, _ in
             let o = try CSV40.options(args.count > 1 ? args[1] : [], CSV40.tableOptions, "fn:csv-to-xml")
@@ -30,7 +30,7 @@ enum CSV40 {
     static let scannerOptions = ["separator", "quote-character", "comment-marker", "trim-whitespace"]
     static let tableOptions = scannerOptions + ["header", "select-columns", "trim-rows"]
 
-    /// The options map, after F&O 4.0 §1.7's check: "If an option is present
+    /// The options map, after spec:fn-40#options “Options”'s check: "If an option is present
     /// whose key is not described in the specification, then a type error
     /// [err:XPTY0004] must be raised unless … the key is a value of type
     /// xs:QName with a non-absent namespace."
@@ -80,7 +80,7 @@ enum CSV40 {
     }
 
     /// "An error is raised if the same character is used in multiple roles
-    /// [err:FOCV0002]" (§17.5.1).
+    /// [err:FOCV0002]" (spec:fn-40#csv-delimiters “CSV separator and quoting”).
     static func syntax(_ m: XDMMap) throws -> Syntax {
         let separator = try character(m, "separator", ",")!
         let quote = try character(m, "quote-character", "\"")!
@@ -182,7 +182,7 @@ enum CSV40 {
         }
     }
 
-    /// The rows all three functions read (§17.5.5): a row whose first
+    /// The rows all three functions read (spec:fn-40#csv-comments “Comments”): a row whose first
     /// character is the comment marker discarded through "the next newline
     /// (whether quoted or not)"; "No blank row occurs after the final
     /// newline".
@@ -211,7 +211,7 @@ enum CSV40 {
         .array(XDMArray(fields.map { [.atomic(.string($0))] }))
     }
 
-    // MARK: - §17.5.8 the table
+    // MARK: - spec:fn-40#func-parse-csv “fn:parse-csv” the table
 
     enum Header { case none, firstRow, supplied([String]) }
 
@@ -244,7 +244,7 @@ enum CSV40 {
     }
 
     /// (columns, rows) after the header, select-columns and trim-rows
-    /// (§17.5.8): a header row's names "leading and trailing whitespace
+    /// (spec:fn-40#func-parse-csv “fn:parse-csv”): a header row's names "leading and trailing whitespace
     /// trimmed"; select-columns rearranges every row ("If a particular row
     /// includes no field at the specified index, the empty field is
     /// included"), and a header row's names, not supplied ones; trim-rows,
@@ -273,7 +273,7 @@ enum CSV40 {
         return (columns, data.map(adjust))
     }
 
-    /// The parsed-csv-structure-record (§17.5.7): columns, column-index,
+    /// The parsed-csv-structure-record (spec:fn-40#parsed-csv-structure-record “Record fn:parsed-csv-structure-record”): columns, column-index,
     /// rows and get.
     static func record(_ value: String, _ m: XDMMap, _ space: FunctionSpace) throws -> Item {
         let (columns, rows) = try table(value, m)
@@ -331,11 +331,11 @@ enum CSV40 {
         ]).labeled("parsed-csv-structure-record"))
     }
 
-    // MARK: - §17.5.11 the document
+    // MARK: - spec:fn-40#func-csv-to-xml “fn:csv-to-xml” the document
 
     static let fnNamespace = "http://www.w3.org/2005/xpath-functions"
 
-    /// The document §17.5.11's equivalent expression constructs: a `csv'
+    /// The document spec:fn-40#func-csv-to-xml “fn:csv-to-xml”'s equivalent expression constructs: a `csv'
     /// element in the F&O namespace; `columns' when some column has a
     /// non-empty name, a `column' for each up to the last non-empty one;
     /// `rows' of `row' of `field', each with a column attribute when its
@@ -366,7 +366,7 @@ enum CSV40 {
 }
 
 extension Functions40 {
-    /// F&O 4.0 §1.7: "If an option is present whose key is not described in
+    /// spec:fn-40#options “Options”: "If an option is present whose key is not described in
     /// the specification, then a type error [err:XPTY0004] must be raised
     /// unless either (a) the key is recognized by the implementation, or (b)
     /// the key is a value of type xs:QName with a non-absent namespace."

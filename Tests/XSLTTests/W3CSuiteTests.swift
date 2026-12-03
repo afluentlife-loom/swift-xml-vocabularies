@@ -27,7 +27,7 @@ final class W3CSuiteTests: XCTestCase {
     /// 211 → 194. The single new FAILURE is the honest one: this
     /// engine names itself, and a case that prints xsl:vendor cannot
     /// match an expectation recorded from the other engine.
-    /// +1 from argument placeholders (§3.1.6): the 20 parse refusals
+    /// +1 from argument placeholders (XPath 3.1 §3.1.5.1): the 20 parse refusals
     /// they converted mostly sat in the xml-to-json set, which
     /// refuses one layer deeper — the list showing what was behind
     /// the item it just lost.
@@ -394,7 +394,7 @@ final class W3CSuiteTests: XCTestCase {
 
     /// Text resources for fn:unparsed-text and its siblings: the suite's
     /// own files, read by the engine's file loader (bytes, no external
-    /// encoding, `.xml` as application/xml), so §14.6.5's encoding order is
+    /// encoding, `.xml` as application/xml), so F&O 3.1 §14.6.5's encoding order is
     /// the engine's and not the harness's. The export's references resolve
     /// against stylesheet keys that are absolute PATHS, so a bare absolute
     /// path is taken as the file URI it names. Without this the
@@ -805,7 +805,7 @@ final class W3CSuiteTests: XCTestCase {
         ]
         // M2 (2026-10-21): fn:json-to-xml as F&O 3.1 §17.5.3 reads, the
         // W3C catalogue's answer in every row
-        let special = "§17.5.3, escape=true: JSON escape sequences are used in the result to "
+        let special = "F&O 3.1 §17.5.3, escape=true: JSON escape sequences are used in the result to "
             + "represent special characters ... Such characters are represented using a "
             + "two-character escape sequence where available (for example, \\t), or a "
             + "six-character escape sequence otherwise ... Characters other than these will not "
@@ -828,14 +828,14 @@ final class W3CSuiteTests: XCTestCase {
                 + "character must have the attribute value escaped=\"true\".")
         table["json-to-xml/json-to-xml-duplicates-004"] = Arbitration(
             verdict: .error("FOJS0005"), oracle: "output (use-last read as parse-json's)",
-            sentence: "§17.5.3 duplicates: reject, use-first, retain. An error is raised "
+            sentence: "F&O 3.1 §17.5.3 duplicates: reject, use-first, retain. An error is raised "
                 + "[err:FOJS0005] if the value of $options includes an entry whose key is "
                 + "defined in this specification, and whose value is not a permitted value for "
                 + "that key.")
         for index in 1...6 {
             table["json-to-xml/json-to-xml-typed-00\(index)"] = Arbitration(
                 verdict: .error("FOJS0004"), oracle: "false (validate=true run untyped)",
-                sentence: "§17.5.3: An error is raised [err:FOJS0004] if the value of the "
+                sentence: "F&O 3.1 §17.5.3: An error is raised [err:FOJS0004] if the value of the "
                     + "validate option is true and the processor does not support schema "
                     + "validation or typed data. (The catalogue's own case depends on the "
                     + "schema_aware feature, which this processor does not claim.)")
@@ -883,22 +883,22 @@ final class W3CSuiteTests: XCTestCase {
         table["format-date/format-date-013a"] = Arbitration(
             verdict: .assertion("every $t in //t satisfies $t/@a eq $t"),
             oracle: "[Y,2-*] as 85, [f,1-*] as 4", sentence: datePicture
-                + " §9.8.4.4: the year is truncated to the maximum width when that is finite, "
+                + " F&O 3.1 §9.8.4.4: the year is truncated to the maximum width when that is finite, "
                 + "else to the digit signs of the presentation modifier as written.")
         for name in ["format-date-en-013", "format-date-en-014"] {
             table["format-date-en/\(name)"] = Arbitration(
                 verdict: .assertion("every $z in //z satisfies ends-with($z, 'true')"),
                 oracle: "Mon and Weds not prefixes of the catalogue's abbreviations",
-                sentence: "§9.8.4.3: If FN is longer than the maximum width, then it is "
+                sentence: "F&O 3.1 §9.8.4.3: If FN is longer than the maximum width, then it is "
                     + "abbreviated, either by choosing a conventional abbreviation that fits "
                     + "within the maximum width ... or by removing characters from the end of FN.")
         }
         table["format-date-en/format-date-en-029"] = Arbitration(
             verdict: .serializationMatches("<z>1990AD</z>;\\s*<z>55BC</z>"), oracle: "-55BC",
-            sentence: "§9.8.4.1: Y — year (absolute value).")
+            sentence: "F&O 3.1 §9.8.4.1: Y — year (absolute value).")
         table["format-date/format-date-025"] = Arbitration(
             verdict: .error("FOFD1350"), oracle: "<z/> (the [f] of an xs:date ignored)",
-            sentence: "§9.8.4.1: A dynamic error is reported [err:FOFD1350] if a component "
+            sentence: "F&O 3.1 §9.8.4.1: A dynamic error is reported [err:FOFD1350] if a component "
                 + "specifier within the picture refers to components that are not available in "
                 + "the given type of $value.")
         // 2026-10-21: the DTD's ATTLIST IDs now read, as the catalogue
@@ -1226,7 +1226,7 @@ final class W3CSuiteTests: XCTestCase {
     /// here, and the suite has none.
     ///
     /// The `xs` namespace counts too. A CONSTRUCTOR function for a
-    /// built-in type (XPath 3.1 §3.18.4) is standard, and xs:NMTOKENS
+    /// built-in type (XPath 3.1 §3.14.4) is standard, and xs:NMTOKENS
     /// alone was 365 of the bucket's 394 once copy-of existed: the
     /// streaming sets' `DIMENSIONS!xs:NMTOKENS(.)!xs:decimal(.)`. The
     /// types XPath gives no constructor stay out, since refusing those

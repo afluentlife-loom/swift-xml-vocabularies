@@ -88,7 +88,7 @@ final class XPathModeTests: XCTestCase {
     }
 
     /// A string literal has no references in XPath (its [116]), and the
-    /// namespace axis is a NamespaceNodeTest's default there (§3.3.5).
+    /// namespace axis is a NamespaceNodeTest's default there (XPath 3.1 §3.3.5).
     func testWhatTheXPathGrammarReadsDifferently() throws {
         XCTAssertEqual(try XQueryReader.read("'&amp;'", mode: .xpath).0, .form("literal", [.str("&amp;")]))
         XCTAssertEqual(try XQueryReader.read("'&amp;'", mode: .xquery).0, .form("literal", [.str("&")]))

@@ -80,7 +80,7 @@ public struct XDMFunction {
         self.apply = apply
     }
 
-    /// §16: invoking with the wrong number of arguments is XPTY0004,
+    /// XPath 3.1 §3.2.2: invoking with the wrong number of arguments is XPTY0004,
     /// not an arity-resolution failure — the function is already
     /// chosen, so there is no other candidate to look for.
     public func invoke(_ arguments: [XDMSequence]) throws -> XDMSequence {

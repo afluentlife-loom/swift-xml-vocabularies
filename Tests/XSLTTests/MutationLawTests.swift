@@ -1253,7 +1253,7 @@ final class MutationLawTests: XCTestCase {
     }
 
     func testParallelEqualsSerial() throws {
-        throw XCTSkip("parallel-equals-serial: SKIP — not in the CL suite either: no second thread to run it on (§12.5, row three)")
+        throw XCTSkip("parallel-equals-serial: SKIP — not in the CL suite either: no second thread to run it on (docs/scaffold-mutation-spec.md §12, row three)")
     }
 
     // MARK: - regional-rebuild

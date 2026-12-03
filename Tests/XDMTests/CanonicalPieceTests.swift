@@ -145,7 +145,7 @@ final class CanonicalPieceTests: XCTestCase {
         // Markup: an element in the replacement text is an element.
         XCTAssertEqual(try Self.canonical(string: dtd + "<d>a&m;b</d>"),
                        try Self.canonical(string: "<d>a<i>x</i>&amp;y\u{E9}xb</d>"))
-        // An attribute value: the replacement text, normalised (§3.3.3).
+        // An attribute value: the replacement text, normalised (XML 1.0 §3.3.3).
         XCTAssertEqual(try Self.canonical(string: dtd + #"<d a="&e;&long-entity-name;&lt;"/>"#),
                        try Self.canonical(string: #"<d a="\#u{E9}xv&lt;"/>"#))
         // At the start of the document element's content and at its end.
@@ -186,7 +186,7 @@ final class CanonicalPieceTests: XCTestCase {
     /// "supply default attribute values" — after the specified ones, in
     /// declaration order; a defaulted `xmlns:p` is a namespace declaration
     /// in scope for the element's own name (Infoset §2.2, [namespace
-    /// attributes] "specified or defaulted from the DTD"). §3.3.3: a value
+    /// attributes] "specified or defaulted from the DTD"). XML 1.0 §3.3.3: a value
     /// of a tokenized type is further normalised.
     func testDeclaredAttributeDefaults() throws {
         let dtd = #"<!DOCTYPE d [<!ATTLIST d fixed CDATA #FIXED "f" plain CDATA "p" opt CDATA #IMPLIED>"#
@@ -301,15 +301,15 @@ final class CanonicalPieceTests: XCTestCase {
                                           + #"<p:e xmlns:p="urn:afl-p"/><p:e xmlns:p="urn:afl-p"/></d>"#)
         XCTAssertEqual(Self.outcome(doc, externalEntity: resolver), "bytes \(expected)")
         XCTAssertEqual(asked, ["dtd/d.dtd", "dtd/more.ent"])
-        // Without a resolver the external subset is not read (§5.1 allows
+        // Without a resolver the external subset is not read (XML 1.0 §5.1 allows
         // it): no defaults from it, and the p prefix is then undeclared.
         XCTAssertEqual(Self.outcome(doc), "refused")
         XCTAssertNotEqual(Self.outcome(#"<!DOCTYPE d SYSTEM "dtd/d.dtd"><d/>"#), "refused")
     }
 
     /// Found on the way (S10's falsification wrote one, and the scaffold
-    /// read it): XML 1.0 §3.1, WFC: Unique Att Spec, and Namespaces in XML
-    /// 1.0 §6.3 — no attribute twice by name or by expanded name, no prefix
+    /// read it): XML 1.0 §3.1, WFC: Unique Att Spec, and XML Names
+    /// §6.3 — no attribute twice by name or by expanded name, no prefix
     /// declared twice.
     func testAnAttributeAppearsOnce() {
         XCTAssertEqual(Self.outcome(#"<a b="1" b="2"/>"#), "refused")

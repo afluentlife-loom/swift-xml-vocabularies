@@ -2,7 +2,7 @@ import XCTest
 @testable import XPath
 @testable import XDM
 
-/// Function items and the §16 higher-order library.
+/// Function items and the F&O 3.1 §16 higher-order library.
 ///
 /// The corpus reaches only the ERROR paths — its eight
 /// `named-fn-ref` cases all pass a function where an atomic is
@@ -42,7 +42,7 @@ final class FunctionItemTests: XCTestCase {
     }
 
     func testAnUnresolvableReferenceIsAStaticError() {
-        // §3.1.6: the reference names nothing, whatever anyone later
+        // XPath 3.1 §3.1.6: the reference names nothing, whatever anyone later
         // does with it — so it fails at the reference, not at a call.
         //
         // It now fails EARLIER than that: at the parse of the
@@ -72,7 +72,7 @@ final class FunctionItemTests: XCTestCase {
         }
     }
 
-    // MARK: - §16 higher-order functions
+    // MARK: - F&O 3.1 §16 higher-order functions
 
     func testForEach() throws {
         XCTAssertEqual(strings(try eval(call("for-each",
@@ -82,7 +82,7 @@ final class FunctionItemTests: XCTestCase {
     }
 
     func testFilterRequiresAnActualBoolean() throws {
-        // §16.2.2 wants xs:boolean, NOT an effective boolean value —
+        // F&O 3.1 §16.2.2 wants xs:boolean, NOT an effective boolean value —
         // otherwise `filter($seq, string#1)` would keep everything
         // instead of being a type error.
         let evens = call("filter", [.sequence([.integer(1), .integer(2), .integer(3)]),
@@ -145,7 +145,7 @@ final class FunctionItemTests: XCTestCase {
         for subject in [map, array, fn("abs", 1)] {
             let matched = try eval(.instanceOf(subject, SequenceType(.function(.wildcard))))
             XCTAssertEqual(strings(matched), ["true"],
-                           "§2.5.5.3: maps, arrays and functions all match function(*)")
+                           "XPath 3.1 §2.5.5.7: maps, arrays and functions all match function(*)")
         }
     }
 
@@ -252,7 +252,7 @@ final class FunctionItemTests: XCTestCase {
     /// A VARIADIC function is not variadic as a value.
     ///
     /// fn:concat is the only function in F&O 3.1 with variable arity,
-    /// and §3.1.6 fixes the arity at the REFERENCE — so concat#3 is an
+    /// and XPath 3.1 §3.1.6 fixes the arity at the REFERENCE — so concat#3 is an
     /// ordinary fixed-arity item of type
     /// `function(xs:anyAtomicType?, ×3) as xs:string`. Its type
     /// depends on the arity chosen there, never on how many arguments

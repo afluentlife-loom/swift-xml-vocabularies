@@ -67,7 +67,7 @@ public struct Pattern {
         case predicate(XPathIR, empty: Bool)
     }
 
-    /// XSLT 3.0 §6.4's default priorities.
+    /// XSLT 3.0 §6.5's default priorities.
     ///
     /// The numbers are the spec's, and the ORDER between them is what
     /// makes dispatch work: a name test (0) must beat `*` (-0.5), or
@@ -89,7 +89,7 @@ public struct Pattern {
         case .root:
             return 0.5
         case .general:
-            // §6.4: a pattern with a predicate or more than one step.
+            // XSLT 3.0 §6.5: a pattern with a predicate or more than one step.
             return 0.5
         case .predicate(_, let empty):
             // XSLT 3.0 §6.5: a PredicatePattern is 1, or −1 when its
@@ -120,7 +120,7 @@ public struct Pattern {
 
     /// Does NODE match?
     ///
-    /// MEMO is the RUN's table for general patterns (§`PatternMemo`).
+    /// MEMO is the RUN's table for general patterns (`PatternMemo`).
     /// Optional, and omitting it costs only speed: a general pattern
     /// then re-evaluates per node instead of once per document. It is
     /// optional rather than required because a caller outside a
@@ -339,6 +339,8 @@ public struct Pattern {
     /// Holding the root keeps the address meaningful for as long as
     /// the answer does. The list is scanned rather than hashed
     /// because a transform sees one or two documents, not hundreds.
+    ///
+    /// The technique: spec:doc-swift-template-rules#match-set (implements) “A long pattern is answered once for a document”.
     public final class PatternMemo {
         private var entries: [(key: ObjectIdentifier, root: any XDMNode,
                                matched: Set<ObjectIdentifier>)] = []

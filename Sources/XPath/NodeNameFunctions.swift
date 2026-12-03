@@ -109,7 +109,7 @@ extension FunctionLibrary {
         // in document order with duplicates eliminated", equivalent to
         // `$nodes[not(ancestor::node() intersect $nodes)]/.`.
         FunctionEntry(localName: "outermost", minArity: 1, maxArity: 1) { args, _ in
-            // F&O 4.0 §12.3.3 fn:outermost: "Generalized to work with JNodes
+            // spec:fn-40#func-outermost “fn:outermost”: "Generalized to work with JNodes
             // as well as XNodes" (plan-0053)
             if JNodeCoercion.holdsJNode(args[0]) { return try Functions40.gnodeOutermost(args[0], innermost: false) }
             let input = try nodes(args[0], "fn:outermost")
@@ -121,13 +121,13 @@ extension FunctionLibrary {
                 .inDocumentOrder()
                 .map { .node($0) }
         },
-        // §13.8, the mirror: every node that is not an ancestor of
+        // F&O 3.1 §13.8, the mirror: every node that is not an ancestor of
         // another member, `$nodes except $nodes/ancestor::node()`. An
         // ATTRIBUTE is not a descendant of its element but the element
         // IS its ancestor, which is why both walk the ancestor axis
-        // (§13.9's note).
+        // (F&O 3.1 §13.9's note).
         FunctionEntry(localName: "innermost", minArity: 1, maxArity: 1) { args, _ in
-            // F&O 4.0 §12.3.2 fn:innermost: "Generalized to work with JNodes
+            // spec:fn-40#func-innermost “fn:innermost”: "Generalized to work with JNodes
             // as well as XNodes" (plan-0053)
             if JNodeCoercion.holdsJNode(args[0]) { return try Functions40.gnodeOutermost(args[0], innermost: true) }
             let input = try nodes(args[0], "fn:innermost")
@@ -140,16 +140,16 @@ extension FunctionLibrary {
                 .inDocumentOrder()
                 .map { .node($0) }
         },
-        // §14.1.? fn:has-children: whether the node has any children.
+        // F&O 3.1 §13.7 fn:has-children: whether the node has any children.
         // An attribute and a comment have none.
         FunctionEntry(localName: "has-children", minArity: 0, maxArity: 1) { args, env in
-            // F&O 4.0 §12.2.1 fn:has-children: "Generalized to work with
+            // spec:fn-40#func-has-children “fn:has-children”: "Generalized to work with
             // JNodes as well as XNodes" (plan-0053)
             if let j = Functions40.jnodeFocus(args, env) { return [.atomic(.boolean(!j.children.isEmpty))] }
             guard let node = try nodeArgument(args, env, "fn:has-children") else { return [] }
             return [.atomic(.boolean(!node.children.isEmpty))]
         },
-        // §2.3 fn:node-name: the name of a node that has one —
+        // F&O 3.1 §2.1 fn:node-name: the name of a node that has one —
         // element, attribute, processing instruction, namespace. A
         // document, text or comment node has none, and the result is
         // then the empty sequence rather than an error.
@@ -158,7 +158,7 @@ extension FunctionLibrary {
                   let name = node.nodeName else { return [] }
             return [.atomic(.qName(name))]
         },
-        // §2.6 fn:nilled: the nilled property. This processor is not
+        // F&O 3.1 §2.2 fn:nilled: the nilled property. This processor is not
         // schema-aware, so an element is never nilled — xsi:nil on an
         // unvalidated element does not make it so (measured: the CL
         // answers false for `<e xsi:nil="true"/>` too). Any other node
@@ -168,7 +168,7 @@ extension FunctionLibrary {
             guard node.nodeKind == .element else { return [] }
             return [.atomic(.boolean(false))]
         },
-        // §10.2.? fn:in-scope-prefixes: the prefixes of the element's
+        // F&O 3.1 §10.2.6 fn:in-scope-prefixes: the prefixes of the element's
         // in-scope namespaces. The default namespace is the
         // zero-length-string prefix, and `xml` is always there.
         FunctionEntry(localName: "in-scope-prefixes", minArity: 1, maxArity: 1) { args, _ in
@@ -178,7 +178,7 @@ extension FunctionLibrary {
             }
             return namespaceBindings(of: element).keys.sorted().map { .atomic(.string($0)) }
         },
-        // §10.2.? fn:namespace-uri-for-prefix: the URI the element
+        // F&O 3.1 §10.2.5 fn:namespace-uri-for-prefix: the URI the element
         // binds that prefix to, or the empty sequence. A zero-length
         // prefix asks for the default namespace.
         FunctionEntry(localName: "namespace-uri-for-prefix", minArity: 2, maxArity: 2) { args, _ in
@@ -192,7 +192,7 @@ extension FunctionLibrary {
             guard let uri = namespaceBindings(of: element)[prefix], !uri.isEmpty else { return [] }
             return [.atomic(.anyURI(uri))]
         },
-        // §10.1.2 fn:QName. "The prefix (or absence of a prefix) in
+        // F&O 3.1 §10.1.2 fn:QName. "The prefix (or absence of a prefix) in
         // $paramQName is retained"; a zero-length or absent URI is no
         // namespace. FOCA0002 when the lexical form is not a QName, and
         // when a prefix is given with no namespace URI — a prefix
@@ -217,7 +217,7 @@ extension FunctionLibrary {
             return [.atomic(.qName(QName(namespaceURI: uri, localName: parts.local,
                                          prefix: parts.prefix ?? "")))]
         },
-        // §10.1.1 fn:resolve-QName: resolve a lexical QName against an
+        // F&O 3.1 §10.1.1 fn:resolve-QName: resolve a lexical QName against an
         // element's in-scope namespaces. FONS0004 when the prefix has
         // no binding; an unprefixed name takes the DEFAULT namespace.
         FunctionEntry(localName: "resolve-QName", minArity: 2, maxArity: 2) { args, _ in
@@ -245,7 +245,7 @@ extension FunctionLibrary {
                 uri = bound
             } else {
                 // No prefix: the DEFAULT namespace, and "absent" when
-                // the element declares none — not an error. §10.1.1
+                // the element declares none — not an error. F&O 3.1 §10.1.1
                 // reserves FONS0004 for an unbound prefix.
                 uri = bindings[""] ?? ""
             }
@@ -267,7 +267,7 @@ extension FunctionLibrary {
             guard !name.prefix.isEmpty else { return [] }
             return [.atomic(.derived(.string(name.prefix), type: "NCName"))]
         },
-        // §9.3.1 fn:dateTime. "If neither argument has a timezone, the
+        // F&O 3.1 §9.3.1 fn:dateTime. "If neither argument has a timezone, the
         // result has no timezone. If exactly one of the arguments has a
         // timezone, or if both arguments have the same timezone, the
         // result has this timezone", and FORG0008 when the two differ.
@@ -297,7 +297,7 @@ extension FunctionLibrary {
                     // ErrorCode by literal, not `.FORG0008`: the
                     // generated SpecCodes carry what the CL engine
                     // DECLARES, and it neither declares nor raises this
-                    // one (its own spec-cohesion data records §9.3.1 as
+                    // one (its own spec-cohesion data records F&O 3.1 §9.3.1 as
                     // the raise site). Filed as a CL finding; the code
                     // the REC names is raised here regardless.
                     throw XDMError(ErrorCode("FORG0008"),

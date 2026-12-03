@@ -21,7 +21,7 @@ public struct XPathEnvironment {
     }
     private var focusItem: Item?
     /// XPath 4.0's context VALUE when it is not a single item — a sequence a
-    /// pipeline (`->') or a focus function made the focus (XPath 4.0 §2.1.2:
+    /// pipeline (`->') or a focus function made the focus (spec:xpath-40#eval_context “Dynamic Context”:
     /// "The context value is the value currently being processed"); nil
     /// otherwise (plan-0046 S6).
     public var contextValue: XDMSequence?
@@ -41,7 +41,7 @@ public struct XPathEnvironment {
     public var contextSize: Int
 
     /// Minutes east of UTC, used to resolve values that carry no
-    /// timezone when they are compared (§10.4).
+    /// timezone when they are compared (F&O 3.1 §9.4).
     public var implicitTimezone: TimezoneOffset
 
     /// The value `fn:current-dateTime` returns.
@@ -82,7 +82,7 @@ public struct XPathEnvironment {
     /// The captured groups of the substring `xsl:analyze-string` is
     /// currently processing — group 0 is the whole match.
     ///
-    /// Same reasoning as `currentGroup`: §14.5's "current regex group"
+    /// Same reasoning as `currentGroup`: XSLT 3.0 §17.2's "current regex group"
     /// is a dynamic-context component, and `fn:regex-group` reads it.
     /// Empty everywhere else, which is also what the spec says the
     /// function returns outside a matching substring.
@@ -128,7 +128,7 @@ public struct XPathEnvironment {
 
     public var decimalFormats: [String: DecimalFormat] = ["": DecimalFormat()]
 
-    /// Functions the HOST defines — `xsl:function` (§10.3).
+    /// Functions the HOST defines — `xsl:function` (XSLT 3.0 §10.3).
     ///
     /// Consulted before the built-in library reports XPST0017, and
     /// only for names outside `fn:`, which a stylesheet may not
@@ -174,20 +174,20 @@ public struct XPathEnvironment {
     /// is a ready-made one for file: URIs). Nil is FOUT1170.
     public var textResources: TextResource.Loader?
 
-    /// fn:collection and fn:uri-collection (F&O 3.1 §14.6.6–7): the
+    /// fn:collection and fn:uri-collection (F&O 3.1 §14.6.3-4): the
     /// available collections, by absolute URI, the default collection
     /// under "". The HOST's, like `documentLookup`; a URI with no entry is
     /// FODC0002.
     public var collections: [String: XDMSequence] = [:]
 
     /// fn:environment-variable and fn:available-environment-variables
-    /// (F&O 3.1 §16.3.4–5) answer from this, the HOST's choice: "an
+    /// (F&O 3.1 §14.6.8-9) answer from this, the HOST's choice: "an
     /// implementation might choose to make no environment variables
     /// available", and that, empty, is the default — a process's
     /// environment is not something an embedded evaluator should leak.
     public var environmentVariables: [String: String] = [:]
 
-    /// fn:default-language (F&O 3.1 §15.6, the dynamic context's default
+    /// fn:default-language (F&O 3.1 §15.8, the dynamic context's default
     /// language), as an xs:language.
     public var defaultLanguage = "en"
 

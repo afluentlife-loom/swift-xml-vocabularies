@@ -206,12 +206,12 @@ enum Functions40 {
 
     /// An F&O 4.0 declared type as the sequence-type parser reads it, with
     /// the 4.0 spellings it does not: `xnode()', the node kinds of XDM 3.1
-    /// (XPath 4.0 §3.2.12, `node() is equivalent to the choice type jnode()
+    /// (spec:xpath-40#id-generalized-node-types “Generalized Node Types”, `node() is equivalent to the choice type jnode()
     /// | xnode()'), read as .xnode (as node() until cl plan-0355); a function
     /// type `fn(…)' with its parameters named, `fn($item as item()) as
-    /// xs:boolean' (§3.2.8), as
+    /// xs:boolean' (spec:xpath-40#id-function-test “Function Types”), as
     /// `function(item()) as xs:boolean'; and a choice `(A | B)?' of item
-    /// types (§3.2.5), or one item type parenthesised, `(fn(…) as R)?'. Nil
+    /// types (spec:xpath-40#id-choice-item-types “Choice Item Types”), or one item type parenthesised, `(fn(…) as R)?'. Nil
     /// for anything else it does not read, a name the
     /// spine does not know included (requireKnownType), and for the empty
     /// return type tools/fo40-signatures.py writes for a prototype with no
@@ -251,7 +251,7 @@ enum Functions40 {
     /// The reading declaredType makes of TEXT with an xnode() read as node().
     private static func declaredTypeReadAsNode(_ text: String) -> SequenceType? {
         var text = text.replacingOccurrences(of: "xnode()", with: "node()")
-        // XPath 4.0 §3.2.7.3: `document-node(N)' is document-node(element(N))
+        // spec:xpath-40#node-types “Node Types”: `document-node(N)' is document-node(element(N))
         // (csv-to-xml's `document-node(fn:csv)?'); the 3.1 parser reads a name
         // only inside element(…), and skipped this one (plan-0109 S2, cl
         // plan-0105 Q3). A wildcard, `(*:html)' or `(fn:*)', stays the bare kind.
@@ -327,7 +327,7 @@ enum Functions40 {
     }
 
     static let rows: [Row] = [
-        // F&O 4.0 §5.3.1 fn:char: "The supplied value of $value must be one
+        // spec:fn-40#func-char “fn:char”: "The supplied value of $value must be one
         // of the following: A Unicode codepoint, supplied as an integer. …
         // An HTML5 character reference name … A backslash-escape sequence
         // from the set \n …, \r …, \t …, \b …, or \f …"; "A dynamic error
@@ -365,7 +365,7 @@ enum Functions40 {
                 throw XDMError(.XPTY0004, "fn:char: $value is (xs:string | xs:positiveInteger)")
             }
         },
-        // F&O 4.0 §5.3.3 fn:graphemes: "Each string in the sequence contains
+        // spec:fn-40#func-graphemes “fn:graphemes”: "Each string in the sequence contains
         // one or more characters that collectively constitute a single
         // extended grapheme cluster, as defined by [UAX #29]. If $value is a
         // zero-length string or the empty sequence, the function returns the
@@ -385,7 +385,7 @@ extension FunctionSignatures40 {
     }
 
     /// A static call's arguments bound to its function's parameters (XPath
-    /// 4.0 §4.6.1.2 Evaluating Static Function Calls, plan-0046 S6): the
+    /// 4.0 spec:xpath-40#id-eval-static-function-call “Evaluating Static Function Calls”, plan-0046 S6): the
     /// POSITIONAL arguments in order, then each keyword argument "matched to
     /// parameters (whether required or optional) in FD by comparing the
     /// keyword used in FC with the parameter name declared in FD"; "Each
@@ -466,7 +466,7 @@ extension FunctionSignatures40 {
     }
 }
 
-// MARK: - F&O 4.0 sequences and higher-order functions (§2, §16)
+// MARK: - F&O 4.0 sequences and higher-order functions
 
 extension Functions40 {
     /// One row per arity of MIN...MAX, sharing BODY (an omitted optional
@@ -493,7 +493,7 @@ extension Functions40 {
     /// A callback called with the first `arity' of ARGS: XPath 4.0's
     /// function coercion lets a function of LOWER arity stand where more
     /// arguments are supplied ("the supplied function … is wrapped in a
-    /// function that discards the additional arguments", §3.4.4 Function
+    /// function that discards the additional arguments", spec:xpath-40#id-function-coercion “Function Coercion” Function
     /// Coercion); a function needing more is XPTY0004. ARGS as they are when
     /// the arity is theirs (no copy: plan-0128 S2, +5% on a fold of 100,000
     /// members with one).
@@ -520,7 +520,7 @@ extension Functions40 {
 
     static func integerItem(_ i: Int) -> Item { .atomic(.number(.integer(BigInt(i)))) }
 
-    /// fn:slice's algebra (F&O 4.0 §2.1.12), shared with array:slice:
+    /// fn:slice's algebra (spec:fn-40#func-slice “fn:slice”), shared with array:slice:
     /// "$S … $E … $STEP" resolved, a negative step defined on the reversed
     /// input with all three negated.
     static func slice<T>(_ items: [T], _ start: Int?, _ end: Int?, _ step: Int?) -> [T] {
@@ -548,15 +548,15 @@ extension Functions40 {
     }
 
     static let sequenceRows: [Row] = [
-        // §2.1.5 fn:identity: "Returns its argument value."
+        // spec:fn-40#func-identity “fn:identity”: "Returns its argument value."
         fn("identity", 1) { args, _ in args[0] },
-        // §2.1.17 fn:void: "Absorbs the argument."
+        // spec:fn-40#func-void “fn:void”: "Absorbs the argument."
         fn("void", 0...1) { _, _ in [] },
-        // §2.1.3 fn:foot: "Returns the last item in a sequence."
+        // spec:fn-40#func-foot “fn:foot”: "Returns the last item in a sequence."
         fn("foot", 1) { args, _ in args[0].last.map { [$0] } ?? [] },
-        // §2.1.15 fn:trunk: "Returns all but the last item in a sequence."
+        // spec:fn-40#func-trunk “fn:trunk”: "Returns all but the last item in a sequence."
         fn("trunk", 1) { args, _ in Array(args[0].dropLast()) },
-        // §2.1.8 fn:items-at: "Returns the items at the positions in $at, in
+        // spec:fn-40#func-items-at “fn:items-at”: "Returns the items at the positions in $at, in
         // the order of $at"; a position out of range is ignored.
         fn("items-at", 2) { args, _ in
             var out: XDMSequence = []
@@ -568,7 +568,7 @@ extension Functions40 {
             }
             return out
         },
-        // §2.1.10 fn:replicate: "$count copies of $input"; $count is
+        // spec:fn-40#func-replicate “fn:replicate”: "$count copies of $input"; $count is
         // xs:nonNegativeInteger.
         fn("replicate", 2) { args, _ in
             guard let n = try integer(args[1], "fn:replicate"), n >= 0 else {
@@ -578,7 +578,7 @@ extension Functions40 {
             for _ in 0..<n { out += args[0] }
             return out
         },
-        // §2.1.7 fn:insert-separator: $separator between adjacent items.
+        // spec:fn-40#func-insert-separator “fn:insert-separator”: $separator between adjacent items.
         fn("insert-separator", 2) { args, _ in
             guard !args[1].isEmpty, args[0].count > 1 else { return args[0] }
             var out: XDMSequence = []
@@ -588,13 +588,13 @@ extension Functions40 {
             }
             return out
         },
-        // §2.1.12 fn:slice
+        // spec:fn-40#func-slice “fn:slice”
         fn("slice", 1...4) { args, _ in
             slice(args[0], try args.count > 1 ? integer(args[1], "fn:slice") : nil,
                   try args.count > 2 ? integer(args[2], "fn:slice") : nil,
                   try args.count > 3 ? integer(args[3], "fn:slice") : nil)
         },
-        // §4.6.1 fn:is-NaN: "Returns true if the argument is the xs:float or
+        // spec:fn-40#func-is-NaN “fn:is-NaN”: "Returns true if the argument is the xs:float or
         // xs:double value NaN."
         fn("is-NaN", 1) { args, _ in
             let atoms = try args[0].atomized()
@@ -607,12 +607,12 @@ extension Functions40 {
             default: return [.atomic(.boolean(false))]
             }
         },
-        // §5.3.2 fn:characters: "Splits the supplied string into a sequence
+        // spec:fn-40#func-characters “fn:characters”: "Splits the supplied string into a sequence
         // of single-character strings."
         fn("characters", 1) { args, _ in
             FunctionLibrary.stringOrEmpty(args[0]).unicodeScalars.map { .atomic(.string(String($0))) }
         },
-        // §4.5.4 fn:round: "$precision as xs:integer? (:default-on-empty:)
+        // spec:fn-40#func-round “fn:round”: "$precision as xs:integer? (:default-on-empty:)
         // := 0", and "$mode … := 'half-to-ceiling'", one of nine rounding
         // rules; a $mode outside the enumeration fails its declared type,
         // XPTY0004
@@ -637,7 +637,7 @@ extension Functions40 {
             }
             return [.atomic(.number(FunctionLibrary.roundHalfTowardPositiveInfinity(n, precision: precision, mode: mode)))]
         },
-        // §4.5.5 fn:round-half-to-even: "$precision as xs:integer?
+        // spec:fn-40#func-round-half-to-even “fn:round-half-to-even”: "$precision as xs:integer?
         // (:default-on-empty:) := 0"
         fn("round-half-to-even", 1...2) { args, _ in
             guard let n = try FunctionLibrary.optionalNumber(args[0]) else { return [] }
@@ -648,7 +648,7 @@ extension Functions40 {
             }
             return [.atomic(.number(FunctionLibrary.roundHalfTowardPositiveInfinity(n, precision: precision, halfToEven: true)))]
         },
-        // §18.4 fn:op: "The result of calling fn:op("⊙") … is the function
+        // spec:fn-40#func-op “fn:op”: "The result of calling fn:op("⊙") … is the function
         // represented by the XPath expression: fn($x, $y) { $x ⊙ $y }"; "A
         // type error is raised [err:XPTY0004] if the supplied argument is not
         // one of the supported operators."
@@ -664,7 +664,7 @@ extension Functions40 {
                 return try XPathEvaluator.eval(body, scope)
             })]
         },
-        // §2.5.10 fn:index-where: positions for which the predicate is true
+        // spec:fn-40#func-index-where “fn:index-where”: positions for which the predicate is true
         fn("index-where", 2) { args, _ in
             let p = try FunctionLibrary.requireFunction(args[1], "fn:index-where")
             var out: XDMSequence = []
@@ -673,7 +673,7 @@ extension Functions40 {
             }
             return out
         },
-        // §2.5.21 fn:take-while
+        // spec:fn-40#func-take-while “fn:take-while”
         fn("take-while", 2) { args, _ in
             let p = try FunctionLibrary.requireFunction(args[1], "fn:take-while")
             var out: XDMSequence = []
@@ -683,7 +683,7 @@ extension Functions40 {
             }
             return out
         },
-        // §2.5.3 fn:drop-while
+        // spec:fn-40#func-drop-while “fn:drop-while”
         fn("drop-while", 2) { args, _ in
             let p = try FunctionLibrary.requireFunction(args[1], "fn:drop-while")
             for (i, item) in args[0].enumerated() where !(try verdict(p, [[item], [integerItem(i + 1)]], "fn:drop-while")) {
@@ -691,7 +691,7 @@ extension Functions40 {
             }
             return []
         },
-        // §2.5.2 fn:do-until
+        // spec:fn-40#func-do-until “fn:do-until”
         fn("do-until", 3) { args, _ in
             let action = try FunctionLibrary.requireFunction(args[1], "fn:do-until")
             let p = try FunctionLibrary.requireFunction(args[2], "fn:do-until")
@@ -703,7 +703,7 @@ extension Functions40 {
                 pos += 1
             }
         },
-        // §2.5.23 fn:while-do
+        // spec:fn-40#func-while-do “fn:while-do”
         fn("while-do", 3) { args, _ in
             let p = try FunctionLibrary.requireFunction(args[1], "fn:while-do")
             let action = try FunctionLibrary.requireFunction(args[2], "fn:while-do")
@@ -715,7 +715,7 @@ extension Functions40 {
             }
             return input
         },
-        // §2.5.13 fn:partition: runs, each an array
+        // spec:fn-40#func-partition “fn:partition”: runs, each an array
         fn("partition", 2) { args, _ in
             let split = try FunctionLibrary.requireFunction(args[1], "fn:partition")
             var runs: XDMSequence = []
@@ -733,7 +733,7 @@ extension Functions40 {
             if !current.isEmpty { runs.append(.array(XDMArray(current.map { [$0] }))) }
             return runs
         },
-        // §2.5.14 fn:scan: every intermediate accumulator, each a
+        // spec:fn-40#func-scan “fn:scan”: every intermediate accumulator, each a
         // one-member array
         fn("scan", 3) { args, _ in
             let action = try FunctionLibrary.requireFunction(args[2], "fn:scan")
@@ -745,7 +745,7 @@ extension Functions40 {
             }
             return out
         },
-        // §2.5.3 fn:every / §2.5.15 fn:some, the default predicate
+        // spec:fn-40#func-every “fn:every” / spec:fn-40#func-some “fn:some”, the default predicate
         // fn:boolean#1
         fn("every", 1...2) { args, _ in
             let p = args.count > 1 ? try function(args[1], "fn:every") : nil
@@ -765,8 +765,8 @@ extension Functions40 {
             }
             return [.atomic(.boolean(false))]
         },
-        // §2.4.2 fn:all-equal: "fn:count(fn:distinct-values($values,
-        // $collation)) le 1"; §2.4.3 fn:all-different: "… eq fn:count($values)"
+        // spec:fn-40#func-all-equal “fn:all-equal”: "fn:count(fn:distinct-values($values,
+        // $collation)) le 1"; spec:fn-40#func-all-different “fn:all-different”: "… eq fn:count($values)"
         fn("all-equal", 1...2) { args, env in
             var seen = SameKeyIndex(collation: try FunctionLibrary.collation(args, at: 1, env))
             var distinct = 0
@@ -778,7 +778,7 @@ extension Functions40 {
             for atom in try args[0].atomized() where !seen.insert(atom) { return [.atomic(.boolean(false))] }
             return [.atomic(.boolean(true))]
         },
-        // §2.2.6 fn:duplicate-values: "those items in $values that are
+        // spec:fn-40#func-duplicate-values “fn:duplicate-values”: "those items in $values that are
         // contextually equal to exactly one item appearing earlier"
         fn("duplicate-values", 1...2) { args, env in
             let collation = try FunctionLibrary.collation(args, at: 1, env)
@@ -790,7 +790,7 @@ extension Functions40 {
             }
             return out
         },
-        // §2.2.9, §2.2.7, §2.2.3: the subsequence predicates, $compare
+        // spec:fn-40#func-starts-with-subsequence “fn:starts-with-subsequence” and its kin: the subsequence predicates, $compare
         // defaulting to fn:deep-equal#2
         fn("starts-with-subsequence", 2...3) { args, env in
             [.atomic(.boolean(try subsequenceAt(args, env, "fn:starts-with-subsequence") { n, m in [0] }))]
@@ -832,15 +832,15 @@ extension XPathIR {
     }
 
     /// `A ⊙ B' for one of XPath 4.0's binary operators, by the name fn:op
-    /// takes (F&O 4.0 §18.4: "," "and" "or" "+" "-" "*" "div" "idiv" "mod" "="
+    /// takes (spec:fn-40#func-op “fn:op”: "," "and" "or" "+" "-" "*" "div" "idiv" "mod" "="
     /// "<" "<=" ">" ">=" "!=" "eq" "lt" "le" "gt" "ge" "ne" "<<" ">>"
     /// "precedes" "follows" "precedes-or-is" "follows-or-is" "is" "is-not"
     /// "||" "|" "union" "except" "intersect" "to" "otherwise"); nil for
     /// another name. The node comparisons XPath 4.0 adds are what XPath 4.0
-    /// §4.11.3 defines them as over the two 3.1 ones — "is-not" true when
+    /// spec:xpath-40#id-node-comparisons “GNode Comparisons” defines them as over the two 3.1 ones — "is-not" true when
     /// the two nodes are not the same node, "precedes-or-is" when the first
     /// precedes or is the second — each () when an operand is (); and
-    /// `otherwise' its operand unless that is empty (§4.17).
+    /// `otherwise' its operand unless that is empty (spec:xpath-40#id-otherwise “Otherwise Expressions”).
     public static func binary40(_ op: String, _ a: XPathIR, _ b: XPathIR) -> XPathIR? {
         switch op {
         case ",": return .sequence([a, b])

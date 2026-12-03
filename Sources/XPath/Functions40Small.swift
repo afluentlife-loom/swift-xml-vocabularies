@@ -19,17 +19,17 @@ extension Functions40 {
     }
 
     static let smallRows: [Row] = [
-        // F&O 4.0 §4.10.2 math:e: "Returns the value of the mathematical
+        // spec:fn-40#func-math-e “math:e”: "Returns the value of the mathematical
         // constant e" — "math:e() returns 2.718281828459045e0"
         math("e", 0) { _, _ in [.atomic(.number(.double(M_E)))] },
-        // §4.10.8 math:cosh, §4.10.15 math:sinh, §4.10.18 math:tanh: "the hyperbolic cosine (sine,
+        // spec:fn-40#func-math-cosh “math:cosh”, spec:fn-40#func-math-sinh “math:sinh”, spec:fn-40#func-math-tanh “math:tanh”: "the hyperbolic cosine (sine,
         // tangent) of the argument", the result "as defined in [IEEE 754-2019]"
         // (closures, not the C functions themselves: an imported C function
         // is not a @Sendable value, a closure that captures nothing is)
         mathOfDouble("cosh") { Foundation.cosh($0) },
         mathOfDouble("sinh") { Foundation.sinh($0) },
         mathOfDouble("tanh") { Foundation.tanh($0) },
-        // F&O 4.0 §5.3.6 fn:concat($values as xs:anyAtomicType* := (), ...):
+        // spec:fn-40#func-concat “fn:concat”($values as xs:anyAtomicType* := (), ...):
         // "The function accepts any number of arguments (including zero or
         // one)"; "returns the xs:string that is the concatenation of the
         // values of its arguments after conversion to xs:string" — each
@@ -37,7 +37,7 @@ extension Functions40 {
         [Row(namespace: fnNamespace, localName: "concat", arity: .variadic(minimum: 0)) { args, _ in
             [.atomic(.string(try args.map { try $0.atomized().map { Item.atomic($0).stringValue }.joined() }.joined()))]
         }],
-        // F&O 4.0 §12.2.2 fn:in-scope-namespaces($element as element()) as
+        // spec:fn-40#func-in-scope-namespaces “fn:in-scope-namespaces”($element as element()) as
         // map(union(xs:NCName, enum('')), xs:anyURI): "the in-scope namespaces
         // of an element node, as a map" — the default namespace under the
         // zero-length string, `xml' always present
@@ -53,7 +53,7 @@ extension Functions40 {
         },
     ].flatMap { $0 }
 
-    /// The groups map of a match (F&O 4.0 §6.3.6): each captured group that
+    /// The groups map of a match (spec:fn-40#matching-segment-record “Record fn:matching-segment-record”): each captured group that
     /// participated, "The key for a group that is a named capturing group is
     /// its name, supplied as an xs:string", else its number; "A numbered
     /// key is also absent if the corresponding group did not participate in
@@ -77,7 +77,7 @@ extension Functions40 {
         return names
     }
 
-    /// F&O 4.0 §6.3.5 fn:matching-segments: "If $value is the empty
+    /// spec:fn-40#func-matching-segments “fn:matching-segments”: "If $value is the empty
     /// sequence, it is interpreted as the zero-length string"; "a sequence
     /// of records of type matching-segment-record, one for each of the
     /// disjoint matching segments of $value that matches the regular
@@ -104,7 +104,7 @@ extension Functions40 {
         }
     }
 
-    /// F&O 4.0 §6.3.2 fn:replace($value as xs:string?, $pattern as
+    /// spec:fn-40#func-replace “fn:replace”($value as xs:string?, $pattern as
     /// xs:string, $replacement as (xs:string | fn($match as xs:untypedAtomic,
     /// $groups as map((xs:integer | xs:string), xs:untypedAtomic)) as
     /// item()?)? := "", $flags as xs:string? := "") as xs:string. "It is now
@@ -142,7 +142,7 @@ extension Functions40 {
         var out = ""
         var cursor = input.startIndex
         func untyped(_ s: String) -> XDMSequence { [.atomic(.untypedAtomic(s))] }
-        // a map is a function item too (XPath 4.0 §3.2.9, "A map is also a
+        // a map is a function item too (spec:xpath-40#id-map-test “Map Types”, "A map is also a
         // function item"), of arity 1, its entry for $match looked up: the
         // CL engine's answer, aXc for replace('abc', 'b', map{ 'b': 'X' })
         // (plan-0122 S1, plan-0115 Q1). An array is not: against the choice
@@ -242,10 +242,10 @@ extension Functions40 {
     static let regexRows: [Row] = [
         fn("replace", 2...4) { args, env in try replace40(args, env) },
         fn("matching-segments", 2...3) { args, env in try matchingSegments(args, env) },
-        // F&O 4.0 §6.3.8 fn:regex($pattern as xs:string, $flags as xs:string?
+        // spec:fn-40#func-regex “fn:regex”($pattern as xs:string, $flags as xs:string?
         // := "") as fn:compiled-regex-record: "a record, whose fields are
         // function items that can be used to evaluate the regular expression
-        // in various ways" (§6.3.9): pattern, flags ("the zero-length string
+        // in various ways" (spec:fn-40#compiled-regex-record “Record fn:compiled-regex-record”): pattern, flags ("the zero-length string
         // if no flags were supplied"), matches, tokenize, replace,
         // analyze-string and matching-segments, each the function of that name
         // with R?pattern and R?flags. The pattern and flags are judged now.
@@ -277,7 +277,7 @@ extension Functions40 {
                     return try FunctionLibrary.invoke(id, arguments: all, env)
                 })
             }
-            // a compiled-regex-record (§6.3.9): a record, so a lookup of a key
+            // a compiled-regex-record (spec:fn-40#compiled-regex-record “Record fn:compiled-regex-record”): a record, so a lookup of a key
             // that is no field of it is a type error
             var record = XDMMap([(.string("pattern"), [.atomic(.string(pattern))]),
                                  (.string("flags"), [.atomic(.string(flags))]),
@@ -292,7 +292,7 @@ extension Functions40 {
         },
     ].flatMap { $0 }
 
-    /// F&O 4.0 §2.5.12 fn:partial-apply($function as fn(*), $arguments as
+    /// spec:fn-40#func-partial-apply “fn:partial-apply”($function as fn(*), $arguments as
     /// map(xs:positiveInteger, item()*)) as fn(*) (the CL engine's): the
     /// function with the arguments at the map's keys bound to its values;
     /// "the result has the remaining parameters, in order", keys above the
@@ -323,7 +323,7 @@ extension Functions40 {
         })]
     }
 
-    /// F&O 4.0 §12.2.9 fn:path's $options (the CL engine's %PATH-OPTIONS and
+    /// spec:fn-40#func-path “fn:path”'s $options (the CL engine's %PATH-OPTIONS and
     /// its step writers): `lexical' (names as fn:name gives them), `indexes'
     /// ("The suffix [position] is omitted if the indexes option is present
     /// with the value false"), `namespaces' (a prefix the map binds to a

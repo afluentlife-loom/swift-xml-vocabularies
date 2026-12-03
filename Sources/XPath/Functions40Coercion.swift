@@ -170,7 +170,7 @@ extension Functions40 {
     /// refuses it. Against a choice the item is coerced to each alternative
     /// in turn and "The error code used in the event of failure should be
     /// the error code arising from the first unsuccessful matching attempt"
-    /// (XPath 4.0 §3.4.2): a function item or map against a first
+    /// (spec:xpath-40#id-item-coercion-rules “Item Coercion Rules”): a function item or map against a first
     /// alternative that is an atomic type is atomized, FOTY0013, as the CL
     /// engine answers fn-regex-032. An array, which atomizes to its members,
     /// is not judged against such a choice.

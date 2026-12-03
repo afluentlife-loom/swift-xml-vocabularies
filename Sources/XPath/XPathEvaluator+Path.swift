@@ -16,7 +16,7 @@ extension XPathEvaluator {
         switch remaining.first {
         case .some(.root):
             if env.language == .xpath40, let item = env.contextItem, !isXNode(item) {
-                // XPath 4.0 §4.7.1.1 Absolute Path Expressions: "If N is a
+                // spec:xpath-40#id-absolute-single-slash “Absolute Path Expressions: Single Slash”: "If N is a
                 // JNode: Let R be the root of the JTree containing N … If N
                 // is a map or array: Let R be the value of jtree(N)"
                 let root: Item
@@ -59,7 +59,7 @@ extension XPathEvaluator {
             guard case .node(let n) = item else {
                 if remaining.count == 1 { return [item] }
                 if env.language == .xpath40 {
-                    // XPath 4.0 §4.7.3: S0 is `.', its map or array wrapped,
+                    // spec:xpath-40#id-path-operator “Path Operator (/)”: S0 is `.', its map or array wrapped,
                     // a JNode kept, anything else XPTY0004
                     return try evalGPath(remaining.dropFirst(), from: [item], fromExpression: true, env)
                 }
@@ -88,7 +88,7 @@ extension XPathEvaluator {
             }
             guard case .node(let n) = item else {
                 if env.language == .xpath40 {
-                    // XPath 4.0 §4.7.5 Axis Steps: "If the context value for
+                    // spec:xpath-40#id-axis-steps “Axis Steps”: "If the context value for
                     // an axis step includes a map or array, this is
                     // implicitly converted to a JNode as if by applying the
                     // fn:jtree function"; anything else that is no GNode is
@@ -121,7 +121,7 @@ extension XPathEvaluator {
         // Every step but the last must yield nodes, because the next
         // step needs somewhere to stand. The LAST may yield anything —
         // `//book/title/string()` is an ordinary path whose final step
-        // is a function call (§3.3.1: StepExpr ::= PostfixExpr |
+        // is a function call (XPath 3.1 §3.3.2: StepExpr ::= PostfixExpr |
         // AxisStep). Refusing it rejected the most idiomatic form
         // there is: five of the fifteen queries in the first
         // end-to-end probe of this package were that shape.
@@ -165,7 +165,7 @@ extension XPathEvaluator {
             let allNodes = items.allSatisfy { if case .node = $0 { return true }
                                               else { return false } }
             if !allNodes, env.language == .xpath40 {
-                // XPath 4.0 §4.7.3: E2's GNodes combined and E1 of the
+                // spec:xpath-40#id-path-operator “Path Operator (/)”: E2's GNodes combined and E1 of the
                 // next step, its maps and arrays wrapped; GNodes beside
                 // other items XPTY0018
                 let gnodes = items.reduce(0) { $0 + (GNode.isGNode($1) ? 1 : 0) }
@@ -187,7 +187,7 @@ extension XPathEvaluator {
                 throw XDMError(.XPTY0019,
                                "a path step that is not the last produced a non-node")
             }
-            // §3.3.1: the last step may produce nodes or non-nodes but
+            // XPath 3.1 §3.3.1.1: the last step may produce nodes or non-nodes but
             // not both — a sequence that mixes them has no meaningful
             // document order to impose.
             let anyNode = items.contains { if case .node = $0 { return true }
@@ -238,14 +238,14 @@ extension XPathEvaluator {
     /// order (reverse axes nearest-first) and PREDICATES see that
     /// order, so `preceding-sibling::x[1]` is the nearest one. Only
     /// afterwards does the result sort into document order, which is
-    /// what the next step composes with (§3.2.1.2).
+    /// what the next step composes with (XPath 3.1 §3.3.1.1).
     static func applyStep(_ axis: Axis,
                           _ test: NodeTest,
                           _ predicates: [XPathIR],
                           to origins: [any XDMNode],
                           _ env: XPathEnvironment) throws -> [any XDMNode] {
         if case .dynamic(let d) = test, let e = d.expression {
-            // XPath 4.0 §4.7.5.3: {E} "evaluated with an absent focus" once
+            // spec:xpath-40#id-selectors-for-xnodes “Selectors for XNodes”: {E} "evaluated with an absent focus" once
             // per step evaluation, then matched by name or local name
             let evaluated = NodeTest.dynamic(DynamicNodeTest(keys: try dynamicNodeTestKeys(e, env)))
             return try applyStep(axis, evaluated, predicates, to: origins, env)
@@ -408,7 +408,7 @@ extension XPathEvaluator {
 
     /// A predicate over an ordered node list.
     ///
-    /// §3.2.1.2 / §2.4.3: a predicate whose value is a single number
+    /// XPath 3.1 §3.3.3: a predicate whose value is a single number
     /// is POSITIONAL — it selects the item at that position — and any
     /// other value is taken as an effective boolean. The CL engine
     /// funnels both through one chokepoint (`predicate-value-selects-p`)
@@ -446,7 +446,7 @@ extension XPathEvaluator {
 
     static func predicateSelects(_ value: XDMSequence,
                                  at position: Int, language40: Bool = false) throws -> Bool {
-        // XPath 4.0 §4.4 Filter Expressions: "The predicate truth value of a
+        // spec:xpath-40#id-filter-expression “Filter Expressions”: "The predicate truth value of a
         // value $V is the result of the expression if ($V instance of
         // xs:numeric+) then ($V = position()) else fn:boolean($V)"; "If the
         // value V of the predicate expression is a sequence whose first item
@@ -476,7 +476,7 @@ extension XPathEvaluator {
         return try value.effectiveBooleanValue()
     }
 
-    // MARK: - Node comparisons (§10.1)
+    // MARK: - Node comparisons (XPath 3.1 §3.7.3)
 
     /// All three are strict in presence: an empty operand gives the
     /// empty sequence, never false.
@@ -484,8 +484,8 @@ extension XPathEvaluator {
                                    _ a: XPathIR,
                                    _ b: XPathIR,
                                    _ env: XPathEnvironment) throws -> XDMSequence {
-        // XPath 4.0 §4.10.3 Node Comparisons over GNodes: `is' by GNode
-        // identity, `<<' and `>>' by document order (XDM 4.0 §6, §8.5; only a
+        // spec:xpath-40#id-node-comparisons “GNode Comparisons” Node Comparisons over GNodes: `is' by GNode
+        // identity, `<<' and `>>' by document order (spec:xdm-40#document-order “Document Order”, spec:xdm-40#id-JNodes “JNodes”; only a
         // 4.0 evaluation holds a JNode). The operands are judged in the order
         // the XNode comparison judges them: an empty or refused left operand
         // before the right one is evaluated.
@@ -559,13 +559,13 @@ extension XPathEvaluator {
         }
     }
 
-    // MARK: - Set operators (§3.3.5)
+    // MARK: - Set operators (XPath 3.1 §3.4.2)
 
     static func evalSetOperator(_ op: XPathIR,
                                 _ a: XPathIR,
                                 _ b: XPathIR,
                                 _ env: XPathEnvironment) throws -> XDMSequence {
-        // XPath 4.0 §4.7.4 Combining GNode Sequences: union, intersect and
+        // spec:xpath-40#id-recursive-path-operator “Recursive Path Operator (//)” Combining GNode Sequences: union, intersect and
         // except over GNodes, by GNode identity, in document order (only a
         // 4.0 evaluation holds a JNode). The left operand is refused, as
         // before, before the right one is evaluated.

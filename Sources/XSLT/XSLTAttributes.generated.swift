@@ -92,7 +92,7 @@ extension StylesheetCompiler {
 
     /// The XSLT elements allowed at the top level: the schema's
     /// `xsl:declaration` substitution group. Under forwards-compatible
-    /// behaviour any other XSLT element there is ignored (§3.10).
+    /// behaviour any other XSLT element there is ignored (XSLT 3.0 §3.10).
     static let xsltDeclarations: Set<String> = [
         "accumulator",
         "attribute-set",

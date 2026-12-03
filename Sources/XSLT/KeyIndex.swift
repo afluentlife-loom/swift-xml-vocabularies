@@ -13,6 +13,8 @@ import XPath
 /// Indexes are per (key name, document). Two documents in one
 /// transform have separate indexes because `fn:key` searches one
 /// document, and a node from the other must not be found.
+///
+/// The technique: spec:doc-swift-template-rules#key-index (implements) “A key is a table made at its first use”.
 final class KeyIndex {
     private let keys: [Stylesheet.Key]
     /// Indexes and flattenings, each holding its document by STRONG
@@ -165,7 +167,7 @@ final class KeyIndex {
 
 /// Documents `fn:doc` has already loaded in this run.
 ///
-/// §16.1: two calls with the same URI must return the SAME node. A
+/// F&O 3.1 §14.6.1: two calls with the same URI must return the SAME node. A
 /// second parse returns an equal document that `is` and `generate-id`
 /// both say is a different one, so the cache is not an optimisation —
 /// it is the semantics.

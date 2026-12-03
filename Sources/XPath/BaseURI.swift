@@ -1,7 +1,7 @@
 import Foundation
 import XDM
 
-/// A node's base URI (§5.2 of the data model): the nearest `xml:base`
+/// A node's base URI (XDM 3.1 §5.2): the nearest `xml:base`
 /// up the tree, resolved through any others above it, falling back to
 /// the document's own URI.
 ///
@@ -52,7 +52,7 @@ public func baseURI(of node: any XDMNode) -> String? {
 /// The algorithm is `URIReference`'s, the package's one owner — the
 /// same one xsl:include and xsl:import resolve through. It was
 /// `URL(string:relativeTo:)`, a second opinion about what `..` means
-/// that also kept the dot segments of an absolute reference (§5.2.2
+/// that also kept the dot segments of an absolute reference (RFC 3986 §5.2.2
 /// removes them) and answered nil for a base it could not parse.
 func resolveURI(_ relative: String, against base: String) -> String? {
     if relative.isEmpty { return base.isEmpty ? nil : base }

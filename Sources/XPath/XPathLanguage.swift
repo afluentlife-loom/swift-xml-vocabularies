@@ -10,14 +10,14 @@ import XDM
 ///   4.0 mode generated from the 4.0 grammar (plan-0046 S5). The parser
 ///   lives in XQueryParser, which depends on nothing; the XQuery target
 ///   maps this value to it (`XPathLanguage.mode`, `XPathExpression`).
-/// - the STATIC CONTEXT'S FUNCTIONS (XPath 4.0 §2.2.1: "[Definition:
+/// - the STATIC CONTEXT'S FUNCTIONS (spec:xpath-40#static_context “Static Context”: "[Definition:
 ///   Statically known function definitions. This is a set of function
 ///   definitions.]"): F&O 3.1's, `FunctionSpace.builtins`, or F&O 4.0's,
 ///   `FunctionSpace.builtins40` — the 3.1 built-ins extended with the
 ///   functions and arities F&O 4.0 adds, which answer first in that space
 ///   only.
 /// - the REGULAR EXPRESSION dialect fn:matches, fn:replace, fn:tokenize and
-///   fn:analyze-string read (F&O 4.0 §6.1, Changes in 4.0: "Regular
+///   fn:analyze-string read (spec:fn-40#regex-syntax “Regular expression syntax”, Changes in 4.0: "Regular
 ///   expressions can include comments (starting and ending with `#`) if
 ///   the `c` flag is set", "Word boundaries can be matched. Lookahead and
 ///   lookbehind assertions are supported", "Capturing groups can be

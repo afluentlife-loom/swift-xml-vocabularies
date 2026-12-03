@@ -2,7 +2,7 @@ import XCTest
 import XDM
 @testable import XPath
 
-/// `fn:format-number` (§18.2) — the picture-string formatter.
+/// `fn:format-number` (F&O 3.1 §4.7.2) — the picture-string formatter.
 ///
 /// Every expectation here is the spec's, and several are the ones an
 /// implementation gets wrong by writing what looks reasonable: the

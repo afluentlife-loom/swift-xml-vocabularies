@@ -1,7 +1,7 @@
 import Foundation
 import XDM
 
-/// F&O 4.0 §2.2.4 fn:deep-equal with its $options (plan-0046 S6): "The
+/// spec:fn-40#func-deep-equal “fn:deep-equal” with its $options (plan-0046 S6): "The
 /// $options argument defines additional parameters controlling how the
 /// comparison is done … For backwards compatibility reasons, the $options
 /// argument can also be set to a string containing a collation name."
@@ -154,7 +154,7 @@ struct DeepEqual40 {
             // named function at the same arity
             return f.name != nil && f.name == g.name && f.arity == g.arity
         case (.jnode(let x), .jnode(let y)):
-            // F&O 4.0 §2.2.4: "$i1 is a JNode. $i2 is a JNode. The jvalue
+            // spec:fn-40#func-deep-equal “fn:deep-equal”: "$i1 is a JNode. $i2 is a JNode. The jvalue
             // property of $i1 is deep-equal to the jvalue property of $i2"
             // (plan-0053)
             return try x.isSameJNode(as: y) || equal(x.value, y.value)
@@ -274,7 +274,7 @@ struct DeepEqual40 {
 
 extension Functions40 {
     static let deepEqualRows: [Row] = [
-        // §2.2.4 fn:deep-equal($input1, $input2, $options := {})
+        // spec:fn-40#func-deep-equal “fn:deep-equal”($input1, $input2, $options := {})
         fn("deep-equal", 2...3) { args, env in
             let options = try DeepEqual40(args.count > 2 ? args[2] : nil, env)
             return boolean(try options.equal(args[0], args[1], top: true))

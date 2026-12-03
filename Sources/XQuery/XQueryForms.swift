@@ -674,7 +674,7 @@ final class TypeswitchExpression: XPathExtensionExpression {
     }
 }
 
-/// XQuery 3.1 §3.18.1: switch. The operand and each case operand atomized
+/// XQuery 3.1 §3.15: switch. The operand and each case operand atomized
 /// to at most one value, compared by fn:deep-equal in the default
 /// collation.
 final class SwitchExpression: XPathExtensionExpression {

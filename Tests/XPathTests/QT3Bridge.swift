@@ -76,7 +76,7 @@ extension QT3ConformanceTests {
             guard language40, rawArgs.count == 2 else { throw Unsupported.head(head) }
             return XPathIR.binary40(head, try decode(rawArgs[0]), try decode(rawArgs[1]))!
         case "qname-literal":
-            // XPath 4.0 §4.3.1.3 QName literals (plan-0051): "an expression
+            // spec:xpath-40#id-qname-literals “QName Literals” (plan-0051): "an expression
             // that evaluates to a single item of type xs:QName; it is thus an
             // alternative to calling the xs:QName constructor function with a
             // literal string argument"
@@ -302,7 +302,7 @@ extension QT3ConformanceTests {
         case "qname":
             let name = try Self.qName(node)
             // under 4.0 a written EQName stays an xs:QName selector for a
-            // JNode (XPath 4.0 §4.7.5.4), and matches an XNode as `.name'
+            // JNode (spec:xpath-40#id-selectors-for-JNodes “Selectors for JNodes”), and matches an XNode as `.name'
             // would (plan-0053)
             if language40 { return .qname(namespaceURI: name.namespaceURI, localName: name.localName) }
             return name.namespaceURI.isEmpty ? .name(name.localName)
@@ -357,11 +357,11 @@ extension QT3ConformanceTests {
             }
             return .kind(kind)
         case "jnode-type" where language40:
-            // XPath 4.0 §4.7.5.5: a JNodeType as a step's type test (plan-0053)
+            // spec:xpath-40#id-type-tests “Type Tests”: a JNodeType as a step's type test (plan-0053)
             let (key, type) = try jnodeTypeParts(args)
             return .jnodeType(key, type)
         case "dynamic-node-test" where language40:
-            // XPath 4.0's DynamicNodeTest `{E}' (§4.7.5.3, §4.7.5.4)
+            // XPath 4.0's DynamicNodeTest `{E}' (spec:xpath-40#id-selectors-for-xnodes “Selectors for XNodes”, spec:xpath-40#id-selectors-for-JNodes “Selectors for JNodes”)
             guard let e = args.first else { throw Unsupported.head("dynamic-node-test") }
             return .dynamic(DynamicNodeTest(expression: try decode(e)))
         default:
@@ -371,7 +371,7 @@ extension QT3ConformanceTests {
 
     /// `(:JNODE-TYPE key type)': key `*', `root' or `(:key constant)'; the
     /// type a seq-type, or the empty-sequence head for none (XPath 4.0
-    /// §3.2.12; plan-0053).
+    /// spec:xpath-40#id-jnode-types “JNode Types”; plan-0053).
     func jnodeTypeParts(_ args: [Any]) throws -> (JNodeKey, SequenceType?) {
         // the production reader's (plan-0135: WireTypes)
         try Self.bridged { try WireTypes.jnodeTypeParts(args) }

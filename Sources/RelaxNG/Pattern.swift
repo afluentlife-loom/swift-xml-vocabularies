@@ -58,6 +58,8 @@ struct PatternKey: Hashable {
 /// The compiler owns one while building a schema; each validation run owns
 /// one LAYERED on the schema's frozen table, so the compiled schema is never
 /// written to and may be shared between threads.
+///
+/// The technique: spec:doc-swift-validation#shared-patterns (implements) “Equal patterns are one object”.
 final class PatternBuilder {
     private var table: [PatternKey: Pattern] = [:]
     private let frozen: [PatternKey: Pattern]

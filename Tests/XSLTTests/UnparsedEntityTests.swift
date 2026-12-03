@@ -3,7 +3,7 @@ import XCTest
 @testable import XPath
 @testable import XDM
 
-/// fn:unparsed-entity-uri and -public-id (XSLT 3.0 §20.2.6-7): the
+/// fn:unparsed-entity-uri and -public-id (XSLT 3.0 §20.4.2-3): the
 /// document's NDATA entities, the system identifier resolved against its
 /// base URI; XSLT's alone (plan-0028 S3).
 final class UnparsedEntityTests: XCTestCase {

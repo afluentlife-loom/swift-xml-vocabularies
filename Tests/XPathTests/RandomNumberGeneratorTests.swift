@@ -2,7 +2,7 @@ import XCTest
 import XDM
 @testable import XPath
 
-/// plan-0019 S3: fn:random-number-generator (F&O 3.1 §16.6.1), declared
+/// plan-0019 S3: fn:random-number-generator (F&O 3.1 §4.9.1), declared
 /// and not implemented until then (47 QT3 cases).
 final class RandomNumberGeneratorTests: XCTestCase {
 

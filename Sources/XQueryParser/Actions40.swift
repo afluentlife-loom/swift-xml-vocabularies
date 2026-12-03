@@ -35,7 +35,7 @@ func bindingForm(_ variable: Sx, _ expr: Sx, _ type: Sx? = nil) -> Sx {
 }
 
 /// PARSER:OTHERWISE-FORM: `FIRST otherwise SECOND' as the let and the
-/// conditional it is (XPath 4.0 §4.17: `The otherwise expression returns the
+/// conditional it is (spec:xpath-40#id-otherwise “Otherwise Expressions”: `The otherwise expression returns the
 /// value of its first operand, unless this is the empty sequence, in which
 /// case it returns the value of its second operand').
 func otherwiseForm(_ first: Sx, _ second: Sx) -> Sx {
@@ -166,7 +166,7 @@ extension Reader {
                 if parts.count > 1 {
                     v.append(.pair(key, try transform(parts[1])))
                 } else {
-                    // PARSER:KEYLESS-MAP-ENTRY (XPath 4.0 §4.15.1.1: `Each item
+                    // PARSER:KEYLESS-MAP-ENTRY (spec:xpath-40#id-map-constructors “Map Constructors”: `Each item
                     // in the sequence must be a map')
                     if atomicLiteralIR(key) {
                         throw ReadError("XPTY0004", "a map constructor entry with no key must deliver maps")
@@ -261,7 +261,7 @@ extension Reader {
     // MARK: - literals
 
     /// PARSER:NUMERIC-LITERAL-DIGITS: the underscores stripped (XPath 4.0
-    /// §4.3.1.1: `Underscore characters are stripped out').
+    /// spec:xpath-40#id-numeric-literals “Numeric Literals”: `Underscore characters are stripped out').
     func numericLiteralDigits(_ text: String) throws -> String {
         text.contains("_") ? text.filter { $0 != "_" } : text
     }
@@ -274,7 +274,7 @@ extension Reader {
     }
 
     /// The QNameLiteral action, through QNAME-LITERAL-EQNAME's rule (XQuery
-    /// 4.0 §4.2.1.3: `No whitespace or comment is permitted between the #
+    /// 4.0 spec:xquery-40#id-qname-literals “QName Literals”: `No whitespace or comment is permitted between the #
     /// character and the EQName') and PARSER:QNAME-LITERAL's shape.
     func qnameLiteral(_ n: PNode) throws -> Sx {
         let name = try child(n, .EQName)
@@ -467,7 +467,7 @@ extension Reader {
 
     /// PARSER:AXIS-STEP-FORM: a step on one of the four -or-self axes, or
     /// with a union node test, as the expression it is defined as (XPath 4.0
-    /// §4.7.5.1, §4.7.5.2).
+    /// spec:xpath-40#axes “Axes”, spec:xpath-40#node-tests “Node Tests”).
     func axisStepForm(_ step: Sx) throws -> Sx {
         let it = step.items
         guard it.count >= 2, case .kw(let axis) = it[0] else { return step }
@@ -517,7 +517,7 @@ extension Reader {
         }
     }
 
-    /// PARSER:TYPED-MAP-TYPE (XPath 4.0 §3.2.9: `the item type used must be a
+    /// PARSER:TYPED-MAP-TYPE (spec:xpath-40#id-map-test “Map Types”: `the item type used must be a
     /// generalized atomic type [err:XPST0152]').
     func typedMapType(_ key: Sx, _ value: Sx, itemTypeSyntax: Bool = false) throws -> Sx {
         if !(key.head == "atomic-type" && !itemTypeSyntax), !generalizedAtomic(key) {
@@ -527,7 +527,7 @@ extension Reader {
     }
 
     /// RECORD-FIELD-DECLARATIONS through PARSER:RECORD-TYPE (XPath 4.0
-    /// §3.2.10: `If the type declaration for a particular field is omitted,
+    /// spec:xpath-40#id-simple-record-types “Simple Record Types”: `If the type declaration for a particular field is omitted,
     /// then item()* is assumed'; `The names of the fields in a record type
     /// must be distinct [err:XPST0021]').
     func recordType(_ n: PNode) throws -> Sx {
@@ -586,7 +586,7 @@ extension Reader {
         return .form("jnode-type", [key, type])
     }
 
-    /// CAST-TARGET-IR through PARSER:CAST-TARGET (XPath 4.0 §4.19.2: `If the
+    /// CAST-TARGET-IR through PARSER:CAST-TARGET (spec:xpath-40#id-cast “Cast”: `If the
     /// target type is not in one of the categories listed, then a static
     /// error is raised [err:XPST0080]').
     func castTarget(_ target: PNode) throws -> Sx {
@@ -649,7 +649,7 @@ extension Reader {
         }
         let expr = try transform(try child(inner, .ExprSingle))
         func forBinding40(_ over: String, _ variable: Sx?, type: Sx?, value: Sx? = nil, valueType: Sx? = nil) throws -> Sx {
-            // XPath 4.0 §4.14: `If both the key and value keywords are present,
+            // spec:xpath-40#id-for-expressions “For Expressions”: `If both the key and value keywords are present,
             // then the corresponding variables must have distinct names.
             // [err:XQST0089]'
             if let value, value == variable {
@@ -679,7 +679,7 @@ extension Reader {
     }
 
     /// LET-BINDING-PARTS: (NAME VALUE TYPE) per binding, a destructuring
-    /// binding's through PARSER:LET-DESTRUCTURING (XPath 4.0 §4.14's own
+    /// binding's through PARSER:LET-DESTRUCTURING (spec:xpath-40#id-flwor-expressions “For and Let Expressions”'s own
     /// expansions).
     func letBindingParts(_ b: PNode) throws -> [(Sx, Sx, Sx?)] {
         guard let inner = b.child(.LetValueBinding) ?? b.child(.LetSequenceBinding)
@@ -730,7 +730,7 @@ extension Reader {
         return out
     }
 
-    /// XPATH-NAMESPACE-PROLOG (XPath 4.0 §4.1 Namespace Declarations).
+    /// XPATH-NAMESPACE-PROLOG (spec:xpath-40#namespace-declarations “Namespace Declarations”).
     func xpathNamespacePrologue(_ n: PNode) throws -> Sx {
         var bindings: [(String, String)] = []
         for d in n.children(.NamespaceDecl) {

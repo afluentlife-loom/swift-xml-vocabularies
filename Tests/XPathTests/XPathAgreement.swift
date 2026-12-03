@@ -37,7 +37,7 @@ enum XPathOutcome {
     /// maps and arrays member by member.
     /// Two values that hold the same items in another order — the most
     /// an expression whose order is IMPLEMENTATION-DEPENDENT can be held
-    /// to (map:keys, map:for-each: F&O 3.1 §17.1.6, "the order … is
+    /// to (map:keys, map:for-each: F&O 3.1 §17.1.4, "the order … is
     /// implementation-dependent"), since a map's entries iterate in its
     /// dictionary's own order, which two equal maps need not share.
     static func isPermutation(_ a: XPathOutcome, _ b: XPathOutcome) -> Bool {

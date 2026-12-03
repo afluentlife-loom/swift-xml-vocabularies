@@ -117,7 +117,7 @@ let package = Package(
                 swiftSettings: strictConcurrency),
 
         // RELAX NG (OASIS 2001-12-03), XML and compact syntax: a port of the
-        // CL engine's src/relaxng — §4 simplification and §7 restrictions,
+        // CL engine's src/relaxng — RELAX NG §4 simplification and §7 restrictions,
         // validation by derivatives, XSD datatypes answered by THIS
         // package's XPath (one XSD implementation per side).
         .target(name: "RelaxNG", dependencies: ["XPath", "XDM"],

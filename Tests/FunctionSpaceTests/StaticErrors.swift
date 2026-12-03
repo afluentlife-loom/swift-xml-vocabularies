@@ -4,7 +4,7 @@ import XDM
 @testable import XPath
 @testable import XSLT
 
-/// LAW L2 — the errors that move from evaluation to parse (spec §6.6).
+/// LAW L2 — the errors that move from evaluation to parse (docs/function-space-spec.md §6.6).
 ///
 /// Asserted on the CODE and the SPAN, never on the prose (brief §6.1).
 /// A message is a presentation decision and will be re-worded; a code
@@ -90,7 +90,7 @@ final class StaticErrorTests: XCTestCase {
 
     /// A name outside every known namespace. XSLT 3.0 §3.9.1 makes
     /// this static when 1.0 behaviour is off, and the engine has no
-    /// 1.0 behaviour (spec §1, F11) — so there is no fallback binding
+    /// 1.0 behaviour (docs/function-space-spec.md §1, F11) — so there is no fallback binding
     /// to defer to.
     func testAnUnregisteredHostNamespaceNameIsAStaticError() throws {
         try pendingUntilD()
@@ -126,7 +126,7 @@ final class StaticErrorTests: XCTestCase {
     }
 
     /// A variadic id accepts anything from its minimum up, and refuses
-    /// below it (spec §4.3, §6.1). `fn:concat` is the engine's only
+    /// below it (docs/function-space-spec.md §4.3, §6.1). `fn:concat` is the engine's only
     /// variadic name, and its minimum is 2 — the F&O rule, not the CL
     /// lambda list's 0 (F12).
     func testAVariadicFunctionRefusesFewerThanItsMinimum() throws {
@@ -184,7 +184,7 @@ final class StaticErrorTests: XCTestCase {
         assertStatic("my:nothing-here(1)", code: "XPST0017", covers: "my:nothing-here")
     }
 
-    // MARK: - The arrow, which re-arities after parsing (F1, spec §4.4)
+    // MARK: - The arrow, which re-arities after parsing (F1, docs/function-space-spec.md §4.4)
 
     func testAnArrowWithAnUnknownFunctionNamesTheFunction() throws {
         try pendingUntilD()
@@ -211,7 +211,7 @@ final class StaticErrorTests: XCTestCase {
         assertStatic("(1, 2, 3) => count(4)", code: "XPST0017", covers: "count(4)")
     }
 
-    // MARK: - The XSLT static errors (spec §6.4, §6.6)
+    // MARK: - The XSLT static errors (docs/function-space-spec.md §6.4, §6.6)
 
     private func compile(_ body: String, prefix: String = "xmlns:my=\"urn:my\"",
                          resolve: StylesheetCompiler.ModuleResolver? = nil) throws -> Error? {
@@ -249,7 +249,7 @@ final class StaticErrorTests: XCTestCase {
     }
 
     /// XTSE0080 — and NOT XPST0017, which is what the assessment first
-    /// said (spec §11): a stylesheet may not declare into a reserved
+    /// said (docs/function-space-spec.md §11): a stylesheet may not declare into a reserved
     /// namespace, and that is a different complaint from a name that
     /// resolves to nothing.
     func testRedefiningABuiltInIsXTSE0080() throws {
@@ -296,7 +296,7 @@ final class StaticErrorTests: XCTestCase {
         """, "XTSE0770")
     }
 
-    /// Different ARITIES are different functions (§10.3) and are not a
+    /// Different ARITIES are different functions (XSLT 3.0 §10.3) and are not a
     /// duplicate. The negative half of the law, without which the
     /// positive half is satisfied by refusing everything.
     func testTwoAritiesOfOneNameAreNotADuplicate() throws {
@@ -310,7 +310,7 @@ final class StaticErrorTests: XCTestCase {
 
     /// XTSE0760 — `xsl:param` in a function takes neither `select`
     /// nor content. Reported because it is one guard in the same pass
-    /// (spec §6.4), so it is in scope for this arc.
+    /// (docs/function-space-spec.md §6.4), so it is in scope for this arc.
     func testAFunctionParameterWithASelectIsXTSE0760() throws {
         try pendingUntilD()
         try assertCompileCode("""
@@ -322,7 +322,7 @@ final class StaticErrorTests: XCTestCase {
     /// A call to a function the stylesheet does not declare is
     /// XPST0017 from the COMPILER now, not XTDE0000 from the transform.
     /// `Transformer.errorCodeQName` maps `ParseDiagnostic.code`
-    /// (spec §6.6), which is what lets `xsl:catch` and the W3C harness
+    /// (docs/function-space-spec.md §6.6), which is what lets `xsl:catch` and the W3C harness
     /// read the real code.
     func testAnUndeclaredStylesheetFunctionIsXPST0017AtCompile() throws {
         try pendingUntilD()

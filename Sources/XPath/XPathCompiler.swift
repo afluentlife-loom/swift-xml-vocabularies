@@ -20,6 +20,8 @@ typealias XPathClosure = (XPathEnvironment) throws -> XDMSequence
 ///
 /// A case it does not compile falls back to the interpreter for that
 /// subtree, through the strategy seam, and is COUNTED in the report.
+///
+/// The technique: spec:doc-swift-evaluation#closures (implements) “The tree is compiled to closures”.
 struct XPathCompiler {
 
     /// The space the expression was parsed against; calls are bound

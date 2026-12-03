@@ -3,7 +3,7 @@ import XDM
 
 /// plan-0130 (plan-0122 Q3): F&O 4.0's built-in labeled record types, "always
 /// available in the static context" of an XPath 4.0 expression
-/// (XPath 4.0 §2.2.1, §3.2.10.2): "Some labeled record types used to define
+/// (spec:xpath-40#static_context “Static Context”, spec:xpath-40#id-labeled-record-types “Labeled Record Types”): "Some labeled record types used to define
 /// the parameters or results of built-in functions use names in the fn
 /// namespace … These built-in record types are defined in [Functions and
 /// Operators 4.0] section C". Each field as the draft of 28 October 2026

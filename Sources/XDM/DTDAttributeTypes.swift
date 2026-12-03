@@ -3,7 +3,7 @@ import Foundation
 /// The attribute TYPES an internal DTD subset declares (XML 1.0 §3.3,
 /// AttlistDecl) — for the two questions the data model asks of them: which
 /// attributes are IDs (dm:is-id, XDM 3.1 §5.5) and which are IDREF or
-/// IDREFS (dm:is-idrefs, §5.6). `Marking` is the answer both loaders apply.
+/// IDREFS (dm:is-idrefs, XDM 3.1 §5.6). `Marking` is the answer both loaders apply.
 ///
 /// Its own reader because the platform's will not say: Foundation's
 /// XMLParser reports each ATTLIST declaration to its delegate with an
@@ -40,7 +40,7 @@ public enum DTDAttributeTypes {
     /// `element attribute` (qualified names as written) → the type the
     /// internal subset of DOCUMENT declares for it (`CDATA`, `ID`, `IDREFS`,
     /// an enumeration's group …). The FIRST declaration of an attribute is
-    /// binding (§3.3).
+    /// binding (XML 1.0 §3.3).
     public static func declaredTypes(in document: Data) -> [String: String] {
         guard let subset = internalSubset(of: document) else { return [:] }
         var types: [String: String] = [:]

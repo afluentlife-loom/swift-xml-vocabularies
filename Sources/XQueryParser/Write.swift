@@ -409,7 +409,7 @@ extension Statics {
             // marksWrittenNames the expression is written in the static
             // context the declarations make — "added to the static context of
             // the expression, overriding any namespace bindings initialized by
-            // the host language" (XPath 4.0 §4.1) — where the CL exporter
+            // the host language" (spec:xpath-40#namespace-declarations “Namespace Declarations”) — where the CL exporter
             // writes it in the host's
             case ("in-scope-namespaces", .list(let bs)?) where marksWrittenNames && v.count == 3:
                 var inner = self
@@ -430,7 +430,7 @@ extension Statics {
                 return node("attribute", try constructorArguments(v[1...]))
             case (let axis, let test?) where axisHeads.contains(axis):
                 return node(axis, [try nodeTestJSON(test, axis)] + (try all(v[2...])))
-            // XPath 4.0 §4.3.1.3 QName literals (plan-0051): "If the EQName
+            // spec:xpath-40#id-qname-literals “QName Literals” (plan-0051): "If the EQName
             // is an unprefixed NCName, then it is expanded using the
             // no-namespace rule. If there is no binding for the prefix in the
             // statically known namespaces then a static error is raised

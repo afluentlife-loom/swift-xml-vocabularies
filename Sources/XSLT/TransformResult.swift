@@ -2,7 +2,7 @@ import Foundation
 import XDM
 
 /// Everything one transform produced: the principal result, and any
-/// secondary result documents `xsl:result-document` built (§20).
+/// secondary result documents `xsl:result-document` built (XSLT 3.0 §25).
 ///
 /// A struct returned by `resultDocuments(from:)` rather than a change
 /// to `run(on:)`, because most transforms have exactly one result and

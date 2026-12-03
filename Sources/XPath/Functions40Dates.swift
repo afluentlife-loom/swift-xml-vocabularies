@@ -32,7 +32,7 @@ extension Functions40 {
     }
 
     /// 4.0's component accessors take any Gregorian value: "the value of
-    /// fn:year-from-dateTime($value)" (§9.6.17), the empty sequence for an
+    /// fn:year-from-dateTime($value)" (spec:fn-40#func-parts-of-dateTime “fn:parts-of-dateTime”), the empty sequence for an
     /// absent component.
     static func component(_ local: String, _ pick: @escaping @Sendable (Parts) -> Item?) -> [Row] {
         fn(local, 1) { args, _ in
@@ -49,7 +49,7 @@ extension Functions40 {
         component("minutes-from-dateTime") { $0.minutes.map(integerItem) },
         component("seconds-from-dateTime") { $0.seconds.map { .atomic(.number(.decimal($0))) } },
         component("timezone-from-dateTime") { $0.timezone.map(timezoneDuration) },
-        // §9.6.17 fn:parts-of-dateTime: a record of the seven fields, "If a
+        // spec:fn-40#func-parts-of-dateTime “fn:parts-of-dateTime”: a record of the seven fields, "If a
         // particular component is not present in the value, the
         // corresponding field in the returned record will be the empty
         // sequence"
@@ -66,7 +66,7 @@ extension Functions40 {
                 (.string("timezone"), field(p.timezone.map(timezoneDuration))),
             ]).labeled("dateTime-record"))]
         },
-        // §9.4.2 fn:build-dateTime: the Gregorian value whose parts are the
+        // spec:fn-40#func-build-dateTime “fn:build-dateTime”: the Gregorian value whose parts are the
         // record's; "err:FODT0005 if the set of fields that are non-empty in
         // $value is not one of the sets" the eight types have
         fn("build-dateTime", 1) { args, _ in
@@ -126,7 +126,7 @@ extension Functions40 {
             }
             return try Constructors.construct(lexical.0, [.atomic(.string(text))])
         },
-        // §12.2.11 fn:siblings: "If $node is a child of some parent GNode P,
+        // spec:fn-40#func-siblings “fn:siblings”: "If $node is a child of some parent GNode P,
         // the function returns all the children of P (including $node), in
         // document order … Otherwise … the function returns $node"
         fn("siblings", 0...1) { args, env in
@@ -153,7 +153,7 @@ extension Functions40 {
             guard n.nodeKind != .attribute, n.nodeKind != .namespace, let p = n.parent else { return [first] }
             return p.children.map { .node($0) }
         },
-        // §12.3.1 fn:distinct-ordered-nodes: "duplicate GNodes … discarded …
+        // spec:fn-40#func-distinct-ordered-nodes “fn:distinct-ordered-nodes”: "duplicate GNodes … discarded …
         // returned in document order"
         fn("distinct-ordered-nodes", 1) { args, _ in
             if JNodeCoercion.holdsJNode(args[0]) {
@@ -166,7 +166,7 @@ extension Functions40 {
             }
             return nodes.inDocumentOrder().map { .node($0) }
         },
-        // §4.3.1 fn:divide-decimals: the quotient a multiple of 10^-$precision
+        // spec:fn-40#func-divide-decimals “fn:divide-decimals”: the quotient a multiple of 10^-$precision
         // furthest from zero whose product with $divisor does not exceed
         // $value, the sign of the quotient's; "err:FOAR0001 if $divisor is
         // zero"
@@ -187,7 +187,7 @@ extension Functions40 {
             return [.map(XDMMap([(.string("quotient"), [.atomic(.number(.decimal(quotient)))]),
                                  (.string("remainder"), [.atomic(.number(.decimal(remainder)))])]).labeled("division-record"))]
         },
-        // §19.1.3 fn:type-of: "xs:local" for an atomic item's type, the node
+        // spec:fn-40#func-type-of “fn:type-of”: "xs:local" for an atomic item's type, the node
         // kinds' tests, "map(*)", "array(*)", "fn(*)"; distinct types joined
         // by "|" in parentheses; "+" for more than one item
         fn("type-of", 1) { args, _ in
@@ -200,7 +200,7 @@ extension Functions40 {
                 case .map: t = "map(*)"
                 case .array: t = "array(*)"
                 case .function: t = "fn(*)"
-                // §19.1.3: a JNode's type is written "jnode()", as the CL
+                // spec:fn-40#func-type-of “fn:type-of”: a JNode's type is written "jnode()", as the CL
                 // engine writes it (src/fn/fn40.lisp)
                 case .jnode: t = "jnode()"
                 case .node(let n):

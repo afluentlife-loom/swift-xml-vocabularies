@@ -4,7 +4,7 @@ import XDM
 
 /// plan-0130 (plan-0122 Q3, as David decided): F&O 4.0's 16 built-in labeled
 /// record types (BuiltInRecords) are type names in an XPath 4.0
-/// SequenceType, each matched by its label (XPath 4.0 §3.2.10.2), and
+/// SequenceType, each matched by its label (spec:xpath-40#id-labeled-record-types “Labeled Record Types”), and
 /// XPST0051 under 3.1 — inside a function test too. Each cell's expected
 /// answer is CL's, measured cold at ebf5954a (plan-0130/s0-cells.tsv, the 143
 /// known-bad).

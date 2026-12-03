@@ -142,7 +142,7 @@ final class XPathEvaluatorTests: XCTestCase {
     }
 
     func testEmptyOperandMakesArithmeticEmpty() throws {
-        // §3.4, and the engine's gap 33: an empty atomized operand
+        // XPath 3.1 §3.5, and the engine's gap 33: an empty atomized operand
         // makes the result empty — not zero, and not an error.
         XCTAssertEqual(try atoms(.add(.integer(1), .emptySequence)), [])
     }
@@ -159,7 +159,7 @@ final class XPathEvaluatorTests: XCTestCase {
     }
 
     func testValueComparisonWithEmptyIsEmptyNotFalse() throws {
-        // §3.5.2 is strict in presence: the result is xs:boolean?, and
+        // XPath 3.1 §3.7.1 is strict in presence: the result is xs:boolean?, and
         // the empty case is the option's None. Collapsing it to false
         // is the mistake that makes `not(() ne 'x')` come out wrong.
         XCTAssertEqual(try atoms(.valueEqual(.emptySequence, .integer(1))), [])

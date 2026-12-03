@@ -268,7 +268,7 @@ final class WireDecoder {
             }
             return e
         case "qname-literal" where module.language == .xpath40:
-            // XPath 4.0 §4.3.1.3 QName literals (plan-0051): "an expression
+            // spec:xpath-40#id-qname-literals “QName Literals” (plan-0051): "an expression
             // that evaluates to a single item of type xs:QName"
             guard a.count == 2, let local = Self.text(a[1]) else { throw Self.unsupported(h) }
             let uri = try Self.resolvedURI(j)
@@ -312,8 +312,8 @@ final class WireDecoder {
                 arguments.append(try decode(raw))
             }
         }
-        // F&O 4.0 §22.1 Constructor functions for XML Schema built-in
-        // atomic types: "xs:integer ( $value as xs:anyAtomicType? := . )"
+        // spec:fn-40#constructor-functions-for-xsd-types “Constructor functions for XML Schema built-in atomic types”:
+        // "xs:integer ( $value as xs:anyAtomicType? := . )"
         // and the like — the keyword `value', and no argument the context
         // value
         if uri == Constructors.namespaceURI {
@@ -391,7 +391,7 @@ final class WireDecoder {
         let bindings = try list.map { entry -> XPathIR.Binding in
             guard Self.head(entry) == "binding", case let parts = Self.args(entry), parts.count == 2 || parts.count == 4,
                   let name = parts[0].string else { throw Self.unsupported("binding") }
-            // a quantified binding's declared type (XQuery 3.1 §3.15): each
+            // a quantified binding's declared type (XQuery 3.1 §3.16): each
             // item it binds must match it — the binding's own, which the
             // engine applies (plan-0135; an extension expression around the
             // value until then)
@@ -578,7 +578,7 @@ final class WireDecoder {
         case "qname":
             let name = try Self.qName(j)
             // under 4.0 a written EQName stays an xs:QName selector for a
-            // JNode (XPath 4.0 §4.7.5.4), and matches an XNode as `.name'
+            // JNode (spec:xpath-40#id-selectors-for-JNodes “Selectors for JNodes”), and matches an XNode as `.name'
             // would (plan-0053)
             if module.language == .xpath40 { return .qname(namespaceURI: name.namespaceURI, localName: name.localName) }
             return name.namespaceURI.isEmpty ? .name(name.localName)
@@ -619,11 +619,11 @@ final class WireDecoder {
             }
             return .kind(kind)
         case "jnode-type" where module.language == .xpath40:
-            // XPath 4.0 §4.7.5.5: a JNodeType as a step's type test (plan-0053)
+            // spec:xpath-40#id-type-tests “Type Tests”: a JNodeType as a step's type test (plan-0053)
             let (key, type) = try jnodeTypeParts(a)
             return .jnodeType(key, type)
         case "dynamic-node-test" where module.language == .xpath40:
-            // XPath 4.0's DynamicNodeTest `{E}' (§4.7.5.3, §4.7.5.4)
+            // XPath 4.0's DynamicNodeTest `{E}' (spec:xpath-40#id-selectors-for-xnodes “Selectors for XNodes”, spec:xpath-40#id-selectors-for-JNodes “Selectors for JNodes”)
             guard let e = a.first else { throw Self.unsupported("dynamic-node-test") }
             return .dynamic(DynamicNodeTest(expression: try decode(e)))
         default:
@@ -633,7 +633,7 @@ final class WireDecoder {
 
     /// `(:JNODE-TYPE key type)': key `*', `root' or `(:key constant)'; the
     /// type a seq-type, or the empty-sequence head for none (XPath 4.0
-    /// §3.2.12; plan-0053).
+    /// spec:xpath-40#id-jnode-types “JNode Types”; plan-0053).
     func jnodeTypeParts(_ a: [JSON]) throws -> (JNodeKey, SequenceType?) {
         guard a.count == 2 else { throw Self.unsupported("jnode-type") }
         let key: JNodeKey
@@ -670,7 +670,7 @@ final class WireDecoder {
             return .staticallyInvalid(.XPST0081, "\(j["prefix"]?.string ?? "?"):\(local)")
         }
         if let uri = j["uri"]?.string, uri != Constructors.namespaceURI {
-            // XPath 4.0 §3.2.10.2 (plan-0130): F&O 4.0's built-in labeled
+            // spec:xpath-40#id-labeled-record-types “Labeled Record Types” (plan-0130): F&O 4.0's built-in labeled
             // record types are in every 4.0 static context, in the fn
             // namespace; under 3.1, which has no record types, the name is
             // the XPST0051 it was, as the CL engine answers
@@ -694,7 +694,7 @@ final class WireDecoder {
 
     /// A cast's or castable's target as an item type, before a cast's own
     /// rule: XPath 4.0's choice, enumeration and record types, an array or
-    /// map test (XPath 4.0 §4.19.2.5, .6), else an atomic type.
+    /// map test (spec:xpath-40#casting-to-array “Casting to an Array Type”, .6), else an atomic type.
     func castItemType(_ j: JSON) throws -> SequenceType.ItemType {
         if module.language == .xpath40, Self.head(j) == "choice-type" || Self.head(j) == "enum-type"
             || Self.head(j) == "record-type" {
@@ -707,7 +707,7 @@ final class WireDecoder {
     }
 
     /// A cast's or castable's target type, with XQuery's codes (XQuery 3.1
-    /// §3.18.2): xs:anySimpleType, xs:anyAtomicType and xs:NOTATION are
+    /// §3.18.3): xs:anySimpleType, xs:anyAtomicType and xs:NOTATION are
     /// XPST0080; a name that is not a simple type in scope, XQST0052.
     func castTarget(_ j: JSON) throws -> SequenceType.ItemType {
         if module.language == .xpath40, ["choice-type", "enum-type", "record-type", "array-test", "map-test"]
@@ -715,7 +715,7 @@ final class WireDecoder {
             return try castItemType(j)
         }
         // a built-in record type's name is a cast target under 4.0 (XPath 4.0
-        // §4.19.2.7: "the name of a labeled record type"; plan-0136, the
+        // spec:xpath-40#casting-to-record “Casting to a Record Type”: "the name of a labeled record type"; plan-0136, the
         // static error it was since plan-0130 until then); castItemType reads
         // one only under 4.0
         let t = try castItemType(j)
@@ -740,7 +740,7 @@ final class WireDecoder {
              "record-type" where module.language == .xpath40:
             itemType = try itemType40(item)
         case "jnode-type" where module.language == .xpath40:
-            // XPath 4.0 §3.2.12 JNode Types (plan-0053)
+            // spec:xpath-40#id-jnode-types “JNode Types” (plan-0053)
             let (key, type) = try jnodeTypeParts(ia)
             itemType = .jnode(key, type)
         case "atomic-type":

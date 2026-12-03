@@ -253,7 +253,7 @@ final class StaticScope: @unchecked Sendable {
             value.contains {
                 switch $0 {
                 case .function, .map, .array: return true
-                // a JNode is a GNode, no function item (XDM 4.0 §6); XSLT
+                // a JNode is a GNode, no function item (spec:xdm-40#generic-nodes “Generic Nodes (GNodes)”); XSLT
                 // 3.0 never holds one (plan-0053)
                 case .atomic, .node, .jnode: return false
                 }

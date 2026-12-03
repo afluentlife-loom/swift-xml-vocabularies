@@ -1,6 +1,6 @@
 import Foundation
 
-/// Arithmetic on dates, times and durations (F&O §10.7, and XSD
+/// Arithmetic on dates, times and durations (F&O 3.1 §9.7, and XSD
 /// Part 2 Appendix E for the addition algorithm).
 ///
 /// The table is small but the rules are not obvious:
@@ -145,7 +145,7 @@ public enum DateTimeArithmetic {
     }
 
     /// The validated scale factor for duration × number and
-    /// duration ÷ number (F&O §10.6), ported from the CL engine's
+    /// duration ÷ number (F&O 3.1 §8.4), ported from the CL engine's
     /// `duration-scale-factor`.
     ///
     /// `.zero` means "the result is a zero-length duration" — the

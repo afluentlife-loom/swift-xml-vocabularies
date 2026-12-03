@@ -2,7 +2,7 @@ import XDM
 
 // The RELAX NG COMPACT syntax (OASIS 2002-11-21), read by translating it to
 // the XML syntax — two readers, one semantics: the result goes through the
-// same §4 simplification and §7 restrictions as a schema written in XML.
+// same simplification and restrictions as a schema written in XML.
 // The CL engine's src/relaxng/compact.lisp, ported. Bare section numbers in
 // this file are the COMPACT syntax's; its errors carry "compact N".
 //

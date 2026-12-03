@@ -99,7 +99,7 @@ extension XPathEvaluator {
         return try lookup(subject, .keys([key]))
     }
 
-    /// One operand of `||`, which is fn:concat (§3.7.1): atomized (a function
+    /// One operand of `||`, which is fn:concat (XPath 3.1 §3.6): atomized (a function
     /// item is FOTY0013), at most one item (XPTY0004), and the empty
     /// sequence the empty string (op-concat-18; plan-0026 S4).
     static func concatOperand(_ value: XDMSequence) throws -> String {
@@ -160,7 +160,7 @@ extension XPathEvaluator {
         for item in subject {
             switch item {
             case .map(let map):
-                // XPath 4.0 §3.2.10 (plan-0051): "A lookup expression that
+                // spec:xpath-40#id-record-test “Record Types” (plan-0051): "A lookup expression that
                 // attempts to access an entry in R using a key that is not one
                 // of the defined field names in T raises a type error" — a
                 // record's keys are its fields, and only a 4.0 run makes one

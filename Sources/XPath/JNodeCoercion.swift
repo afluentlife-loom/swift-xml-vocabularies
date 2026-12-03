@@ -1,8 +1,8 @@
 import Foundation
 import XDM
 
-/// The coercion row for a JNode (plan-0053): XPath 4.0 §3.4.2 Item Coercion
-/// Rules, "If J is a JNode and does not match R, then each item in the
+/// The coercion row for a JNode (plan-0053): spec:xpath-40#id-item-coercion-rules “Item Coercion Rules”,
+/// "If J is a JNode and does not match R, then each item in the
 /// ·jvalue· of J is coerced to type R by applying the coercion rules
 /// recursively" — its note: "The first argument of map:size does not
 /// accept a JNode directly, but it does (in effect) accept a JNode that
@@ -32,7 +32,7 @@ enum JNodeCoercion {
     /// The arguments of a call to the built-in NAME, each JNode its declared
     /// parameter type does not admit replaced by its jvalue. The types are
     /// F&O 4.0's as the draft writes them (FunctionSignatures40): a JNode
-    /// matches item(), node() (XPath 4.0 §3.2.10: "The type node() is
+    /// matches item(), node() (spec:xpath-40#id-generalized-node-types “Generalized Node Types”: "The type node() is
     /// equivalent to the choice type jnode() | xnode()") and jnode(…), and no
     /// other declared type (an atomic type, a map, array, function, element
     /// or record type).

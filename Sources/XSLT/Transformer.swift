@@ -33,7 +33,7 @@ public struct Focus {
     /// `item` — makes it present again, so absence cannot leak into a
     /// for-each below. Set by `makeAbsent`: xsl:context-item use="absent"
     /// (XSLT 3.0 §10.1.1) and an initial named template invoked with no
-    /// global context item (§2.3.2).
+    /// global context item (XSLT 3.0 §2.3.2).
     public private(set) var isAbsent = false
 
     mutating func makeAbsent() { isAbsent = true }
@@ -297,7 +297,7 @@ public struct Transformer {
 
     /// The value `fn:current-dateTime()` reports for this execution.
     ///
-    /// F&O §16.6.2 requires every call within one execution to return
+    /// F&O 3.1 §15.3 requires every call within one execution to return
     /// the SAME value. It was being computed inside
     /// `XPathEnvironment.init`, which `Focus.environment` calls on
     /// every access — so a transform over 400 nodes produced 400
@@ -1097,7 +1097,7 @@ public struct Transformer {
                 scope.position = index + 1
                 scope.size = ordered.count
                 // xsl:for-each changes the CURRENT NODE as well as the
-                // context item (§12.4). The two differ inside
+                // context item (XSLT 3.0 §7.1). The two differ inside
                 // PREDICATES — where `.` moves and current() does not —
                 // and not across an instruction that iterates.
                 scope.makeCurrent(item)
@@ -1319,14 +1319,14 @@ public struct Transformer {
                 flags: try XPathRegex.Flags(parsing: flags.map { try evaluate($0, focus) }),
                 unicode: focus.unicode, cache: focus.regexCache)
             if compiled.matchesEmptyString {
-                // §14.5 raises here rather than looping: a pattern that
+                // XSLT 3.0 §17.1 raises here rather than looping: a pattern that
                 // matches "" would match at every position forever.
                 throw XDMError(.FORX0003,
                                "xsl:analyze-string regex matches a zero-length string")
             }
             let pieces = try compiled.analyze(input)
             for (index, piece) in pieces.enumerated() {
-                // §14.5: the context item INSIDE either branch is the
+                // XSLT 3.0 §17.1: the context item INSIDE either branch is the
                 // substring itself, as an xs:string — not the node the
                 // instruction was reached with. Without this, `.` in a
                 // matching-substring body was the source node and every
@@ -2517,7 +2517,7 @@ public struct Transformer {
     ///
     /// The rule an element takes is the matching one of highest import
     /// precedence, then priority (a name over `*:local` and `prefix:*` over
-    /// `*`), then the last declared (§4.3: strip-space-003, where `*`
+    /// `*`), then the last declared (XSLT 3.0 §4.3: strip-space-003, where `*`
     /// strips and `*:elem` preserves). And an `xml:space="preserve"` on
     /// the element or its nearest ancestor that has one keeps its
     /// whitespace whatever the rules say.

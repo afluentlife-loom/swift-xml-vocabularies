@@ -4,7 +4,7 @@ import XCTest
 import XDM
 import XDMGenerated
 
-/// LAW L10 — the emitted table and its numbering (spec §5).
+/// LAW L10 — the emitted table and its numbering (docs/function-space-spec.md §5).
 ///
 /// Guarded: `FunctionTable` does not exist yet. The CL emitter assigns
 /// tier-0 ids, and everything downstream — the IR, `FunctionSignatures`
@@ -13,7 +13,7 @@ import XDMGenerated
 /// variadic family, sorted by `(namespaceURI, localName, arity)`.
 ///
 /// `check-drift` itself is a CL-side gate and is not runnable from
-/// here; it is phase D's to keep green (spec §10) and this suite says
+/// here; it is phase D's to keep green (docs/function-space-spec.md §10) and this suite says
 /// only what the SWIFT side can see about the same file.
 #if FUNCTION_SPACE
 final class TierZeroTableTests: XCTestCase {
@@ -40,7 +40,7 @@ final class TierZeroTableTests: XCTestCase {
                          "http://www.w3.org/2001/XMLSchema"] {
             XCTAssertTrue(namespaces.contains(expected), "no rows for \(expected)")
         }
-        // …and nothing that is not a function namespace (spec §5.1:
+        // …and nothing that is not a function namespace (docs/function-space-spec.md §5.1:
         // `op:` and `sparql-fn:` are excluded, `xsl:` is instructions).
         XCTAssertEqual(namespaces.count, 5, "unexpected namespaces: \(namespaces)")
     }
@@ -55,7 +55,7 @@ final class TierZeroTableTests: XCTestCase {
         XCTAssertEqual(FunctionSignatures.variadicByID.count, FunctionTable.rows.count)
     }
 
-    /// Per-arity rows, and one row for a variadic family (spec §5.1).
+    /// Per-arity rows, and one row for a variadic family (docs/function-space-spec.md §5.1).
     func testTheVariadicFamilyIsOneRow() throws {
         let fn = "http://www.w3.org/2005/xpath-functions"
         let concat = FunctionTable.rows.filter {
@@ -88,7 +88,7 @@ final class TierZeroTableTests: XCTestCase {
     /// A row the CL side declares and this engine does not implement
     /// stays in the table and resolves to nothing — which is what makes
     /// `math:pi()` a parse error naming the gap rather than an unknown
-    /// name (spec §3.2).
+    /// name (docs/function-space-spec.md §3.2).
     func testADeclaredButUnimplementedRowExistsAndDoesNotResolve() throws {
         let space = FunctionSpace.builtins
         let math = "http://www.w3.org/2005/xpath-functions/math"

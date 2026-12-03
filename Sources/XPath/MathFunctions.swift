@@ -63,7 +63,7 @@ public enum MathLibrary {
 
     /// One `xs:double?` argument: empty is nil; a node or an
     /// untypedAtomic is cast to xs:double (FORG0001 on a bad lexical);
-    /// an integer, decimal or float is promoted (§B.1); anything else
+    /// an integer, decimal or float is promoted (XPath 3.1 §B.1); anything else
     /// — a string, a boolean, a date — is XPTY0004; and two items are
     /// XPTY0004 too.
     static func operand(_ argument: XDMSequence, _ who: String, position: Int) throws -> Double? {

@@ -12,6 +12,8 @@ import Foundation
 /// id, notes, ws:explicit flag, right-hand side and term are copied, the
 /// term flattened into rows (Grammar's header). A term operator this does
 /// not know is refused, so a grammar cannot cross half-read.
+///
+/// The technique: spec:doc-swift-grammar#generated-grammar (implements) “The grammar is the specification's”.
 public enum GrammarGenerator {
     public struct Failure: Error, CustomStringConvertible {
         public let message: String

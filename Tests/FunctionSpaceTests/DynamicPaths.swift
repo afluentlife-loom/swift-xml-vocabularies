@@ -4,7 +4,7 @@
 import XCTest
 import XDM
 
-/// LAW L6 — the cold paths (spec §6.7).
+/// LAW L6 — the cold paths (docs/function-space-spec.md §6.7).
 ///
 /// The point of one id space is that the dynamic routes see exactly
 /// what the static route sees. `fn:function-lookup` and
@@ -89,7 +89,7 @@ final class DynamicPathTests: XCTestCase {
     }
 
     /// A variadic id looked up at a concrete arity gives an item of
-    /// THAT arity (spec §6.1: "a named reference `concat#3` is an item
+    /// THAT arity (docs/function-space-spec.md §6.1: "a named reference `concat#3` is an item
     /// of arity 3 whose id is `concat`'s").
     func testFunctionLookupOfAVariadicNameTakesTheArityAsked() throws {
         try pendingUntilD()
@@ -120,7 +120,7 @@ final class DynamicPathTests: XCTestCase {
         XCTAssertEqual(try value("function-available('fn:no-such-function')"), try value("false()"))
     }
 
-    /// An unprefixed name is in `fn:` (spec §6.7), the same default the
+    /// An unprefixed name is in `fn:` (docs/function-space-spec.md §6.7), the same default the
     /// parser applies to a call.
     func testAnUnprefixedNameIsInTheFunctionNamespace() throws {
         try pendingUntilD()
@@ -128,7 +128,7 @@ final class DynamicPathTests: XCTestCase {
     }
 
     /// DECLARED but not implemented answers FALSE. `math:pi` has a row
-    /// in the table and no implementation (spec §3.2), and
+    /// in the table and no implementation (docs/function-space-spec.md §3.2), and
     /// `function-available` asks what this processor can call, not what
     /// the table knows — otherwise a stylesheet's own availability
     /// guard would route it into an XPST0017 it was written to avoid.
@@ -137,7 +137,7 @@ final class DynamicPathTests: XCTestCase {
         XCTAssertEqual(try value("function-available('math:pi')"), try value("false()"))
     }
 
-    /// Not a QName, or a prefix bound to nothing: XTDE1400 (spec §6.7).
+    /// Not a QName, or a prefix bound to nothing: XTDE1400 (docs/function-space-spec.md §6.7).
     func testABadNameIsXTDE1400() throws {
         try pendingUntilD()
         for expression in ["function-available('not a qname')",

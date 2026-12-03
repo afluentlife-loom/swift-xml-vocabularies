@@ -286,7 +286,7 @@ extension XPathResultShape {
         case .array: return "array"
         case .function: return "function"
         // a telemetry label only, named as fn:type-of names it (F&O 4.0
-        // §19.1.3)
+        // spec:fn-40#func-type-of “fn:type-of”)
         case .jnode: return "jnode"
         case .atomic(let a):
             if let derived = a.derivedTypeName { return "xs:" + derived }

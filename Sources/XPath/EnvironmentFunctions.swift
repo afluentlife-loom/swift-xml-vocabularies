@@ -2,7 +2,7 @@ import Foundation
 import XDM
 
 /// fn:environment-variable, fn:available-environment-variables (F&O 3.1
-/// §16.3.4–5) and fn:default-language (§15.6), from the dynamic context
+/// §14.6.8-9) and fn:default-language (F&O 3.1 §15.8), from the dynamic context
 /// (`XPathEnvironment.environmentVariables`, `.defaultLanguage`).
 /// Declared and not implemented until plan-0019 S3 (23 QT3 cases).
 extension FunctionLibrary {

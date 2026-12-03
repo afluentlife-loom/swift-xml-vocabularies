@@ -112,6 +112,8 @@ public struct SyntaxError: Error, Sendable {
 typealias Override = (Peg, Int, Int, inout [Kid]) -> Int?
 
 /// The parser state of one parse (peg.lisp's specials).
+///
+/// The technique: spec:doc-swift-grammar#memoised-descent (implements) “Each production is tried once at each place”.
 final class Peg {
     let src: [UInt32]
     let mode: Mode

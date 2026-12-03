@@ -11,7 +11,7 @@ import XDM
 /// %SELECTOR-INTERPRETATION, NAVIGATIONAL-STEP-IR-P).
 extension XPathEvaluator {
 
-    /// F&O 4.0 §16.1.1 fn:jtree: "if the left-hand operand of the /
+    /// spec:fn-40#func-jtree “fn:jtree”: "if the left-hand operand of the /
     /// operator is a map or array, then the supplied map or array is
     /// implicitly wrapped in a root JNode. Similarly, if the context item
     /// for an axis step includes a map or array, this is implicitly
@@ -20,8 +20,8 @@ extension XPathEvaluator {
         isJTreeContainer(item) ? .jnode(XDMJNode.root([item])) : item
     }
 
-    /// The path's steps from S0, the value of E1: XPath 4.0 §4.7.3 Path
-    /// Operator (/): "Any maps or arrays in S0 are converted to JNodes by
+    /// The path's steps from S0, the value of E1: spec:xpath-40#id-path-operator “Path Operator (/)”:
+    /// "Any maps or arrays in S0 are converted to JNodes by
     /// applying the fn:jtree function. Call the result S1. If any item in
     /// S1 is not a GNode, a type error is raised [err:XPTY0004]" (its change
     /// note: "Error code XPTY0019 is replaced by XPTY0004"). FROMEXPRESSION
@@ -47,7 +47,7 @@ extension XPathEvaluator {
             var stepEnv = env
             for (index, item) in items.enumerated() {
                 if case .jnode(let j) = item, !navigational {
-                    // XPath 4.0 §4.7.3: "If N is a JNode and E2 is not a
+                    // spec:xpath-40#id-path-operator “Path Operator (/)”: "If N is a JNode and E2 is not a
                     // navigational expression, then the selector
                     // interpretation applies: E2 is interpreted as the
                     // DynamicNodeTest {E2} on the child axis … Expression E2
@@ -69,7 +69,7 @@ extension XPathEvaluator {
             try refuseNonGNodes(items, axisStep: false)
             let gnodes = out.reduce(0) { $0 + (GNode.isGNode($1) ? 1 : 0) }
             if gnodes == out.count {
-                // §4.7.3: "If every evaluation of E2 returns a (possibly
+                // spec:xpath-40#id-path-operator “Path Operator (/)”: "If every evaluation of E2 returns a (possibly
                 // empty) sequence of GNodes … duplicate GNodes are
                 // eliminated based on GNode identity. The resulting GNode
                 // sequence is returned in document order"
@@ -95,7 +95,7 @@ extension XPathEvaluator {
     static func refuseNonGNodes(_ items: XDMSequence, axisStep: Bool) throws {
         guard items.contains(where: { !GNode.isGNode($0) }) else { return }
         if axisStep {
-            // XPath 4.0 §4.7.5 Axis Steps: "If, after this conversion, the
+            // spec:xpath-40#id-axis-steps “Axis Steps”: "If, after this conversion, the
             // sequence contains a value that is not a GNode, a type error
             // is raised [err:XPTY0004]"
             throw XDMError(.XPTY0004, "the context value for an axis step contains an item that is not a GNode")
@@ -119,7 +119,7 @@ extension XPathEvaluator {
             case .node(let n):
                 out += try applyStep(axis, test, predicates, to: [n], env).map { Item.node($0) }
             case .jnode(let j):
-                // XPath 4.0 §4.7.5.1 Axes: "If the attribute axis is applied
+                // spec:xpath-40#axes “Axes”: "If the attribute axis is applied
                 // to a JNode, a type error [err:XPTY0004] is raised", and
                 // the same sentence for the namespace axis
                 if axis == .attribute || axis == .namespace {
@@ -139,7 +139,7 @@ extension XPathEvaluator {
 
     /// The JNodes on AXIS from J, in the axis's own order (a reverse axis
     /// nearest first, so a predicate's positions count from J). XPath 4.0
-    /// §4.7.5.1 Axes: the child axis, "If the origin is a JNode, these are
+    /// spec:xpath-40#axes “Axes”: the child axis, "If the origin is a JNode, these are
     /// the JNodes returned by the j-children accessor"; the parent axis,
     /// "If the origin is a JNode, this is the value of the jparent property
     /// of the origin"; the others are defined from those two.
@@ -216,7 +216,7 @@ extension XPathEvaluator {
         }
     }
 
-    /// A DynamicNodeTest's A (XPath 4.0 §4.7.5.3, §4.7.5.4): "the contained
+    /// A DynamicNodeTest's A (spec:xpath-40#id-selectors-for-xnodes “Selectors for XNodes”, spec:xpath-40#id-selectors-for-JNodes “Selectors for JNodes”): "the contained
     /// expression E is evaluated with an absent focus and coerced to the
     /// required type xs:anyAtomicType*; … If E depends on the focus, a type
     /// error is raised [err:XPDY0002]".
@@ -226,7 +226,7 @@ extension XPathEvaluator {
         return try eval(e, absent).atomized()
     }
 
-    /// Is IR navigational? XPath 4.0 §4.7.3 Path Operator (/), the
+    /// Is IR navigational? spec:xpath-40#id-path-operator “Path Operator (/)”, the
     /// definition: "A ContextValueRef (.). An AxisStep … An
     /// AbsolutePathExpr … A non-trivial UnionExpr or IntersectExceptExpr
     /// whose operands are all navigational expressions. A non-trivial

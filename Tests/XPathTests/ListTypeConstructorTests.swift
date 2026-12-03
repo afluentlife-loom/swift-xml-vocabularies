@@ -78,7 +78,7 @@ final class ListTypeConstructorTests: XCTestCase {
     }
 
     func testTheTypesWithNoConstructorAreStillRefused() {
-        // Controls: §3.1.5.3's exceptions, and a list type is not an
+        // Controls: XPath 3.1 §3.14.4's exceptions, and a list type is not an
         // ItemType, so `instance of xs:NMTOKENS` stays XPST0051.
         assertFails("XPST0017", "xs:NOTATION('x')")
         assertFails("XPST0017", "xs:anyAtomicType('x')")

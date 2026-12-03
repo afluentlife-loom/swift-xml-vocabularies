@@ -18,7 +18,7 @@ extension FunctionLibrary {
         + environmentFunctions + collectionFunctions
         + collationKeyFunctions + transformFunctions + loadXQueryModuleFunctions
 
-    // MARK: - §2 Accessors (node-shaped: conventions say :node)
+    // MARK: - F&O 3.1 §2 Accessors (node-shaped: conventions say :node)
 
     private static let accessors: [FunctionEntry] = [
         // fn:data IS the atomizer, so it must receive items — the
@@ -39,7 +39,7 @@ extension FunctionLibrary {
         },
         FunctionEntry(localName: "string", minArity: 0, maxArity: 1) { args, env in
             // stringValueOrThrow, not stringValue: a map, an array or a
-            // function has NO string value, and §2.3 says asking for
+            // function has NO string value, and F&O 3.1 §2.3 says asking for
             // one is FOTY0014. The convenience accessor answers a
             // placeholder instead, which would make fn:string the one
             // place those types quietly acquire a value.
@@ -76,7 +76,7 @@ extension FunctionLibrary {
         },
         FunctionEntry(localName: "root", minArity: 0, maxArity: 1) { args, env in
             if args.count == 1, args[0].isEmpty { return [] }
-            // F&O 4.0 §12.2.10 fn:root: "The function can be applied both to
+            // spec:fn-40#func-root “fn:root”: "The function can be applied both to
             // XNodes and to JNodes" (plan-0053)
             if let j = Functions40.jnodeFocus(args, env) { return [.jnode(j.root)] }
             let node = try requireNode(args.first ?? [], env, "root")
@@ -89,7 +89,7 @@ extension FunctionLibrary {
         },
     ]
 
-    /// F&O 3.1 §14.5.2 fn:path: "a path expression that can be used to
+    /// F&O 3.1 §13.6 fn:path: "a path expression that can be used to
     /// select the supplied node relative to the root of its containing
     /// document" — every step an EQName with its position among the
     /// siblings that step would also select, so the answer is the same
@@ -153,7 +153,7 @@ extension FunctionLibrary {
         return path.isEmpty ? root : root + "/" + path
     }
 
-    // MARK: - §14 Sequences (conventions say :item* — identity survives)
+    // MARK: - F&O 3.1 §14 Sequences (conventions say :item* — identity survives)
 
     private static let sequences: [FunctionEntry] = [
         FunctionEntry(localName: "count", minArity: 1, maxArity: 1) { args, _ in
@@ -175,10 +175,10 @@ extension FunctionLibrary {
             args[0].reversed()
         },
         FunctionEntry(localName: "remove", minArity: 2, maxArity: 2) { args, _ in
-            // §14.1.9: an out-of-range position removes NOTHING and
+            // F&O 3.1 §14.1.6: an out-of-range position removes NOTHING and
             // is not an error — the same clamp-rather-than-fail
             // posture as subsequence.
-            // F&O 4.0 §14.1.11 declares `$positions as xs:integer*': "all the
+            // spec:fn-40#func-remove “fn:remove” declares `$positions as xs:integer*': "all the
             // items of $input except those at specified positions" — under
             // 4.0 the conversion passes several (plan-0133), under 3.1 its
             // xs:integer at most one.
@@ -193,14 +193,14 @@ extension FunctionLibrary {
             return args[0].enumerated().filter { !targets.contains($0.offset + 1) }.map(\.element)
         },
         FunctionEntry(localName: "subsequence", minArity: 2, maxArity: 3) { args, _ in
-            // §14.1.10: positions are xs:double and rounded, and the
+            // F&O 3.1 §14.1.8: positions are xs:double and rounded, and the
             // range is clamped rather than an error — out-of-bounds
             // yields fewer items, never a failure.
-            // fn:round, as §14.1.10 defines it — half toward +INF, so a
+            // fn:round, as F&O 3.1 §14.1.8 defines it — half toward +INF, so a
             // length of 2.5 is 3 (cbcl-subsequence-026; plan-0026 S4).
             func round(_ x: XSDNumber) -> Double { (x.asDoublePublic + 0.5).rounded(.down) }
             guard let startNumber = try optionalNumber(args[1]) else { return [] }
-            // F&O 4.0 §14.1.20 types the positions xs:numeric, and fn:round of
+            // spec:fn-40#func-subsequence “fn:subsequence” types the positions xs:numeric, and fn:round of
             // an xs:integer is itself: integer bounds are exact, where in
             // doubles -9223372036854775805 + 9223372036854775807 is 0, not 2
             // (qt4 subsequence-40-011, -014; cl plan-0333)
@@ -247,11 +247,11 @@ extension FunctionLibrary {
         },
     ]
 
-    // MARK: - §5 Strings
+    // MARK: - F&O 3.1 §5 Strings
 
     private static let strings: [FunctionEntry] = [
         FunctionEntry(localName: "concat", minArity: 2, maxArity: nil) { args, _ in
-            // §5.4.1: every argument is xs:anyAtomicType? — AT MOST
+            // F&O 3.1 §5.4.1: every argument is xs:anyAtomicType? — AT MOST
             // one item. Joining a multi-item argument silently is the
             // difference between "abc" and a required type error, and
             // the corpus checks exactly that (K2-ConcatFunc-1..3).
@@ -342,7 +342,7 @@ extension FunctionLibrary {
         FunctionEntry(localName: "codepoints-to-string", minArity: 1, maxArity: 1) { args, env in
             var text = ""
             for atom in try args[0].atomized() {
-                // A Char of the environment's XML version: 1.1 (§2.2)
+                // A Char of the environment's XML version: 1.1 (XML 1.1 §2.2)
                 // [#x1-#xD7FF] | [#xE000-#xFFFD] | [#x10000-#x10FFFF]; 1.0
                 // also refuses the C0 controls but tab, newline and return.
                 // The QT3 bridge sets it from a case's xml-version
@@ -366,7 +366,7 @@ extension FunctionLibrary {
             }
         },
         FunctionEntry(localName: "translate", minArity: 3, maxArity: 3) { args, _ in
-            // §5.4.6. Two rules that are easy to get backwards: a
+            // F&O 3.1 §5.4.6. Two rules that are easy to get backwards: a
             // character with no counterpart in TO is REMOVED, and where
             // FROM repeats a character the FIRST occurrence wins.
             let from = Array(stringOrEmpty(args[1]))
@@ -386,7 +386,7 @@ extension FunctionLibrary {
             return [.atomic(.string(out))]
         },
         FunctionEntry(localName: "substring", minArity: 2, maxArity: 3) { args, _ in
-            // §5.4.3, and the classic trap: positions are DOUBLES,
+            // F&O 3.1 §5.4.3, and the classic trap: positions are DOUBLES,
             // rounded half-to-even, and the range is clamped. So
             // substring("hello", 0) is "hello", not an error, and
             // substring("hello", 1.5) starts at character 2.
@@ -414,7 +414,7 @@ extension FunctionLibrary {
         },
     ]
 
-    // MARK: - §4 Numerics
+    // MARK: - F&O 3.1 §4 Numerics
 
     private static let numerics: [FunctionEntry] = [
         FunctionEntry(localName: "number", minArity: 0, maxArity: 1) { args, env in
@@ -434,7 +434,7 @@ extension FunctionLibrary {
             guard let atom = try source.singletonAtomic() else {
                 return [.atomic(.number(.double(.nan)))]
             }
-            // §4.5.1: fn:number CASTS to xs:double and yields NaN when
+            // F&O 3.1 §4.5.1: fn:number CASTS to xs:double and yields NaN when
             // the cast fails. That is a different rule from the one
             // arithmetic uses, and the difference is the point:
             // `asNumberForArithmetic` rejects xs:string, because
@@ -492,7 +492,7 @@ extension FunctionLibrary {
                          implicitTimezone: env.implicitTimezone)
         },
         FunctionEntry(localName: "avg", minArity: 1, maxArity: 1) { args, _ in
-            // §14.4.4: sum div count, over numbers (untypedAtomic cast
+            // F&O 3.1 §14.4.2: sum div count, over numbers (untypedAtomic cast
             // to xs:double, the B.2 promotion of the sum) or over one
             // kind of duration; anything else FORG0006.
             let atoms = try args[0].atomized().map(aggregateOperand)
@@ -523,7 +523,7 @@ extension FunctionLibrary {
         FunctionEntry(localName: "sum", minArity: 1, maxArity: 2) { args, _ in
             let atoms = try args[0].atomized()
             guard !atoms.isEmpty else {
-                // §4.5.4: the empty sequence sums to the zero given as
+                // F&O 3.1 §14.4.5: the empty sequence sums to the zero given as
                 // the second argument, or xs:integer 0 by default.
                 return args.count > 1 ? args[1] : [.atomic(.number(.integer(0)))]
             }
@@ -556,7 +556,7 @@ extension FunctionLibrary {
                 }
                 return [.atomic(.duration(total))]
             }
-            // §4.5.4: fn:sum over something that is neither numeric nor
+            // F&O 3.1 §14.4.5: fn:sum over something that is neither numeric nor
             // a duration is FORG0006, not the XPTY0004 that plain
             // arithmetic raises. Same operands, different function,
             // different code — and the corpus asserts the code.
@@ -615,7 +615,7 @@ extension FunctionLibrary {
             }
         },
         FunctionEntry(localName: "error", minArity: 0, maxArity: 3) { args, _ in
-            // §3.1.1: fn:error ALWAYS raises; the arguments only choose
+            // F&O 3.1 §3.1.1: fn:error ALWAYS raises; the arguments only choose
             // the code and message. Absent entirely from the library
             // before, so `error()` raised XPST0017 — the right shape of
             // answer (an error) for the wrong reason, which is exactly
@@ -636,7 +636,7 @@ extension FunctionLibrary {
             if args.count > 2 { error.value = ErrorValue(args[2]) }
             throw error
         },
-        // MARK: §16 Higher-order functions
+        // MARK: F&O 3.1 §16 Higher-order functions
         //
         // These are the reason function items exist as a value kind:
         // every one takes a function and applies it, which is exactly
@@ -664,7 +664,7 @@ extension FunctionLibrary {
             var out: XDMSequence = []
             for item in args[0] {
                 let verdict = try predicate.invoke([[item]])
-                // §16.2.2 requires an xs:boolean, NOT an effective
+                // F&O 3.1 §16.2.2 requires an xs:boolean, NOT an effective
                 // boolean value — `filter(1 to 5, string#1)` is a type
                 // error rather than "everything is true". The function
                 // conversion rules apply to it: an xs:untypedAtomic (a
@@ -684,7 +684,7 @@ extension FunctionLibrary {
             return accumulator
         },
         FunctionEntry(localName: "sort", minArity: 1, maxArity: 3) { args, env in
-            // §16.2.6: one item at a time; the key function takes ONE
+            // F&O 3.1 §16.2.6: one item at a time; the key function takes ONE
             // item (function(item())), the default key is fn:data#1.
             let collation = try collation(args, at: 1, env)
             let key = args.count > 2 ? try requireFunction(args[2], "fn:sort") : nil
@@ -715,7 +715,7 @@ extension FunctionLibrary {
                   args[1].count == 1 else {
                 throw XDMError(.XPTY0004, "fn:apply takes an array of arguments")
             }
-            // F&O 4.0 §2.5.1: "The arity of the supplied function $function
+            // spec:fn-40#func-apply “fn:apply”: "The arity of the supplied function $function
             // must be less than or equal to the size of the array
             // $arguments"; "excess arguments are ignored", FOAP0001 only "if
             // the arity … is greater than the size of the array" (plan-0122
@@ -747,9 +747,9 @@ extension FunctionLibrary {
         return .number(try atom.asNumberForArithmetic())
     }
 
-    /// fn:min / fn:max (§14.4.2, §14.4.3): the items are one
+    /// fn:min / fn:max (F&O 3.1 §14.4.4, §14.4.3): the items are one
     /// comparable family or the call is FORG0006; numbers promote to
-    /// their common type (§B.1) and NaN wins; strings compare under
+    /// their common type (XPath 3.1 §B.1) and NaN wins; strings compare under
     /// the collation; dates, times, dateTimes and durations by their
     /// own orderings; booleans false < true. The CL engine's
     /// `xpath-min-max-impl` is the reference for each rule.
@@ -785,7 +785,7 @@ extension FunctionLibrary {
                 return .integer(0)
             }
             // The result carries the sequence's COMMON promoted type
-            // (§B.1), so max((1, 2.5)) is a decimal and max((1, 2e0)) a
+            // (XPath 3.1 §B.1), so max((1, 2.5)) is a decimal and max((1, 2e0)) a
             // double; NaN, if present, IS the result in that type.
             var target = 0  // 0 integer, 1 decimal, 2 float, 3 double
             for n in numbers {
@@ -812,7 +812,7 @@ extension FunctionLibrary {
                 if let ordering = XSDNumber.compare(n, numbers[best]), pick(ordering) { best = index }
             }
             // The item itself when no promotion reaches it, so a derived
-            // type survives (§14.4.3: max((xs:positiveInteger(123),
+            // type survives (F&O 3.1 §14.4.3: max((xs:positiveInteger(123),
             // xs:unsignedShort(124))) is the xs:unsignedShort, an instance
             // of their least common type; fn-max-14/15, K2-SeqMAXFunc-7).
             let promotedBest = promoted(numbers[best])
@@ -823,7 +823,7 @@ extension FunctionLibrary {
                 let order = collation.compare(atom.lexicalForm, best.lexicalForm)
                 if smallest ? order < 0 : order > 0 { best = atom }
             }
-            // xs:anyURI promotes to xs:string when the two meet (§B.1;
+            // xs:anyURI promotes to xs:string when the two meet (XPath 3.1 §B.1;
             // fn-max-16: max((xs:anyURI(…), "…")) is an xs:string).
             if case .anyURI(let uri) = best.primitive,
                atoms.contains(where: { if case .string = $0.primitive { return true }; return false }) {
@@ -1079,7 +1079,7 @@ extension FunctionLibrary {
     ///
     /// Nodes compare by STRUCTURE, not identity — which is the whole
     /// point of the function, and the opposite of what `is` does.
-    /// The sort both fn:sort (§16.2.6) and array:sort (§17.3.17) are
+    /// The sort both fn:sort (F&O 3.1 §16.2.6) and array:sort (F&O 3.1 §17.3.17) are
     /// defined by, over UNITS — one item each for fn:sort, one member
     /// each for array:sort. A unit's key is KEY applied to it, or its
     /// typed value; keys are sequences compared by the REC's
@@ -1101,7 +1101,7 @@ extension FunctionLibrary {
     }
 
     /// One sort key definition: its collation, its key function (nil:
-    /// fn:data#1) and whether its order is descending — F&O 4.0 §2.5.18
+    /// fn:data#1) and whether its order is descending — spec:fn-40#func-sort “fn:sort”
     /// fn:sort-by's sort key record (plan-0046 S6). fn:sort is the one key,
     /// ascending.
     typealias SortKeyDefinition = (collation: Collation, key: XDMFunction?, descending: Bool)
@@ -1109,7 +1109,7 @@ extension FunctionLibrary {
     /// UNITS stably sorted by KEYS, major to minor: "When a pair of
     /// corresponding sort key values of $A and $B are found to be not equal,
     /// then $A precedes $B … if … less than … and the order direction …
-    /// ascending" (F&O 4.0 §2.5.18), the comparison fn:sort's.
+    /// ascending" (spec:fn-40#func-sort “fn:sort”), the comparison fn:sort's.
     static func sortUnits(_ units: [XDMSequence],
                           keys: [SortKeyDefinition],
                           implicitTimezone: TimezoneOffset,
@@ -1124,7 +1124,7 @@ extension FunctionLibrary {
                     let raw = try k.key.map { try $0.invoke([unit]) } ?? unit
                     // deep-less-than compares with `lt`, and a value
                     // comparison casts xs:untypedAtomic to xs:string
-                    // (§3.7.1) — so `sort((1, xs:untypedAtomic('2')))` is
+                    // (XPath 3.1 §3.7.1) — so `sort((1, xs:untypedAtomic('2')))` is
                     // the XPTY0004 of an integer against a string, not a
                     // numeric sort. Cast here, once, so every arm below
                     // sees the string the operator would see.
@@ -1215,7 +1215,7 @@ extension FunctionLibrary {
         guard a.count == b.count else { return false }
         for (left, right) in zip(a, b) {
             switch (left, right) {
-            // §15.3.1: atomic items by the same-key relation, under which
+            // F&O 3.1 §14.2.3: atomic items by the same-key relation, under which
             // NaN is equal to NaN (`NaN eq NaN` is false; deep-equal is
             // not eq).
             case (.atomic(let x), .atomic(let y)):
@@ -1223,7 +1223,7 @@ extension FunctionLibrary {
             case (.node(let x), .node(let y)):
                 if !deepEqualNodes(x, y, collation) { return false }
 
-            // §15.3.1. Maps compare by KEY, not position: two maps
+            // F&O 3.1 §14.2.3. Maps compare by KEY, not position: two maps
             // built in different orders are deep-equal, so this cannot
             // zip the entries. Keys match by map-key identity (which
             // ignores type annotation) while the VALUES go back
@@ -1248,14 +1248,14 @@ extension FunctionLibrary {
             // the moment they became items, and nothing complained.
             // Spelled this way, a fifth kind of item will not compile
             // until it is considered.
-            // §15.3.1: comparing FUNCTION items with fn:deep-equal is
+            // F&O 3.1 §14.2.3: comparing FUNCTION items with fn:deep-equal is
             // FOTY0015 — not false. There is no equality on functions
             // to appeal to, and answering false would claim one.
             case (.function(let f), _), (_, .function(let f)):
                 throw XDMError(.FOTY0015,
                                "fn:deep-equal cannot compare the function "
                                + f.describedName)
-            // F&O 4.0 §2.2.4: "$i1 is a JNode. $i2 is a JNode. The jvalue
+            // spec:fn-40#func-deep-equal “fn:deep-equal”: "$i1 is a JNode. $i2 is a JNode. The jvalue
             // property of $i1 is deep-equal to the jvalue property of
             // $i2" — "The other properties of the two JNodes, such as
             // jparent and jkey, are ignored" (only a 4.0 evaluation holds
@@ -1300,7 +1300,7 @@ extension FunctionLibrary {
         }
     }
 
-    // MARK: - §7 Booleans (conventions say :item* — EBV needs raw items)
+    // MARK: - F&O 3.1 §7 Booleans (conventions say :item* — EBV needs raw items)
 
     private static let booleans: [FunctionEntry] = [
         FunctionEntry(localName: "boolean", minArity: 1, maxArity: 1) { args, _ in
@@ -1321,7 +1321,7 @@ extension FunctionLibrary {
 
     private static let context: [FunctionEntry] = [
         FunctionEntry(localName: "default-collation", minArity: 0, maxArity: 0) { _, env in
-            // §5.3.5 / XSLT §3.7.1: the URI as DECLARED — a UCA URI
+            // F&O 3.1 §5.3.5 / XSLT 3.0 §3.7.1: the URI as DECLARED — a UCA URI
             // this engine honours best-effort is still the URI the
             // stylesheet named.
             [.atomic(.string(env.defaultCollationURI))]
@@ -1348,7 +1348,7 @@ extension FunctionLibrary {
             guard let format = env.decimalFormats[expanded] ?? env.decimalFormats[written] else {
                 throw XDMError(.FODF1280, "no decimal format named \(written)")
             }
-            // An empty value formats as if it were NaN (§4.7.4) rather
+            // An empty value formats as if it were NaN (F&O 3.1 §4.7.4) rather
             // than yielding empty: the picture's prefix and suffix are
             // still written, which is what a column of figures needs.
             let value = try args[0].singletonAtomic()
@@ -1377,7 +1377,7 @@ extension FunctionLibrary {
                 .map { .node($0) }
         },
         FunctionEntry(localName: "copy-of", minArity: 0, maxArity: 1) { args, env in
-            // XSLT 3.0 §18.3.4: "a deep copy of the sequence supplied as
+            // XSLT 3.0 §18.3: "a deep copy of the sequence supplied as
             // the $input argument, or of the context item if the
             // argument is absent". Each node is copied as the root of a
             // tree of its own; any other item is returned as it is. The
@@ -1431,7 +1431,7 @@ extension FunctionLibrary {
             // not trap. Int(exactly:) refuses instead of crashing.
             let index = Int(exactly: n.asDoublePublic) ?? -1
             // A group that did not participate is "", not an error and
-            // not empty — §14.5 is explicit, and a UI reading group 2
+            // not empty — XSLT 3.0 §17.2 is explicit, and a UI reading group 2
             // of an optional alternation must not have to test first.
             guard index >= 0, index < env.regexGroups.count else {
                 return [.atomic(.string(""))]
@@ -1444,8 +1444,8 @@ extension FunctionLibrary {
             }
             let item = args.isEmpty ? env.contextItem : args[0].first
             guard let item else { return [.atomic(.string(""))] }
-            // F&O 4.0 §12.2.6 fn:generate-id over a GNode: the same string for
-            // the same JNode (its tree and route, XDM 4.0 §8.5), different
+            // spec:fn-40#func-generate-id “fn:generate-id” over a GNode: the same string for
+            // the same JNode (its tree and route, spec:xdm-40#id-JNodes “JNodes”), different
             // for different ones, alphanumeric (plan-0053)
             if case .jnode(let j) = item {
                 return [.atomic(.string("j\(j.tree)" + j.path.map { "x\($0)" }.joined()))]
@@ -1510,7 +1510,7 @@ extension FunctionLibrary {
         FunctionEntry(localName: "unparsed-text-available", minArity: 1, maxArity: 2) { args, env in
             // "returns true if and only if the function call
             // fn:unparsed-text($href, $encoding) would return a non-error
-            // result" (§14.6.7)
+            // result" (F&O 3.1 §14.6.7)
             let available = ((try? unparsedText(args, env)) ?? nil) != nil
             return [.atomic(.boolean(available))]
         },
@@ -1522,7 +1522,7 @@ extension FunctionLibrary {
         },
         FunctionEntry(localName: "lang", minArity: 1, maxArity: 2) { args, env in
             let wanted = (try args[0].singletonAtomic()?.lexicalForm ?? "").lowercased()
-            // F&O 3.1 §20.5.1: the context item, and with none XPDY0002
+            // F&O 3.1 §13.4: the context item, and with none XPDY0002
             // (QT3 fn-lang-1; plan-0038 S4)
             if args.count == 1, env.contextItem == nil {
                 throw XDMError(.XPDY0002, "fn:lang with no context item")
@@ -1651,7 +1651,7 @@ extension FunctionLibrary {
             }
             return [.atomic(.boolean(streamablePrefixParses(text)))]
         },
-        // XSLT 3.0 §20.2.6-7: the unparsed entity NAME of the document
+        // XSLT 3.0 §20.4.2-3: the unparsed entity NAME of the document
         // holding $doc (else the context node), its system identifier
         // resolved against the document's base URI, or its public id; ""
         // for no such entity. XTDE1370 with no node to find the document
@@ -1670,7 +1670,7 @@ extension FunctionLibrary {
         // when it is absent; XSLT's, not XPath's (plan-0028 S3)
         FunctionEntry(localName: "current-output-uri", minArity: 0, maxArity: 0) { _, env in
             guard env.isXSLT else {
-                throw XDMError(.XPST0017, "fn:current-output-uri is XSLT's (§25.3.1), "
+                throw XDMError(.XPST0017, "fn:current-output-uri is XSLT's (XSLT 3.0 §25.3.1), "
                                + "not in an XPath static context")
             }
             return env.currentOutputURI.map { [.atomic(.anyURI($0))] } ?? []
@@ -1766,7 +1766,7 @@ extension FunctionLibrary {
                                "fn:system-property requires one atomic argument")
             }
             // The argument is a lexical QName resolved against the
-            // STATIC context (§18.1). Q{uri}local is accepted too —
+            // STATIC context (XSLT 3.0 §20.4.4). Q{uri}local is accepted too —
             // the suite uses it for vendor-private properties, which
             // answer "" here as every unknown property does.
             let (uri, local) = try staticQName(Item.atomic(atom).stringValue, env,
@@ -1899,7 +1899,7 @@ extension FunctionLibrary {
         return try Collation.resolve(uri, base: env.staticBaseURI)
     }
 
-    // MARK: - §9 / §10 Date, time and duration
+    // MARK: - F&O 3.1 §9 and §8 Date, time and duration
 
     private static let temporal: [FunctionEntry] = [
         // The three current-* functions read the CONTEXT, never the
@@ -1919,7 +1919,7 @@ extension FunctionLibrary {
                                            seconds: Decimal(env.implicitTimezone * 60))))]
         },
 
-        // §9.7 adjust-*-to-timezone. Three cases, and the third is
+        // F&O 3.1 §9.6 adjust-*-to-timezone. Three cases, and the third is
         // the one that surprises people:
         //   - no second argument  -> use the implicit timezone
         //   - second argument ()  -> REMOVE the timezone, keeping the
@@ -2258,7 +2258,7 @@ extension FunctionLibrary {
         return item.stringValue
     }
 
-    /// fn:round, §4.4.3.
+    /// fn:round, F&O 3.1 §4.4.4.
     ///
     /// Halves go toward POSITIVE INFINITY — "if two such values are
     /// equally near, the one whose value is larger" — which is NOT the
@@ -2297,7 +2297,7 @@ extension FunctionLibrary {
             NSDecimalMultiplyByPowerOf10(&result, &input, Int16(clamping: power), .plain)
             return result
         }
-        // §4.4.3 again: for float and double, "if the value is
+        // F&O 3.1 §4.4.4 again: for float and double, "if the value is
         // negative zero, or negative and greater than -0.5, the result
         // is negative zero". floor(x + 0.5) is the right half rule but
         // it computes +0 for both, and the corpus asserts the SIGN —
@@ -2354,7 +2354,7 @@ extension FunctionLibrary {
         }
     }
 
-    /// F&O 4.0 §4.5.4 fn:round's $mode, the nine rules: "floor … ceiling …
+    /// spec:fn-40#func-round “fn:round”'s $mode, the nine rules: "floor … ceiling …
     /// toward-zero … away-from-zero" for every value, and "half-to-floor …
     /// half-to-ceiling … half-toward-zero … half-away-from-zero …
     /// half-to-even", which differ only where the value is exactly midway
@@ -2423,7 +2423,7 @@ extension FunctionLibrary {
         }
     }
 
-    /// Half-to-even, which is what §5.4.3 and §14.1.10 use for
+    /// Half-to-even, which is what F&O 3.1 §5.4.3 and §14.1.8 use for
     /// positional arguments — distinct from `fn:round`'s half-up.
     static func roundHalfToEven(_ n: XSDNumber) -> Double {
         switch n {
@@ -2605,7 +2605,7 @@ extension FunctionLibrary {
     static func unparsedEntity(_ args: [XDMSequence], _ env: XPathEnvironment) throws
         -> ((systemID: String, publicID: String?), any XDMNode)? {
         guard env.isXSLT else {
-            throw XDMError(.XPST0017, "the unparsed-entity functions are XSLT's (§20.2), "
+            throw XDMError(.XPST0017, "the unparsed-entity functions are XSLT's (XSLT 3.0 §20.4), "
                            + "not in an XPath static context")
         }
         let name = args[0].map(\.stringValue).joined()

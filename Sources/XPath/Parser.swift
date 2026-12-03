@@ -49,7 +49,7 @@ public struct XPathParser {
     private let namespaces: [String: String]
 
     /// The DEFAULT ELEMENT NAMESPACE — XSLT's
-    /// `xpath-default-namespace` (§5.2).
+    /// `xpath-default-namespace` (XSLT 3.0 §5.1.2).
     ///
     /// An unprefixed name test resolves into it, and only a name test
     /// does: attribute names, variable names and function names are
@@ -1053,7 +1053,7 @@ public struct XPathParser {
     /// Turn a written name and an argument count into an id, or into
     /// the diagnostic that says why not.
     ///
-    /// Three failures, one code (§4.3): a name with no rows is
+    /// Three failures, one code (docs/function-space-spec.md §4.3): a name with no rows is
     /// UNKNOWN; a name whose rows do not accept this arity is WRONG
     /// ARITY, and the diagnostic offers the arities that exist; a name
     /// whose rows carry no implementation is DECLARED BUT NOT
@@ -1111,7 +1111,7 @@ public struct XPathParser {
     /// prefix XPST0081. The span is the whole name token, which is
     /// what every other name error in this parser reports (phase C
     /// adjudicated the spec's "span on the prefix" against its own
-    /// cited precedent, ▶ spec §6.6).
+    /// cited precedent, ▶ docs/function-space-spec.md §6.6).
     private func resolveFunctionName(_ name: String, span: SourceSpan) throws
         -> (String, String)? {
         if let split = Self.splitURIQualified(name) { return split }
@@ -1146,7 +1146,7 @@ public struct XPathParser {
     }
 
     /// One argument: an expression, or `?` — the placeholder that
-    /// turns the call into a partial application (§3.1.6). Written
+    /// turns the call into a partial application (XPath 3.1 §3.1.5). Written
     /// as its own production because BOTH call forms (static and
     /// dynamic) take it, and the two argument lists had drifted into
     /// using different expression parsers already.

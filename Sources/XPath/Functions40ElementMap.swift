@@ -1,28 +1,28 @@
 import Foundation
 import XDM
 
-/// F&O 4.0 §14.6 Conversion of XML to maps (plan-0051 S3): fn:element-to-map,
+/// spec:fn-40#xml-to-json-mappings “Converting elements to maps” Conversion of XML to maps (plan-0051 S3): fn:element-to-map,
 /// fn:map-to-element and fn:element-to-map-plan, ported from the CL engine's
 /// src/eval/fn40-element-map.lisp (cl 98ae45c8), whose readings of the draft
 /// against the qt4tests corpus it keeps (each named where it applies). This
-/// processor is not schema-aware, so F&O 4.0 §14.6.6's schema-determined
+/// processor is not schema-aware, so spec:fn-40#id-schema-based-conversion “Schema-based conversion”'s schema-determined
 /// layouts never apply: every element is untyped, and no element is nilled.
 extension Functions40 {
     static let elementMapRows: [Row] = [
-        // §14.6.14 fn:element-to-map($element as (document-node(*) |
+        // spec:fn-40#func-element-to-map “fn:element-to-map”($element as (document-node(*) |
         // element())?, $options as map(*)? := {}) as map(xs:string, item()?)?
         fn("element-to-map", 1...2) { args, env in
             var options = try ElementMap.Options(args.count > 1 ? args[1] : [], "fn:element-to-map")
             options.env = env
             return try ElementMap.elementToMap(args[0], options, env)
         },
-        // §14.6.15 fn:map-to-element($map as map(*)?, $options as map(*)? :=
+        // spec:fn-40#func-map-to-element “fn:map-to-element”($map as map(*)?, $options as map(*)? :=
         // {}) as element()?
         fn("map-to-element", 1...2) { args, env in
             var options = try ElementMap.Options(args.count > 1 ? args[1] : [], "fn:map-to-element")
             return try ElementMap.mapToElement(args[0], &options, env)
         },
-        // §14.6.13 fn:element-to-map-plan($input as (document-node() |
+        // spec:fn-40#func-element-to-map-plan “fn:element-to-map-plan”($input as (document-node() |
         // element())*) as map(xs:string, (fn:element-conversion-plan-record |
         // fn:attribute-conversion-plan-record))
         fn("element-to-map-plan", 1) { args, _ in
@@ -47,7 +47,7 @@ enum ElementMap {
         var type: String?
     }
 
-    /// A layout "cannot be used" for an element (§14.6.1).
+    /// A layout "cannot be used" for an element (spec:fn-40#id-element-layouts “Element Layouts”).
     struct LayoutFailure: Error {}
 
     /// The no-value marker of a deep-skip element.
@@ -64,13 +64,13 @@ enum ElementMap {
         var contentKey = "#content"
         var nameFormat = "default"
         var liberal = false
-        /// "Namespace prefixes are always synthesized" (§14.6.12).
+        /// "Namespace prefixes are always synthesized" (spec:fn-40#id-converting-maps-to-elements “Converting maps to elements”).
         var prefixCount = 0
         /// The caller's environment: the xml layout serializes with its
         /// markup writer.
         var env = XPathEnvironment()
 
-        /// "The option parameter conventions apply" (§14.6.14).
+        /// "The option parameter conventions apply" (spec:fn-40#func-element-to-map “fn:element-to-map”).
         init(_ given: XDMSequence, _ who: String) throws {
             guard let first = given.first else { return }
             guard given.count == 1, case .map(let map) = first else {
@@ -113,12 +113,12 @@ enum ElementMap {
     }
 
     /// "Any error in the conversion plan … is treated as a type error
-    /// [err:XPTY0004]" (§14.6.14).
+    /// [err:XPTY0004]" (spec:fn-40#func-element-to-map “fn:element-to-map”).
     static func planError(_ who: String, _ what: String) -> XDMError {
         XDMError(.XPTY0004, "\(who): \(what)")
     }
 
-    /// A plan's name — `local-name' or `Q{uri}local-name' (§14.6.5) — as
+    /// A plan's name — `local-name' or `Q{uri}local-name' (spec:fn-40#id-conversion-plan-structure “Structure of the conversion plan”) — as
     /// (uri, local), nil when it is neither.
     static func eqnameParts(_ text: String) -> (String, String)? {
         if text.hasPrefix("Q{") {
@@ -153,7 +153,7 @@ enum ElementMap {
         return text
     }
 
-    /// An fn:element-conversion-plan-record (§14.6.5): "The layout entry is
+    /// An fn:element-conversion-plan-record (spec:fn-40#id-conversion-plan-structure “Structure of the conversion plan”): "The layout entry is
     /// always non-empty"; "The type entry is empty unless the layout is
     /// simple or simple-plus"; a child belongs to the list layouts only.
     /// CORPUS OVER DRAFT (the CL engine's reading): a list entry without a
@@ -176,7 +176,7 @@ enum ElementMap {
     }
 
     /// The plan's entries by canonical key: "Any entries whose keys are not
-    /// in this format will be ignored" (§14.6.5).
+    /// in this format will be ignored" (spec:fn-40#id-conversion-plan-structure “Structure of the conversion plan”).
     static func readPlan(_ plan: XDMMap, _ who: String) throws -> [String: Entry] {
         var out: [String: Entry] = [:]
         for (k, v) in plan.entries {
@@ -198,7 +198,7 @@ enum ElementMap {
         return out
     }
 
-    // MARK: - §14.6.3 Inferring a data type
+    // MARK: - spec:fn-40#id-inferring-data-type “Inferring a data type”
 
     static func isWhitespace(_ s: String) -> Bool {
         s.unicodeScalars.allSatisfy { $0 == " " || $0 == "\t" || $0 == "\n" || $0 == "\r" }
@@ -211,7 +211,7 @@ enum ElementMap {
     enum NumericKind { case integer, leadingZero, decimal, double }
 
     /// How TEXT reads as a finite number "after trimming leading and
-    /// trailing whitespace" (§14.6.3).
+    /// trailing whitespace" (spec:fn-40#id-inferring-data-type “Inferring a data type”).
     static func numericKind(_ text: String) -> NumericKind? {
         let s = Array(trimmed(text).unicodeScalars)
         func digitsEnd(_ i: Int) -> Int {
@@ -239,7 +239,7 @@ enum ElementMap {
         return .integer
     }
 
-    /// The type §14.6.3 selects for the strings, nil for string.
+    /// The type spec:fn-40#id-inferring-data-type “Inferring a data type” selects for the strings, nil for string.
     static func inferType(_ strings: [String]) -> String? {
         guard !strings.isEmpty else { return nil }
         let kinds = strings.map(numericKind)
@@ -253,9 +253,9 @@ enum ElementMap {
         return nil
     }
 
-    // MARK: - §14.6.2 Creating a conversion plan
+    // MARK: - spec:fn-40#id-creating-a-conversion-plan “Creating a conversion plan”
 
-    /// "all attributes in the xsi namespace are ignored" (§14.6.4).
+    /// "all attributes in the xsi namespace are ignored" (spec:fn-40#id-xsi-attributes “Attributes in the xsi namespace”).
     static func plainAttributes(_ e: any XDMNode) -> [any XDMNode] {
         e.attributes.filter { uri($0) != xsi }
     }
@@ -272,9 +272,9 @@ enum ElementMap {
         e.attributes.contains { uri($0) == xsi && local($0) == "nil" && ["true", "1"].contains(trimmed($0.stringValue)) }
     }
 
-    /// The entry §14.6.2 selects for like-named ELEMENTS; "elements having
+    /// The entry spec:fn-40#id-xsi-attributes “Attributes in the xsi namespace” selects for like-named ELEMENTS; "elements having
     /// the attribute xsi:nil="true" are ignored. If all elements with a given
-    /// name have this attribute, allocate the layout mixed" (§14.6.4).
+    /// name have this attribute, allocate the layout mixed" (spec:fn-40#id-xsi-attributes “Attributes in the xsi namespace”).
     static func inferredEntry(_ all: [any XDMNode]) -> Entry {
         let elements = all.filter { !isXsiNil($0) }
         let plus = elements.contains { !plainAttributes($0).isEmpty }
@@ -316,7 +316,7 @@ enum ElementMap {
 
     static func str(_ s: String) -> XDMSequence { [.atomic(.string(s))] }
 
-    /// §14.6.13: one entry for each element name, and one for each attribute
+    /// spec:fn-40#func-element-to-map-plan “fn:element-to-map-plan”: one entry for each element name, and one for each attribute
     /// name whose strings infer a type other than string (QT4
     /// element-to-map-plan-012 omits the rest).
     static func plan(_ input: XDMSequence) throws -> XDMSequence {
@@ -343,7 +343,7 @@ enum ElementMap {
         return [.map(XDMMap(entries))]
     }
 
-    // MARK: - §14.6.8 Names
+    // MARK: - spec:fn-40#element-and-attribute-names “Element and Attribute Names” Names
 
     static func elementName(_ e: any XDMNode, parentURI: String?, _ o: Options) -> String {
         let u = uri(e), l = local(e)
@@ -369,10 +369,10 @@ enum ElementMap {
         }
     }
 
-    // MARK: - §14.6.9 Content
+    // MARK: - spec:fn-40#element-and-attribute-content “Element and Attribute Content” Content
 
     /// "the QName fn:QName("http://www.w3.org/2005/xpath-functions",
-    /// "null")" (§14.6.1.1). Computed, not a stored static: XDM's Item is
+    /// "null")" (spec:fn-40#id-empty-layout “Layout: Empty Content”). Computed, not a stored static: XDM's Item is
     /// not Sendable (it carries nodes), and an atomic item is built where it
     /// is asked for at no cost worth sharing (cl plan-0243).
     static var null: Item {
@@ -406,7 +406,7 @@ enum ElementMap {
         }
     }
 
-    // MARK: - §14.6.1 Layouts
+    // MARK: - spec:fn-40#id-element-layouts “Element Layouts” Layouts
 
     static func attributeEntries(_ e: any XDMNode, _ o: Options) throws -> [(String, Item)] {
         var out: [(String, Item)] = []
@@ -428,7 +428,7 @@ enum ElementMap {
         }
     }
 
-    /// The map of an element's attributes, children and content (§14.6.8):
+    /// The map of an element's attributes, children and content (spec:fn-40#element-and-attribute-names “Element and Attribute Names”):
     /// a conflict "between the names of attributes and child elements
     /// reverts the marker to "@""; like-named entries combine "into an
     /// array"; the content key takes "as many # characters as are needed to
@@ -480,7 +480,7 @@ enum ElementMap {
 
     static func single(_ k: String, _ v: XDMSequence) -> Item { .map(XDMMap([(.string(k), v)])) }
 
-    /// A child node's contribution to a sequence or mixed layout (§14.6.1.9).
+    /// A child node's contribution to a sequence or mixed layout (spec:fn-40#id-mixed-layout “Layout: Mixed”).
     static func mixedMember(_ c: any XDMNode, _ parentURI: String, _ o: Options) throws -> [Item] {
         switch c.nodeKind {
         case .text: return [.atomic(.untypedAtomic(c.stringValue))]
@@ -496,7 +496,7 @@ enum ElementMap {
         }
     }
 
-    /// The element's content under ENTRY (§14.6.1), or a LayoutFailure.
+    /// The element's content under ENTRY (spec:fn-40#id-element-layouts “Element Layouts”), or a LayoutFailure.
     static func apply(_ e: any XDMNode, _ entry: Entry, _ o: Options) throws -> Value {
         let layout = entry.layout ?? "mixed"
         switch layout {
@@ -504,7 +504,7 @@ enum ElementMap {
         case "error":
             throw XDMError(ErrorCode("FOJS0008"), "the conversion plan gives the element \(key(e)) the layout error")
         case "xml":
-            // §14.6.1.10: "serialized as if by the fn:serialize function",
+            // spec:fn-40#id-xml-layout “Layout: Serialized XML”: "serialized as if by the fn:serialize function",
             // method xml, indent false, omit-xml-declaration true
             var request = SerializationRequest()
             request.method = "xml"
@@ -520,7 +520,7 @@ enum ElementMap {
             let content = try nodeValue(e, entry.type, o)
             return .value(layout == "simple-plus" ? [map(try attributeEntries(e, o), [], [content], o)] : [content])
         case "list", "list-plus":
-            // §14.6.1.5: fails "if any child element is present with a name
+            // spec:fn-40#id-list-layout “Layout: Simple List”: fails "if any child element is present with a name
             // that differs from the expected child element name, or if there
             // are non-whitespace text node children". CORPUS OVER DRAFT: the
             // children's attributes are kept (QT4 element-to-map-274).
@@ -538,7 +538,7 @@ enum ElementMap {
             try checkChildren(e, elements: true, text: false)
             return .value([map(try attributeEntries(e, o), try childValues(e, o), nil, o)])
         default:
-            // §14.6.1.8 mixed, §14.6.1.9 sequence: "whitespace-only text
+            // spec:fn-40#id-mixed-layout “Layout: Mixed” mixed, spec:fn-40#id-sequence-layout “Layout: Sequence” sequence: "whitespace-only text
             // nodes are discarded" and it "fails if there are non-whitespace
             // text node children"
             let sequence = layout == "sequence"
@@ -553,7 +553,7 @@ enum ElementMap {
 
     /// "A dynamic error [err:FOJS0008] occurs if any element cannot be
     /// processed using the selected layout for that element, unless fallback
-    /// processing is defined" (§14.6.14).
+    /// processing is defined" (spec:fn-40#func-element-to-map “fn:element-to-map”).
     static func applyOrRefuse(_ e: any XDMNode, _ entry: Entry, _ o: Options) throws -> Value {
         do {
             return try apply(e, entry, o)
@@ -562,8 +562,8 @@ enum ElementMap {
         }
     }
 
-    /// The layout §14.6.7 selects, "applied in order": the element's own,
-    /// with the fallback "*" if it fails; the fallback; the plan of §14.6.2
+    /// The layout spec:fn-40#id-selecting-element-layout “Selecting an element layout” selects, "applied in order": the element's own,
+    /// with the fallback "*" if it fails; the fallback; the plan of spec:fn-40#id-selecting-element-layout “Selecting an element layout”
     /// for "the single element E and no others".
     static func elementValue(_ e: any XDMNode, _ o: Options) throws -> Value {
         let explicit = o.plan[key(e)], fallback = o.plan["*"]
@@ -575,7 +575,7 @@ enum ElementMap {
         return try applyOrRefuse(e, inferredEntry([e]), o)
     }
 
-    /// §14.6.14: "If $element is the empty sequence, the result is the empty
+    /// spec:fn-40#func-element-to-map “fn:element-to-map”: "If $element is the empty sequence, the result is the empty
     /// sequence"; a document node is its single element child; otherwise "a
     /// single-entry map"; the empty sequence when the element's layout is
     /// deep-skip (QT4 element-to-map-513).
@@ -598,7 +598,7 @@ enum ElementMap {
         return [single(elementName(root, parentURI: nil, o), v)]
     }
 
-    // MARK: - §14.6.12 Converting maps to elements
+    // MARK: - spec:fn-40#id-converting-maps-to-elements “Converting maps to elements”
 
     static func refuse(_ what: String) -> XDMError {
         XDMError(ErrorCode("FOJS0009"), "fn:map-to-element: \(what)")
@@ -624,7 +624,7 @@ enum ElementMap {
         return s
     }
 
-    /// The name KEY decodes to (the inverse of §14.6.8): "A key of the form
+    /// The name KEY decodes to (the inverse of spec:fn-40#id-converting-maps-to-elements “Converting maps to elements”): "A key of the form
     /// Q{uri}local always yields a name in the namespace uri"; under the
     /// default format a local name is "in no namespace if it is the top-level
     /// element and otherwise … in the namespace of the parent element"; a
@@ -668,7 +668,7 @@ enum ElementMap {
     }
 
     /// "the element is nilled: the attribute xsi:nil="true" is added,
-    /// together with a declaration of the xsi namespace" (§14.6.12.1).
+    /// together with a declaration of the xsi namespace" (spec:fn-40#id-map-to-element-plan “Selecting a layout”).
     static func addNil(_ e: TreeNode) {
         declare(e, "xsi", xsi)
         e.addAttribute(TreeNode(kind: .attribute, name: QName(namespaceURI: xsi, localName: "nil", prefix: "xsi"),
@@ -690,7 +690,7 @@ enum ElementMap {
         let entry = planEntry(name, o)
         let item = try one(value, "the value of the element \(name.localName)")
         if entry?.layout == "xml" {
-            // §14.6.12.1: "It is parsed as an XML fragment, and the resulting
+            // spec:fn-40#id-map-to-element-plan “Selecting a layout”: "It is parsed as an XML fragment, and the resulting
             // element node is the result of the conversion"
             guard let item, case .atomic(let a) = item, let text = text(a) else {
                 throw refuse("the value of an element of xml layout is not a string")
@@ -745,7 +745,7 @@ enum ElementMap {
         return key.hasPrefix(o.attributeMarker) ? .attribute : .child
     }
 
-    /// §14.6.12.1 for a map value: attributes, simple content or a nilled
+    /// spec:fn-40#id-map-to-element-plan “Selecting a layout” for a map value: attributes, simple content or a nilled
     /// marker, then children; FOJS0009 "if simple content is combined with
     /// child elements".
     static func mapContent(_ e: TreeNode, _ m: XDMMap, _ uri: String, _ o: inout Options,
@@ -808,7 +808,7 @@ enum ElementMap {
         }
     }
 
-    /// §14.6.12.1 for an array value: "its members contribute children (and
+    /// spec:fn-40#id-map-to-element-plan “Selecting a layout” for an array value: "its members contribute children (and
     /// attributes) in order, as the inverse of the sequence and mixed
     /// layouts"; "If the array contains two consecutive atomic members and
     /// the plan does not select a list layout, the function fails".
@@ -857,7 +857,7 @@ enum ElementMap {
         }
     }
 
-    /// §14.6.15: "If $map is the empty sequence, the result is the empty
+    /// spec:fn-40#id-converting-maps-to-elements “Converting maps to elements”: "If $map is the empty sequence, the result is the empty
     /// sequence"; "If the supplied map is not a single-entry map, the
     /// function fails with a dynamic error [err:FOJS0009]". The element is
     /// parentless.

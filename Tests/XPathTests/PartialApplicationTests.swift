@@ -2,7 +2,7 @@ import XCTest
 @testable import XPath
 @testable import XDM
 
-/// Argument placeholders — XPath 3.1 §3.1.6.
+/// Argument placeholders — XPath 3.1 §3.1.5.
 ///
 /// `f(?, 2)` is not a call: it is a function ITEM of the remaining
 /// arity with the supplied arguments already bound. The parse gap

@@ -2,7 +2,7 @@ import Foundation
 import XDM
 
 /// `xsl:decimal-format` — the characters a picture string is written
-/// in (§18.2).
+/// in (F&O 3.1 §4.7.1).
 ///
 /// A VALUE on the environment rather than a host callback: unlike
 /// `fn:key`, nothing needs evaluating to answer it. The XSLT compiler
@@ -121,7 +121,7 @@ public enum FormatNumber {
             if magnitude < 0 { magnitude = -magnitude }
             if scaleExactly { magnitude = magnitude * Decimal(chosen.scale) }
 
-            // The exponent (§4.7.5): the mantissa at least 10^(N-1) and less
+            // The exponent (F&O 3.1 §4.7.5): the mantissa at least 10^(N-1) and less
             // than 10^N, N the scaling factor.
             if chosen.minimumExponentDigits > 0 {
                 var e = 0

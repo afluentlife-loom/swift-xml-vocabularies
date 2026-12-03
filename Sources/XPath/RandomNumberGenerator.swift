@@ -1,7 +1,7 @@
 import Foundation
 import XDM
 
-/// fn:random-number-generator (F&O 3.1 §16.6.1). Declared and not
+/// fn:random-number-generator (F&O 3.1 §4.9.1). Declared and not
 /// implemented until plan-0019 S3 (47 QT3 cases).
 ///
 /// DETERMINISTIC, as the function is: the same seed gives the same map,
@@ -47,7 +47,7 @@ enum RandomGenerator {
     static func number(_ output: UInt64) -> Double { Double(output >> 11) * 0x1.0p-53 }
 
     /// The map { number, next, permute } for STATE, and under 4.0, when
-    /// TAKE is the 4.0 space, take (F&O 4.0 §4.11.1, plan-0122 S3, plan-0117
+    /// TAKE is the 4.0 space, take (spec:fn-40#random-number-generator-record “Record fn:random-number-generator-record”, plan-0122 S3, plan-0117
     /// Q1): "A function with arity 1 (one), which takes a non-negative
     /// integer $count as its argument, and returns a sequence of $count
     /// random numbers. The first number is the value of the number entry, and

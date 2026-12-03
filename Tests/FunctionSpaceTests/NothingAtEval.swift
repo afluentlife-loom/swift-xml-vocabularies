@@ -69,7 +69,7 @@ final class NothingAtEvalTests: XCTestCase {
     /// Read from the source tree rather than grepped in a shell so it
     /// runs wherever the suite runs. `function-lookup` is allowed to
     /// mention XPST0017 nowhere either — it returns the empty sequence
-    /// for a name it cannot find (spec §6.7), which is the F&O rule and
+    /// for a name it cannot find (docs/function-space-spec.md §6.7), which is the F&O rule and
     /// not an error path.
     func testTheEvaluatorNoLongerMentionsXPST0017() throws {
         try pendingUntilD()

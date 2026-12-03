@@ -120,7 +120,7 @@ final class UnicodeNormalizationTests: XCTestCase {
     }
 
     /// A NormalizationTest.txt, every line, by its five-column invariants
-    /// (UAX #15 §NormalizationTest): skipped unless NORMALIZATION_TEST
+    /// (UAX #15's NormalizationTest): skipped unless NORMALIZATION_TEST
     /// names one. The W3C suite's own is Unicode 4.1.0's
     /// (fn/normalize-unicode/NormalizationTest.txt); NORMALIZATION_TEST_VERSION
     /// =<version> runs it against that shipped version instead of the default.

@@ -62,7 +62,7 @@ public enum FunctionLibrary {
     /// The item closes over the environment of the REFERENCE, not of
     /// the eventual call — a function item is a combiner and carries
     /// what it closed over. Arity is not checked here any more, and
-    /// this function cannot fail: §3.1.6 makes an unresolvable
+    /// this function cannot fail: XPath 3.1 §3.1.6 makes an unresolvable
     /// reference a static error, and it is now raised where the
     /// reference is written.
     public static func functionItem(_ id: FunctionID, arity: Int,
@@ -85,7 +85,7 @@ public enum FunctionLibrary {
     /// now: two array reads.
     ///
     /// The argument policy decides what the body sees: since plan-0133 the
-    /// row's declared signature, always — the §3.1.5.2 conversion rules (XPath
+    /// row's declared signature, always — the XPath 3.1 §3.1.5.2 conversion rules (XPath
     /// 4.0's coercion rules in a 4.0 space), and for a host's or a
     /// stylesheet's signature its result too.
     public static func invoke(_ id: FunctionID, arguments: [XDMSequence],
@@ -145,7 +145,7 @@ public enum FunctionLibrary {
                                  _ name: QName,
                                  arguments: [XDMSequence],
                                  _ env: XPathEnvironment) throws -> XDMSequence {
-        // XPath 4.0 §3.4.2: a JNode the declared type does not admit is its
+        // spec:xpath-40#id-item-coercion-rules “Item Coercion Rules”: a JNode the declared type does not admit is its
         // jvalue (plan-0053; only a 4.0 evaluation holds a JNode)
         let arguments = env.language == .xpath40 ? JNodeCoercion.arguments(arguments, of: name) : arguments
         switch policy {
@@ -176,7 +176,7 @@ public enum FunctionLibrary {
     /// the corresponding parameter type in F's signature by applying the
     /// function conversion rules, resulting in a converted argument value. The
     /// remainder depends on whether or not FC is a partial function
-    /// application"; XPath 4.0 §4.6.4, "Explicitly supplied parameters … are
+    /// application"; spec:xpath-40#id-partial-function-application “Partial Function Application”, "Explicitly supplied parameters … are
     /// evaluated and converted to the required type using the rules for a
     /// static function call. This may result in an error being raised." A
     /// placeholder (nil) stays one.

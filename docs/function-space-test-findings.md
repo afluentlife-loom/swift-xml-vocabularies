@@ -170,7 +170,7 @@ The same argument applies to §3.4's `precondition(id.raw < count)`
 `my:f#1`; the law has to say what happens.
 
 **Found**: the rule as written gives both imports the SAME precedence,
-which makes the pair XTSE0770. XSLT 3.0 §3.10.3 does not: import
+which makes the pair XTSE0770. XSLT 3.0 §3.11.3 does not: import
 precedences within a module are ordered by the position of the
 `xsl:import` elements, so the LATER import has the higher precedence
 and the pair is not a clash at all — `b` wins.

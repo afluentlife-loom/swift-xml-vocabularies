@@ -3,7 +3,7 @@ import XDM
 @testable import XPath
 import XSLT
 
-/// plan-0019 S3: fn:serialize (F&O 3.1 §14.1.1), declared and not
+/// plan-0019 S3: fn:serialize (F&O 3.1 §14.7.3), declared and not
 /// implemented until then (101 QT3 cases). The parameters and the json
 /// and adaptive methods are XPath's; markup is the XSLT serializer's,
 /// installed as `XPathEnvironment.serializer`.

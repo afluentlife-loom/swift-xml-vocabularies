@@ -174,6 +174,8 @@ public final class TreeNode: XDMNode {
     /// could pick one; inside a per-paragraph test that was ~86M boxes
     /// per document. This walks, counts, and boxes nothing at all —
     /// the caller boxes the single survivor.
+    ///
+    /// The technique: spec:doc-swift-evaluation#position-is-an-index (implements) “A position is a place to stop”.
     public func nthMatchingChild(namespaceURI: String, localName: String,
                                  position: Int) -> TreeNode? {
         guard position >= 1 else { return nil }
@@ -295,7 +297,7 @@ public final class TreeNode: XDMNode {
     }
 
     /// A deep copy of NODE as the root of a new tree (the copy fn:copy-of
-    /// makes, XSLT 3.0 §18.3.4, and xsl:copy-of's): its kind, name,
+    /// makes, XSLT 3.0 §18.3, and xsl:copy-of's): its kind, name,
     /// attributes, character content and every descendant. The copy has
     /// no parent, so an element copy declares every namespace that was IN
     /// SCOPE where the original stood — `NamespaceCopy`, from any backend.

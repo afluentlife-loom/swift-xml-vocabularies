@@ -88,8 +88,8 @@ extension FunctionSpace {
                                       ? FunctionSignatures.variadicByID[index] : nil)
         }
         // xs:numeric and xs:error, the two built-in UNION types of XPath
-        // 3.1 (§2.5.4.2; XSD 1.1 for xs:error), each with a constructor
-        // (§3.18.?, "for every ... union type in the in-scope schema
+        // 3.1 (§2.5.1; XSD 1.1 for xs:error), each with a constructor
+        // (XPath 3.1 §3.14.4, "for every ... union type in the in-scope schema
         // types"). The CL engine's emitted table has no row for either
         // (tools/emit-swift.lisp, engine 41df38e0, and still at fe8d5646,
         // emitter version 2; a question for the coordinator), so they are
@@ -144,7 +144,7 @@ extension FunctionSpace {
             }
 
         case MathLibrary.namespace:
-            // The fourteen §4.8 rows, implemented since 2026-09-11
+            // The fourteen F&O 3.1 §4.8 rows, implemented since 2026-09-11
             // (MathFunctions.swift); their arguments converted by F&O 3.1's
             // declared signatures since plan-0133 (declaredArguments31).
             let localName = row.localName

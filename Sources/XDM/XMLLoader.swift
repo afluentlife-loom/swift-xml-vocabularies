@@ -234,7 +234,7 @@ private final class TreeBuildingDelegate: NSObject, XMLParserDelegate {
             return
         }
         // Whitespace outside the document element is Misc (XML 1.0 §2.8,
-        // §2.1), not character data, and a document node has no text
+        // XML 1.0 §2.1), not character data, and a document node has no text
         // children (XDM 3.1 §6.1). XMLParser reports it as characters:
         // "\n<doc>" loaded with a text child before the element, which
         // the built-in rules then output (conflict-resolution-0101: the

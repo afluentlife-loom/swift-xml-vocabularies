@@ -168,7 +168,7 @@ public enum XSDCalendar {
 extension XSDDateTime {
     /// Position on the timeline in seconds, with an absent timezone
     /// resolved against the implicit timezone from the dynamic
-    /// context (§10.4). That resolution is why comparison needs the
+    /// context (F&O 3.1 §9.4). That resolution is why comparison needs the
     /// environment and cannot be a pure property of the value.
     public func timelineSeconds(implicitTimezone: TimezoneOffset) throws -> Decimal {
         guard XSDCalendar.yearIsInRange(year) else {
@@ -203,7 +203,7 @@ extension XSDDate {
 
 extension XSDTime {
     /// Times compare as if on a single reference date (1972-12-31,
-    /// per §10.4.10) — so the comparison is of time-of-day only.
+    /// per F&O 3.1 §9.4.7) — so the comparison is of time-of-day only.
     public func timelineSeconds(implicitTimezone: TimezoneOffset) throws -> Decimal {
         try XSDDateTime(year: 1972, month: 12, day: 31,
                         hour: hour, minute: minute, second: second, timezone: timezone)
@@ -255,7 +255,7 @@ extension XSDDateTime {
 // MARK: - Ordering
 
 public enum DateTimeComparison {
-    /// op:gYear-equal and its four siblings (F&O 3.1 §9.4.13–§9.4.17):
+    /// op:gYear-equal and its four siblings (F&O 3.1 §9.4.10–14):
     /// two values of one kind are equal when their STARTING INSTANTS
     /// are — each placed on a reference date (gMonthDay and gDay in
     /// 1972-12, gMonth in 1972), a missing timezone read as the

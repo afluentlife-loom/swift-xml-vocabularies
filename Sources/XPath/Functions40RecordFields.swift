@@ -5,7 +5,7 @@ import XDM
 /// convert their own arguments to the field's declared parameter types. A
 /// dynamic call converts "each argument value … to the corresponding
 /// parameter type in FI's signature by applying the coercion rules" (XPath
-/// 4.0 §4.6.3.1), and an item whose body is Swift is called by
+/// 4.0 spec:xpath-40#id-eval-dynamic-function-call “Evaluating Dynamic Function Calls”), and an item whose body is Swift is called by
 /// XDMFunction.invoke, which checks the arity alone; so the items the port
 /// builds for a record do it themselves, by the one conversion every
 /// declared type here goes through (Coercion.convert), before the body runs.
@@ -16,11 +16,11 @@ import XDM
 /// cells).
 extension Functions40 {
     /// The function fields of the built-in records this port builds, each
-    /// as F&O 4.0 declares it (§4.11.1 random-number-generator-record, §6.3.9
-    /// compiled-regex-record, §17.5.6 parsed-csv-structure-record; the draft
+    /// as F&O 4.0 declares it (spec:fn-40#random-number-generator-record “Record fn:random-number-generator-record” random-number-generator-record, spec:fn-40#compiled-regex-record “Record fn:compiled-regex-record”
+    /// compiled-regex-record, spec:fn-40#parsed-csv-structure-record “Record fn:parsed-csv-structure-record” parsed-csv-structure-record; the draft
     /// of 28 October 2026, plan-0117/s1-census.txt; take since plan-0122
     /// S3, the 4.0 generator's; schema-type-record's two fields with a
-    /// parameter since plan-0136, §19.1.1, fn:schema-type and
+    /// parameter since plan-0136, spec:fn-40#schema-type-record “Record fn:schema-type-record”, fn:schema-type and
     /// fn:atomic-type-annotation implemented). Not here: the caller's sort
     /// keys, and a loaded module's functions, whose items convert by their
     /// declared signature (FunctionLibrary.invoke).

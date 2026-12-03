@@ -69,7 +69,7 @@ public enum Coercion {
         // plan-0133: item()* is every value; the conversion to it is the
         // identity, and is not done
         if type.isAnyItems { return value }
-        // XPath 4.0 §3.4.2: "If J is a JNode and does not match R, then
+        // spec:xpath-40#id-item-coercion-rules “Item Coercion Rules”: "If J is a JNode and does not match R, then
         // each item in the ·jvalue· of J is coerced to type R by applying
         // the coercion rules recursively" (plan-0053; only a 4.0
         // evaluation holds a JNode)
@@ -90,7 +90,7 @@ public enum Coercion {
             }
             return converted
         }
-        // XPath 4.0 §3.4.2 (plan-0130): "If R is the name of a labeled record
+        // spec:xpath-40#id-item-coercion-rules “Item Coercion Rules” (plan-0130): "If R is the name of a labeled record
         // type, and J is a map, then J is converted to a new record N as
         // follows: The label of N is R", its fields converted as a simple
         // record type's are (coerceToRecord: an absent field the empty
@@ -121,7 +121,7 @@ public enum Coercion {
         }
 
         // 2. Per item: cast untypedAtomic to the expected type, and
-        //    promote numerics and anyURI as §B.1 allows. Nested, the
+        //    promote numerics and anyURI as XPath 3.1 §B.1 allows. Nested, the
         //    untypedAtomic stays what it is (MapTest-020: a map value
         //    xs:untypedAtomic('234') is not an xs:integer).
         if case .atomic(let expected) = type.itemType {
@@ -187,7 +187,7 @@ public enum Coercion {
         //     function with a ROW is still held to its declared signature,
         //     as before and as the CL engine does (ArrayTest-084: name#1
         //     is not a function(xs:numeric?) as xs:numeric?).
-        // XPath 4.0 §3.4.4: "If F has higher arity than T, a type error is
+        // spec:xpath-40#id-function-coercion “Function Coercion”: "If F has higher arity than T, a type error is
         // raised"; "If F has lower arity than T, then F is wrapped in a new
         // function that declares and ignores the additional argument" — a
         // 4.0 space only (plan-0133; 3.1 §3.1.5.3 wants the same arity).
@@ -211,7 +211,7 @@ public enum Coercion {
             // plan-0038 S6). A map or an array stays itself.
             // Under XPath 4.0 the coercion first refuses a supplied function
             // whose parameter or result type is substantively disjoint from
-            // the expected one (§3.4.4; plan-0100 S4, cl plan-0089).
+            // the expected one (spec:xpath-40#id-function-coercion “Function Coercion”; plan-0100 S4, cl plan-0089).
             if space.extends(.builtins40) {
                 for item in converted {
                     try DisjointCoercion.refuse(item, parameters: parameters, result: result, in: space)
@@ -251,8 +251,8 @@ public enum Coercion {
         return converted
     }
 
-    /// A value against a choice or an enumeration type (XPath 4.0 §3.4.2 Item
-    /// Coercion Rules, plan-0051, the CL engine's COERCE-ITEM-TO-CHOICE and
+    /// A value against a choice or an enumeration type (spec:xpath-40#id-item-coercion-rules “Item Coercion Rules”,
+    /// plan-0051, the CL engine's COERCE-ITEM-TO-CHOICE and
     /// COERCE-ITEM-TO-ENUMERATION): "If R is a generalized atomic type …, and
     /// J is not an atomic item, then: J is atomized"; then each item.
     static func coerceGeneralized(_ value: XDMSequence, to type: SequenceType, function: QName, position: Int,
@@ -317,7 +317,7 @@ public enum Coercion {
         }
     }
 
-    /// A map coerced to a structural record type (XPath 4.0 §3.4.2, plan-0051):
+    /// A map coerced to a structural record type (spec:xpath-40#id-item-coercion-rules “Item Coercion Rules”, plan-0051):
     /// "J is converted to a new record N as follows: The type annotation of N
     /// is R. For every field declaration F in R, N contains an entry … If J
     /// contains an entry E with the same key value as the name of F, then …
@@ -345,7 +345,7 @@ public enum Coercion {
         return record
     }
 
-    /// XPath 4.0 §3.4.2's atomic rules beyond 3.1's promotions (plan-0051),
+    /// spec:xpath-40#id-item-coercion-rules “Item Coercion Rules”'s atomic rules beyond 3.1's promotions (plan-0051),
     /// nil when neither applies. The implicit casts: "If there is an entry
     /// (from, to) in the following table such that J is an instance of from,
     /// and to is R, then J is cast to type R" — decimal and double, decimal
@@ -391,7 +391,7 @@ public enum Coercion {
     /// `xs:decimal` → `xs:float`/`xs:double` is here in its own right,
     /// not only as a consequence of `xs:integer` being derived from
     /// it: phase C's review found the spec's list short by exactly
-    /// that row (▶ spec §6.5), and a plain decimal argument to a
+    /// that row (▶ docs/function-space-spec.md §6.5), and a plain decimal argument to a
     /// double parameter is the case that would have been missed.
     private static func promote(_ value: AtomicValue, to expected: String,
                                 function: QName, position: Int) throws -> AtomicValue {
@@ -460,7 +460,7 @@ extension SequenceType {
 
 extension FunctionSignature {
     /// What a function declaring no types declares: item()* at each of its
-    /// ARITY parameters and for its result (XPath 4.0 §4.6.2.1, "defaulting to
+    /// ARITY parameters and for its result (spec:xpath-40#id-eval-static-function-call “Evaluating Static Function Calls”, "defaulting to
     /// item()*"; plan-0133).
     static func undeclared(arity: Int) -> FunctionSignature {
         FunctionSignature(parameters: Array(repeating: SequenceType(.anyItem, .zeroOrMore), count: arity),
@@ -471,9 +471,9 @@ extension FunctionSignature {
 extension XPathIR.Binding {
     /// VALUE bound to this binding's declared type, by the version's rule
     /// (plan-0135): in an XPath 4.0 space the coercion rules — XPath 4.0
-    /// §4.14.2, "its value is converted to the declared type by applying the
-    /// coercion rules"; §4.14.1, "each item in the binding collection is
-    /// converted to the specified type"; §4.18, "If conversion is not
+    /// spec:xpath-40#id-let-expressions “Let Expressions”, "its value is converted to the declared type by applying the
+    /// coercion rules"; spec:xpath-40#id-for-expressions “For Expressions”, "each item in the binding collection is
+    /// converted to the specified type"; spec:xpath-40#id-quantified-expressions “Quantified Expressions”, "If conversion is not
     /// possible, a type error is raised [err:XPTY0004]" — and in a 3.1 one
     /// SequenceType matching (XQuery 3.1 §3.12.1: "if the value bound to the
     /// variable does not match the declared type according to the rules for

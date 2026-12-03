@@ -1009,7 +1009,7 @@ public enum StylesheetCompiler {
 
     // MARK: - Sequence constructors
 
-    /// `xsl:try` — §6.4. The body is either @select (an expression,
+    /// `xsl:try` — XSLT 3.0 §8.3. The body is either @select (an expression,
     /// compiling to the same instruction `xsl:sequence` does) or the
     /// children BEFORE the first xsl:catch; each xsl:catch is a
     /// clause with the same either/or. The split point matters: a

@@ -53,7 +53,7 @@ final class CanonicalPieceParityTests: XCTestCase {
     }
 
     /// SPM10. A prefix declared twice on one element is not XML (XML 1.0
-    /// §3.1, WFC: Unique Att Spec; Namespaces in XML 1.0 §6.3). S9 removed
+    /// §3.1, WFC: Unique Att Spec; XML Names §6.3). S9 removed
     /// the corpus's way of making the conflict; this is the serializer's
     /// own guard, for a tree whose carried declaration contradicts its
     /// name's prefix: both writers write the prefix once, the name's

@@ -3,8 +3,8 @@ import XDM
 import XDMGenerated
 
 /// plan-0136 (plan-0130 Q2): fn:atomic-type-annotation and fn:schema-type
-/// (F&O 4.0 §19.1.4, §19.1.2, the draft of 28 October 2026), and the record
-/// both answer, fn:schema-type-record (§19.1.1). This port has no schema: its
+/// (spec:fn-40#func-atomic-type-annotation “fn:atomic-type-annotation”, spec:fn-40#func-schema-type “fn:schema-type”, the draft of 28 October 2026), and the record
+/// both answer, fn:schema-type-record (spec:fn-40#schema-type-record “Record fn:schema-type-record”). This port has no schema: its
 /// in-scope schema types are the built-in ones, so one builder over them makes
 /// every record — the atomic types on the spine (AtomicTypes), the list types
 /// (Constructors.listTypes), the union types xs:numeric and xs:error,
@@ -12,7 +12,7 @@ import XDMGenerated
 /// engine's %SCHEMA-TYPE-RECORD makes them (src/eval/fn40-schema-types.lisp,
 /// 60d59096), field by field. The record is labeled fn:schema-type-record and
 /// holds every field, one the draft calls absent as the empty sequence, as a
-/// coercion to the labeled record gives it (XPath 4.0 §3.4.2) and CL answers.
+/// coercion to the labeled record gives it (spec:xpath-40#id-item-coercion-rules “Item Coercion Rules”) and CL answers.
 enum BuiltInSchemaTypes {
     enum Kind {
         case atomic
@@ -44,7 +44,7 @@ enum BuiltInSchemaTypes {
     static let xs = "http://www.w3.org/2001/XMLSchema"
 
     /// The fn:schema-type-record of the built-in type LOCAL (one `type`
-    /// knows). F&O 4.0 §19.1.1's fields: name `The name of the type';
+    /// knows). spec:fn-40#schema-type-record “Record fn:schema-type-record”'s fields: name `The name of the type';
     /// is-simple; base-type `the type from which this type is derived by
     /// restriction or extension', the empty sequence for xs:anyType;
     /// primitive-type for an atomic type other than xs:anyAtomicType (an
@@ -140,7 +140,7 @@ enum BuiltInSchemaTypes {
 
 extension Functions40 {
     static let schemaTypeRows: [Row] = [
-        // F&O 4.0 §19.1.4: "Given an atomic item, the function returns a
+        // spec:fn-40#func-atomic-type-annotation “fn:atomic-type-annotation”: "Given an atomic item, the function returns a
         // schema-type-record containing information about the atomic type
         // represented by its type annotation" — its $value, converted by its
         // declared xs:anyAtomicType (plan-0133), a node atomized
@@ -154,7 +154,7 @@ extension Functions40 {
             }
             return [record]
         },
-        // §19.1.2: "If the static context (specifically, the in-scope schema
+        // spec:fn-40#func-schema-type “fn:schema-type”: "If the static context (specifically, the in-scope schema
         // types) includes a schema type whose name matches $name, the function
         // returns a schema-type-record containing information about that
         // schema type. If not, it returns the empty sequence."

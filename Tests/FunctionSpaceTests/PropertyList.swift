@@ -3,7 +3,7 @@
 import XCTest
 import XDM
 
-/// LAW L7 — the property list, and its sparseness (spec §3.2, §5.2).
+/// LAW L7 — the property list, and its sparseness (docs/function-space-spec.md §3.2, §5.2).
 ///
 /// The columns are the load-bearing idea: a function's metadata is one
 /// array per property indexed by id, sparse where nothing is declared,
@@ -125,7 +125,7 @@ final class PropertyListTests: XCTestCase {
     }
     #endif
 
-    /// The start-up guard (spec §5.2): a hand-written `FunctionEntry`
+    /// The start-up guard (docs/function-space-spec.md §5.2): a hand-written `FunctionEntry`
     /// the emitted table does not know is drift the emitter cannot see,
     /// and the space is supposed to TRAP on it while being built.
     ///

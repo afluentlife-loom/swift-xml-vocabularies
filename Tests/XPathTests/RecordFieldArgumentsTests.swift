@@ -6,7 +6,7 @@ import XQuery
 /// plan-0117: cl plan-0112's record field items, ported. A built-in record's
 /// function field item converts its own arguments to the field's declared
 /// parameter types (Functions40.recordFieldArguments), as a dynamic call
-/// converts the arguments of any function item (XPath 4.0 §4.6.3.1), by the
+/// converts the arguments of any function item (spec:xpath-40#id-eval-dynamic-function-call “Evaluating Dynamic Function Calls”), by the
 /// direct call, a callback and a partial application alike. The cells are
 /// cl TEST-RECORD-FIELD-ARGUMENTS' 14 and plan-0117 S1's known-bad ones,
 /// each CL's answer measured at a6083d9d (plan-0117/s1-cells-before.tsv).

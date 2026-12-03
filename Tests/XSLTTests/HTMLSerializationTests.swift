@@ -4,8 +4,8 @@ import XPath
 @testable import XSLT
 
 /// The html and xhtml output methods (XSLT and XQuery Serialization 3.1
-/// §7 and §6) through `HTMLWriter`, on both sinks; cdata-section-elements
-/// (§5.1.5); and xsl:result-document's use-character-maps and
+/// §7 and Serialization 3.1 §6) through `HTMLWriter`, on both sinks; cdata-section-elements
+/// (Serialization 3.1 §5.1.5); and xsl:result-document's use-character-maps and
 /// cdata-section-elements (XSLT 3.0 §25.1).
 final class HTMLSerializationTests: XCTestCase {
 
@@ -29,7 +29,7 @@ final class HTMLSerializationTests: XCTestCase {
         return tree
     }
 
-    // MARK: html (§7)
+    // MARK: html (Serialization 3.1 §7)
 
     func testHTMLMarkup() throws {
         let out = try serialize("""
@@ -76,7 +76,7 @@ final class HTMLSerializationTests: XCTestCase {
                        "<!DOCTYPE html>\n<html><x:e xmlns:x=\"urn:x\"/><br></html>")
     }
 
-    // MARK: xhtml (§6)
+    // MARK: xhtml (Serialization 3.1 §6)
 
     func testXHTMLMarkup() throws {
         let out = try serialize("""
@@ -96,7 +96,7 @@ final class HTMLSerializationTests: XCTestCase {
                        + "<html xmlns=\"http://www.w3.org/1999/xhtml\"></html>")
     }
 
-    // MARK: cdata-section-elements (§5.1.5)
+    // MARK: cdata-section-elements (Serialization 3.1 §5.1.5)
 
     func testCDATASectionElements() throws {
         let top = """

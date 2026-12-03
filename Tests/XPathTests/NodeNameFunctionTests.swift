@@ -48,7 +48,7 @@ final class NodeNameFunctionTests: XCTestCase {
     }
 
     func testAnElementIsItsAttributesAncestor() throws {
-        // §13.9's note: an attribute is not a DESCENDANT of its element,
+        // F&O 3.1 §13.9's note: an attribute is not a DESCENDANT of its element,
         // which is why both functions walk the ancestor axis.
         XCTAssertEqual(try eval("string-join(outermost((/r/a/@x, /r))!name(), ',')"), "r")
         XCTAssertEqual(try eval("string-join(innermost((/r/a/@x, /r))!name(), ',')"), "x")
@@ -118,7 +118,7 @@ final class NodeNameFunctionTests: XCTestCase {
     }
 
     func testQNameRefusesSomethingThatIsNotALexicalQName() {
-        // [SPEC] §10.1.2 raises FOCA0002 for a form that is not a
+        // [SPEC] F&O 3.1 §10.1.2 raises FOCA0002 for a form that is not a
         // QName. The CL accepts 'p:b:c' and makes a name whose local
         // part is "b:c" — a CL finding, not copied.
         assertFails("FOCA0002", "QName('urn:p', 'p:b:c')")
@@ -137,12 +137,12 @@ final class NodeNameFunctionTests: XCTestCase {
     }
 
     func testResolveQNameRefusesAnUnboundPrefix() {
-        // [SPEC] §10.1.1 raises FONS0004. The CL returns a QName in no
+        // [SPEC] F&O 3.1 §10.1.1 raises FONS0004. The CL returns a QName in no
         // namespace — a CL finding, not copied.
         assertFails("FONS0004", "resolve-QName('zz:b', /r)")
     }
 
-    // MARK: - fn:dateTime (§9.3.1)
+    // MARK: - fn:dateTime (F&O 3.1 §9.3.1)
 
     func testDateTimeCombinesTheTwo() throws {
         XCTAssertEqual(try eval("string(dateTime(xs:date('2026-01-01'), xs:time('12:30:00')))"),
@@ -158,7 +158,7 @@ final class NodeNameFunctionTests: XCTestCase {
     }
 
     func testDateTimeRefusesTwoDifferentTimezones() {
-        // [SPEC] §9.3.1 raises FORG0008. The CL returns a value with the
+        // [SPEC] F&O 3.1 §9.3.1 raises FORG0008. The CL returns a value with the
         // date's timezone — a CL finding, not copied.
         assertFails("FORG0008", "dateTime(xs:date('2026-01-01Z'), xs:time('12:00:00+05:00'))")
     }

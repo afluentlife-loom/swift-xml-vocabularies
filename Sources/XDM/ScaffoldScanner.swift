@@ -947,7 +947,7 @@ public enum ScaffoldLoader {
 
         /// XML 1.0 §3.1, WFC: Unique Att Spec — "No attribute name may
         /// appear more than once in the same start-tag or empty-element
-        /// tag" — and Namespaces in XML 1.0 §6.3: "No element must have two
+        /// tag" — and XML Names §6.3: "No element must have two
         /// attributes with the same expanded name", nor two declarations of
         /// one prefix. Pairwise over the element's few attribute records:
         /// the interned expanded names compared as slices, no allocation.
@@ -956,7 +956,7 @@ public enum ScaffoldLoader {
             if count > 1 {
                 for x in first..<first + count - 1 {
                     for y in x + 1..<first + count where sameExpandedName(x, y) {
-                        throw fail("attribute \(nameOf(y)) twice on <\(nameOf(element))> (XML 1.0 §3.1, Namespaces in XML 1.0 §6.3)")
+                        throw fail("attribute \(nameOf(y)) twice on <\(nameOf(element))> (XML 1.0 §3.1, XML Names §6.3)")
                     }
                 }
             }

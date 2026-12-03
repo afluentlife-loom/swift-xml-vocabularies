@@ -4,7 +4,7 @@
 import XCTest
 import XDM
 
-/// LAW L5 — tier 1: functions a HOST registers (spec §6.5).
+/// LAW L5 — tier 1: functions a HOST registers (docs/function-space-spec.md §6.5).
 ///
 /// Every law here is behind `#if FUNCTION_SPACE`. There is no host
 /// registration API today at all — `XPathEnvironment.functionLookup`
@@ -48,7 +48,7 @@ final class HostFunctionTests: XCTestCase {
         try value(expression, in: .builtins)
     }
 
-    // MARK: - Callable by every route (spec §6.5, §6.7)
+    // MARK: - Callable by every route (docs/function-space-spec.md §6.5, §6.7)
 
     func testARegisteredFunctionIsCallableByName() throws {
         try pendingUntilD()
@@ -83,7 +83,7 @@ final class HostFunctionTests: XCTestCase {
     }
 
     /// The environment reaches the body, so a host function may read
-    /// the focus (spec §6.5). Nothing is hidden and nothing is
+    /// the focus (docs/function-space-spec.md §6.5). Nothing is hidden and nothing is
     /// promised — the law is only that the argument arrives.
     func testARegisteredFunctionCanReadTheContextItem() throws {
         try pendingUntilD()
@@ -102,7 +102,7 @@ final class HostFunctionTests: XCTestCase {
     }
 
     /// One name, several arities: distinct rows, distinct ids
-    /// (spec §6.1, §6.5).
+    /// (docs/function-space-spec.md §6.1, §6.5).
     func testTheAritiesFormRegistersOneRowPerArity() throws {
         try pendingUntilD()
         var builder = FunctionSpace.Builder()
@@ -119,7 +119,7 @@ final class HostFunctionTests: XCTestCase {
         }
     }
 
-    // MARK: - What registration refuses (spec §6.5)
+    // MARK: - What registration refuses (docs/function-space-spec.md §6.5)
 
     func testRegisteringIntoAReservedNamespaceIsRefused() throws {
         try pendingUntilD()
@@ -179,7 +179,7 @@ final class HostFunctionTests: XCTestCase {
         }
     }
 
-    /// One stylesheet, one tier 2 (spec §3.4): a space that already
+    /// One stylesheet, one tier 2 (docs/function-space-spec.md §3.4): a space that already
     /// carries stylesheet rows may not be extended again, because the
     /// precedence rules are defined over one package's declarations
     /// and two tier-2 layers would need an ordering nobody has given.
@@ -201,7 +201,7 @@ final class HostFunctionTests: XCTestCase {
         }
     }
 
-    // MARK: - The signature drives §18 coercion (spec §6.5)
+    // MARK: - The signature drives coercion (docs/function-space-spec.md §6.5)
 
     /// `xs:integer` in, and the body sees an integer. A string is
     /// XPTY0004; `xs:untypedAtomic` is cast, not refused; an integer
@@ -246,7 +246,7 @@ final class HostFunctionTests: XCTestCase {
         XCTAssertNoThrow(try value("h:half(3)", in: space))
     }
 
-    /// The RESULT is checked too (spec §6.5) — a body that lies about
+    /// The RESULT is checked too (docs/function-space-spec.md §6.5) — a body that lies about
     /// what it returns is XPTY0004 at the call, not silently believed.
     func testAResultThatViolatesTheDeclaredTypeIsXPTY0004() throws {
         try pendingUntilD()
@@ -286,7 +286,7 @@ final class HostFunctionTests: XCTestCase {
     }
 
     /// A typed function test over a registered signature answers from
-    /// the declaration (spec §6.5, §4.6).
+    /// the declaration (docs/function-space-spec.md §6.5, §4.6).
     func testATypedFunctionTestReadsTheRegisteredSignature() throws {
         try pendingUntilD()
         let space = try typedSpace()
@@ -298,7 +298,7 @@ final class HostFunctionTests: XCTestCase {
             try plain("false()"))
     }
 
-    // MARK: - Host meets stylesheet (spec §6.5, §6.4)
+    // MARK: - Host meets stylesheet (docs/function-space-spec.md §6.5, §6.4)
 
     /// The stylesheet's declaration wins by default (XSLT 3.0 §10.3).
     func testAStylesheetFunctionShadowsAHostFunction() throws {
@@ -336,7 +336,7 @@ final class HostFunctionTests: XCTestCase {
     }
 
     /// An expression parsed against the HOST's space evaluates in the
-    /// STYLESHEET's space, which extends it (spec §3.4). This is the
+    /// STYLESHEET's space, which extends it (docs/function-space-spec.md §3.4). This is the
     /// invariant that makes layering usable rather than merely stated.
     func testAnIRParsedAgainstTheHostSpaceRunsInTheStylesheetSpace() throws {
         try pendingUntilD()

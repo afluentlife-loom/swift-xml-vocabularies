@@ -1,14 +1,14 @@
 import Foundation
 import XDM
 
-/// F&O 4.0 §16.1 Functions on JNodes (plan-0053): fn:jtree, fn:jkey and
+/// spec:fn-40#functions-on-jnodes “Functions on JNodes” (plan-0053): fn:jtree, fn:jkey and
 /// fn:jvalue, ported from the CL engine's src/fn/fn40.lisp (cl 98ae45c8).
 /// fn:jposition, which that file carries from earlier drafts, is not in the
 /// 13 October draft and is not offered. builtins40 only: fn:jtree is the
 /// one function that constructs a JNode, so an XPath 3.1 evaluation never
 /// holds one.
 extension Functions40 {
-    /// $input as jnode()?: one JNode or none. F&O 4.0 §16.1.2: "If the
+    /// $input as jnode()?: one JNode or none. spec:fn-40#func-jkey “fn:jkey”: "If the
     /// context value is not an instance of the sequence type jnode()?, type
     /// error [err:XPTY0004]".
     static func jnodeArgument(_ args: [XDMSequence], _ env: XPathEnvironment, _ who: String) throws -> XDMJNode? {
@@ -36,12 +36,12 @@ extension Functions40 {
     }
 
     static let jnodeRows: [Row] = [
-        // §16.1.1 fn:jtree: "it returns a root JNode whose ·jvalue·
+        // spec:fn-40#func-jtree “fn:jtree”: "it returns a root JNode whose ·jvalue·
         // property is $input, and whose ·jparent· and ·jkey· properties are
         // absent" — a new JNode on every call, as the CL engine does (the
         // draft allows reuse)
         fn("jtree", 1) { args, _ in [.jnode(XDMJNode.root(args[0]))] },
-        // §16.1.2 fn:jkey: "If $input is a root JNode (one in which the
+        // spec:fn-40#func-jkey “fn:jkey”: "If $input is a root JNode (one in which the
         // ·jkey· property is absent), the function returns the empty
         // sequence. Otherwise, the function returns the ·jkey· property of
         // $input"
@@ -49,7 +49,7 @@ extension Functions40 {
             guard let j = try jnodeArgument(args, env, "jkey"), let key = j.key else { return [] }
             return [.atomic(key)]
         },
-        // §16.1.3 fn:jvalue: "If $input is the empty sequence, the function
+        // spec:fn-40#func-jvalue “fn:jvalue”: "If $input is the empty sequence, the function
         // returns the empty sequence. Otherwise, the function returns the
         // ·jvalue· property of $input"
         fn("jvalue", 0...1) { args, env in
@@ -69,7 +69,7 @@ extension Functions40 {
         return j
     }
 
-    /// F&O 4.0 §12.2.9 fn:path for a JNode, as the CL engine's
+    /// spec:fn-40#func-path “fn:path” for a JNode, as the CL engine's
     /// %PATH-JNODE-STEP: "If $node is a document node, or a JNode with no
     /// parent, the function returns the string "/""; otherwise one step per
     /// ancestor-or-self below the root (or below ORIGIN, "which must be an
@@ -111,7 +111,7 @@ extension Functions40 {
         }
     }
 
-    /// F&O 4.0 §12.3.2 fn:innermost and §12.3.3 fn:outermost over GNodes:
+    /// spec:fn-40#func-innermost “fn:innermost” and spec:fn-40#func-outermost “fn:outermost” over GNodes:
     /// "every GNode … that is not an ancestor of another member" /
     /// "that has no ancestor that is itself a member", in document order.
     static func gnodeOutermost(_ input: XDMSequence, innermost: Bool) throws -> XDMSequence {
@@ -141,7 +141,7 @@ extension Functions40 {
         return gnodes.filter { !ancestors($0).contains { members.contains($0.key) } }.map(\.item).gnodesInDocumentOrder()
     }
 
-    /// F&O 4.0 §2.5.22 fn:transitive-closure from a JNode: "the set of
+    /// spec:fn-40#func-transitive-closure “fn:transitive-closure” from a JNode: "the set of
     /// GNodes that are reachable from $node by applying the $step function
     /// one or more times", in document order with no duplicates.
     static func gnodeTransitiveClosure(_ args: [XDMSequence]) throws -> XDMSequence {

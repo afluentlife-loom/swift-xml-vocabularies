@@ -1,26 +1,26 @@
 import Foundation
 import XDM
 
-/// F&O 4.0 §7.6 fn:parse-uri and fn:build-uri, and §7.1's decoding which
+/// spec:fn-40#func-parse-uri “fn:parse-uri” and fn:build-uri, and spec:fn-40#func-decode-from-uri “fn:decode-from-uri”'s decoding which
 /// fn:decode-from-uri and parse-uri's "uri decoding" share (plan-0051 S3),
 /// ported from the CL engine's src/fn/fn40-uri.lisp (cl 98ae45c8), each step
-/// of §7.6.2 one function, in the draft's order.
+/// of spec:fn-40#func-parse-uri “fn:parse-uri” one function, in the draft's order.
 extension Functions40 {
     static let uriRows: [Row] = [
-        // §7.1 fn:decode-from-uri: "If $value is the empty sequence, the
+        // spec:fn-40#func-decode-from-uri “fn:decode-from-uri”: "If $value is the empty sequence, the
         // function returns the zero-length string"; "Plus signs are no longer
         // decoded as spaces"
         fn("decode-from-uri", 1) { args, _ in
             [.atomic(.string(args[0].isEmpty ? "" : URI40.decode(args[0][0].stringValue)))]
         },
-        // §7.6.2 fn:parse-uri($value as xs:string?, $options as map(*)? :=
+        // spec:fn-40#func-parse-uri “fn:parse-uri”($value as xs:string?, $options as map(*)? :=
         // {}) as fn:uri-structure-record?
         fn("parse-uri", 1...2) { args, _ in
             let options = try URI40.options(args.count > 1 ? args[1] : [], "fn:parse-uri")
             guard let v = args[0].first else { return [] }
             return [.map(try URI40.parse(v.stringValue, options))]
         },
-        // §7.6.3 fn:build-uri($parts as fn:uri-structure-record, $options as
+        // spec:fn-40#func-build-uri “fn:build-uri”($parts as fn:uri-structure-record, $options as
         // map(*)? := {}) as xs:string
         fn("build-uri", 1...2) { args, _ in
             let options = try URI40.options(args.count > 1 ? args[1] : [], "fn:build-uri")
@@ -33,7 +33,7 @@ extension Functions40 {
 }
 
 enum URI40 {
-    // MARK: - §7.1 decoding
+    // MARK: - spec:fn-40#func-decode-from-uri “fn:decode-from-uri” decoding
 
     static func isXMLChar(_ c: UInt32) -> Bool {
         c == 0x9 || c == 0xA || c == 0xD || (0x20...0xD7FF).contains(c) || (0xE000...0xFFFD).contains(c)
@@ -111,7 +111,7 @@ enum URI40 {
         var uncPath = false
     }
 
-    /// F&O 4.0 §1.7: "Use of an option keyword that is not defined in the
+    /// spec:fn-40#options “Options”: "Use of an option keyword that is not defined in the
     /// specification and is not known to the implementation now results in
     /// a dynamic error" (XPTY0004, as the CL engine's %OPTIONS-MAP-40).
     static func options(_ given: XDMSequence, _ who: String) throws -> Options {
@@ -160,7 +160,7 @@ enum URI40 {
 
     static func isASCIILetter(_ c: Character) -> Bool { c.isASCII && c.isLetter }
 
-    // MARK: - §7.6.2 the transformations, in the draft's order
+    // MARK: - spec:fn-40#func-parse-uri “fn:parse-uri” the transformations, in the draft's order
 
     /// "If the string matches ^(.*?)#(.*)$ …", then "^(.*?)\?(.*)$".
     static func splitFragmentAndQuery(_ s: String) -> (String, String?, String?) {
@@ -224,7 +224,7 @@ enum URI40 {
         return after.isEmpty ? (nil, s) : (String(after), "")
     }
 
-    /// (userinfo, host, port) by §7.6.2's four expressions; an open square
+    /// (userinfo, host, port) by spec:fn-40#func-parse-uri “fn:parse-uri”'s four expressions; an open square
     /// bracket with no close is FOUR0001.
     static func authorityParts(_ authority: String) throws -> (String?, String?, String?) {
         var userinfo: String?, rest = Substring(authority)
@@ -333,7 +333,7 @@ enum URI40 {
 
     static func integerItem(_ i: Int) -> Item { .atomic(.number(.integer(BigInt(i)))) }
 
-    // MARK: - §7.6.3 fn:build-uri
+    // MARK: - spec:fn-40#func-build-uri “fn:build-uri”
 
     /// Control characters ("codepoints less than 0x20") and exclusively
     /// CHARACTERS "replaced with their percent-escaped forms".

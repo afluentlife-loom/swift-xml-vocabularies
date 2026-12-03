@@ -1,6 +1,6 @@
 #!/bin/sh
 # Record the equivalence baseline from a WORKTREE, and run the full
-# two-build differential the brief (§6.1) asks for.
+# two-build differential docs/function-space-brief.md §6.1 asks for.
 #
 #   tools/equivalence.sh record [COMMIT]   # baseline <- COMMIT (default HEAD)
 #   tools/equivalence.sh full   [COMMIT]   # + diff the conformance tallies
@@ -10,7 +10,7 @@
 # way to have that engine is to build it. The transcript itself is
 # produced by Tests/FunctionSpaceTests (EquivalenceTests), so both
 # sides run the same corpus through the same code — which is why that
-# code may only use API phase A's spec §9 keeps.
+# code may only use API docs/function-space-spec.md §9 keeps.
 #
 # The recorded file is checked in. Phase D must not re-record it from
 # a working build; that is how a golden master stops being evidence.

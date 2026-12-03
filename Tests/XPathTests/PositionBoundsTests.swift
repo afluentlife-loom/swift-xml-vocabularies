@@ -76,7 +76,7 @@ final class PositionBoundsTests: XCTestCase {
     }
 
     /// C51, an xs:integer start and an xs:double length: the sum is an
-    /// xs:double (XPath 4.0 §4.8.1, numeric type promotion), in which
+    /// xs:double (spec:xpath-40#construct_seq “Sequence Concatenation”, numeric type promotion), in which
     /// -9223372036854775805 + 9.223372036854775807e18 is 0, so nothing is
     /// selected. The CL engine at 0e6333c0 answers `a b' (the exact sum, 3);
     /// cl plan-0333 asks which is meant.

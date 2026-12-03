@@ -128,6 +128,7 @@ public final class CodeEditorObservation {
     deinit { cancel() }
 }
 
+/// The technique: spec:doc-swift-code-editing#one-splice (implements) “An edit is one splice, read again”.
 public final class CodeEditor: StructureEditor {
     /// The path given at creation: the file element's @path / @name.
     public let path: String?

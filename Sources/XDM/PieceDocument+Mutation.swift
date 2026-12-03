@@ -366,7 +366,7 @@ extension PieceDocument {
     }
 }
 
-// MARK: - Text merging at the seams (§4.9, XQUF §2.4.4)
+// MARK: - Text merging at the seams (mutation spec §4.9, XQUF §2.4.4)
 
 extension PieceDocument {
     /// Fold FROM's content onto INTO's — the earlier record wins. A

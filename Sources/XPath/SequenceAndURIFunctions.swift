@@ -9,7 +9,7 @@ import XDM
 extension FunctionLibrary {
 
     static let sequenceAndURIFunctions: [FunctionEntry] = [
-        // §14.1.4: a position below 1 inserts at the start, one past the
+        // F&O 3.1 §14.1.5: a position below 1 inserts at the start, one past the
         // end appends. Compared before the subtraction, which Int.min would
         // overflow (cl plan-0333: qt4 fn-insert-before-008 trapped).
         FunctionEntry(localName: "insert-before", minArity: 3, maxArity: 3) { args, _ in
@@ -22,17 +22,17 @@ extension FunctionLibrary {
             out.insert(contentsOf: args[2], at: index)
             return out
         },
-        // §14.1.11: the order is implementation-dependent, and this
+        // F&O 3.1 §14.1.9: the order is implementation-dependent, and this
         // implementation keeps it.
         FunctionEntry(localName: "unordered", minArity: 1, maxArity: 1) { args, _ in
             args[0]
         },
-        // §14.6.1: the value, unchanged; where the trace goes is the
+        // F&O 3.1 §3.2.1: the value, unchanged; where the trace goes is the
         // implementation's, and here it goes nowhere.
         FunctionEntry(localName: "trace", minArity: 1, maxArity: 2) { args, _ in
             args[0]
         },
-        // §5.4.10 (3.1): does any whitespace-separated token of the input
+        // F&O 3.1 §5.3.9: does any whitespace-separated token of the input
         // strings equal the token, under the collation? A token of only
         // whitespace matches nothing.
         FunctionEntry(localName: "contains-token", minArity: 2, maxArity: 3) { args, env in
@@ -49,26 +49,26 @@ extension FunctionLibrary {
             }
             return [.atomic(.boolean(false))]
         },
-        // §6.2: every character but the RFC 3986 unreserved set.
+        // F&O 3.1 §6.2: every character but the RFC 3986 unreserved set.
         FunctionEntry(localName: "encode-for-uri", minArity: 1, maxArity: 1) { args, _ in
             [.atomic(.string(percentEncode(stringOrEmpty(args[0])) { scalar in
                 scalar.isASCII && (CharacterSet.alphanumerics.contains(scalar) || "-_.~".unicodeScalars.contains(scalar))
             }))]
         },
-        // §6.3: the characters a URI cannot hold — controls, space,
+        // F&O 3.1 §6.3: the characters a URI cannot hold — controls, space,
         // < > " { } | \ ^ `, and everything above #x7E.
         FunctionEntry(localName: "iri-to-uri", minArity: 1, maxArity: 1) { args, _ in
             [.atomic(.string(percentEncode(stringOrEmpty(args[0])) { scalar in
                 scalar.value > 0x20 && scalar.value < 0x7F && !"<>\"{}|\\^`".unicodeScalars.contains(scalar)
             }))]
         },
-        // §6.4: everything outside printable ASCII (#x20 to #x7E).
+        // F&O 3.1 §6.4: everything outside printable ASCII (#x20 to #x7E).
         FunctionEntry(localName: "escape-html-uri", minArity: 1, maxArity: 1) { args, _ in
             [.atomic(.string(percentEncode(stringOrEmpty(args[0])) { scalar in
                 scalar.value >= 0x20 && scalar.value <= 0x7E
             }))]
         },
-        // §8.2.6: the seconds component, fraction included, with the
+        // F&O 3.1 §8.3.6: the seconds component, fraction included, with the
         // duration's sign; the empty sequence for the empty sequence.
         FunctionEntry(localName: "seconds-from-duration", minArity: 1, maxArity: 1) { args, _ in
             guard let atom = try args[0].singletonAtomic() else { return [] }

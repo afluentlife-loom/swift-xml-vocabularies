@@ -83,7 +83,7 @@ final class Drafts20261028Tests: XCTestCase {
         }
         XCTAssertEqual(try run40("char(65)"), ["A"])
         // 1.0 is no xs:string and no xs:integer, and is relabeled to the
-        // integer by the choice's second alternative (XPath 4.0 §3.4.2; the
+        // integer by the choice's second alternative (spec:xpath-40#id-item-coercion-rules “Item Coercion Rules”; the
         // conversion before the body since plan-0133, as CL: char(65.0) is A)
         XCTAssertEqual(try run40("char(65.0)"), ["A"])
     }

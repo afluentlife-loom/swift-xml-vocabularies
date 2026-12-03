@@ -198,7 +198,7 @@ extension Item {
             case .atomic(let a): return a.lexicalForm
             case .node(let n): return n.stringValue
             case .jnode(let j):
-                // F&O 4.0 §12.1.6 fn:string: "If $value is a JNode, the
+                // spec:fn-40#func-string “fn:string”: "If $value is a JNode, the
                 // function returns the result of string(jvalue($value))"
                 guard j.value.count <= 1 else {
                     throw XDMError(.XPTY0004, "fn:string: the jvalue of a JNode is more than one item")

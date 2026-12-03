@@ -165,8 +165,8 @@ final class QT3ConformanceTests: XCTestCase {
                     arguments.append(try decode(a))
                 }
             }
-            // F&O 4.0 §22.1 Constructor functions for XML Schema built-in
-            // atomic types: "xs:integer ( $value as xs:anyAtomicType? := . )"
+            // spec:fn-40#constructor-functions-for-xsd-types “Constructor functions for XML Schema built-in atomic types”:
+            // "xs:integer ( $value as xs:anyAtomicType? := . )"
             // and the like — the keyword `value', and no argument the
             // context value
             if language40, namespaceURI == Constructors.namespaceURI {

@@ -16,7 +16,7 @@ extension Functions40 {
         return m.get(.string(key))
     }
 
-    /// F&O 4.0 §2.5.19 fn:sort-key-record's fields as a sort key definition:
+    /// spec:fn-40#sort-key-record “Record fn:sort-key-record” fn:sort-key-record's fields as a sort key definition:
     /// `key' (default fn:data#1), `collation' (default the default
     /// collation), `order' ("ascending" or "descending"); a record that is
     /// not a map, or another order, fails the declared type, XPTY0004.
@@ -42,7 +42,7 @@ extension Functions40 {
         }
     }
 
-    /// fn:sort-with's comparators (F&O 4.0 §2.5.20): major to minor, the
+    /// fn:sort-with's comparators (spec:fn-40#func-sort-with “fn:sort-with”): major to minor, the
     /// first non-zero answer decides; each answers one xs:integer.
     static func sortWith(_ units: [XDMSequence], _ comparators: XDMSequence, _ who: String) throws -> [XDMSequence] {
         let cs = try comparators.map { try FunctionLibrary.requireFunction([$0], who) }
@@ -68,7 +68,7 @@ extension Functions40 {
         return sorted.map(\.element)
     }
 
-    /// fn:highest / fn:lowest (F&O 4.0 §2.5.10, §2.5.12): "the supplied
+    /// fn:highest / fn:lowest (spec:fn-40#func-highest “fn:highest”, spec:fn-40#func-lowest “fn:lowest”): "the supplied
     /// function for computing key values is wrapped in a function that
     /// converts any xs:untypedAtomic values in its result to xs:double";
     /// "The function returns those items $A from the input sequence that are
@@ -103,7 +103,7 @@ extension Functions40 {
         return out
     }
 
-    /// F&O 4.0 §2.2.2 fn:compare of two atomic items: -1, 0 or 1, or nil when
+    /// spec:fn-40#func-compare “fn:compare” of two atomic items: -1, 0 or 1, or nil when
     /// the two are not comparable (the caller's XPTY0004).
     static func compare40(_ a: AtomicValue, _ b: AtomicValue, _ collation: Collation, _ env: XPathEnvironment) throws -> Int? {
         func sign<T: Comparable>(_ x: T, _ y: T) -> Int { x < y ? -1 : x > y ? 1 : 0 }
@@ -185,7 +185,7 @@ extension Functions40 {
     }
 
     static let moreRows: [Row] = [
-        // §5.3.18 fn:hash: "$value … converted to a sequence of octets on the
+        // spec:fn-40#func-hash “fn:hash”: "$value … converted to a sequence of octets on the
         // basis of UTF-8 encoding" or a binary's octets; "The effective value
         // of $algorithm is the value of the expression
         // fn:upper-case(fn:normalize-space($algorithm))", MD5 by default;
@@ -215,7 +215,7 @@ extension Functions40 {
             }
             return [.atomic(.derived(.string(XSDBinary.hexCanonical(digest)), type: "hexBinary"))]
         },
-        // §5.2.9 fn:collation: "http://www.w3.org/2013/collation/UCA followed
+        // spec:fn-40#func-collation “fn:collation”: "http://www.w3.org/2013/collation/UCA followed
         // by an optional query part … one keyword-value pair for each entry …
         // except where the value is of type xs:boolean, in which case true
         // and false are translated to yes and no"
@@ -237,12 +237,12 @@ extension Functions40 {
             let uca = "http://www.w3.org/2013/collation/UCA"
             return [.atomic(.string(parameters.isEmpty ? uca : uca + "?" + parameters.joined(separator: ";")))]
         },
-        // §5.2.10 fn:collation-available: "true if and only if the
+        // spec:fn-40#func-collation-available “fn:collation-available”: "true if and only if the
         // implementation recognizes the candidate collation URI"
         fn("collation-available", 1) { args, env in
             boolean((try? Collation.resolve(string(args[0]), base: env.staticBaseURI)) != nil)
         },
-        // §2.2.2 fn:compare, "expanded in scope to handle comparison of values
+        // spec:fn-40#func-compare “fn:compare”, "expanded in scope to handle comparison of values
         // other than strings"
         fn("compare", 2...3) { args, env in
             let a = try args[0].atomized(), b = try args[1].atomized()
@@ -253,19 +253,19 @@ extension Functions40 {
             }
             return [integerItem(c)]
         },
-        // §2.5.18 fn:sort-by: "$input … sorted … by the supplied sort key
+        // spec:fn-40#func-sort-by “fn:sort-by”: "$input … sorted … by the supplied sort key
         // definitions", major to minor
         fn("sort-by", 2) { args, env in
             try FunctionLibrary.sortUnits(args[0].map { [$0] }, keys: sortKeys(args[1], env, "fn:sort-by"),
                                           implicitTimezone: env.implicitTimezone, who: "fn:sort-by").flatMap { $0 }
         },
-        // §2.5.20 fn:sort-with
+        // spec:fn-40#func-sort-with “fn:sort-with”
         fn("sort-with", 2) { args, _ in
             try sortWith(args[0].map { [$0] }, args[1], "fn:sort-with").flatMap { $0 }
         },
         fn("highest", 1...3) { args, env in try extremes(args, env, highest: true, "fn:highest") },
         fn("lowest", 1...3) { args, env in try extremes(args, env, highest: false, "fn:lowest") },
-        // §4.7.2 fn:parse-integer: whitespace and underscores stripped, an
+        // spec:fn-40#func-parse-integer “fn:parse-integer”: whitespace and underscores stripped, an
         // optional sign and digits of the radix; "err:FORG0011 … radix … not in
         // the range 2 to 36"; "err:FORG0012 … not … an integer in that radix"
         fn("parse-integer", 1...2) { args, _ in
@@ -289,7 +289,7 @@ extension Functions40 {
             }
             return [.atomic(.number(.integer(n)))]
         },
-        // §5.4.? fn:pad-string: "padding" (default " ", zero-length
+        // spec:fn-40#func-pad-string “fn:pad-string”: "padding" (default " ", zero-length
         // FORG0001) and "side" (end, start or both, the odd character at the
         // end); never truncates
         fn("pad-string", 2...3) { args, _ in
@@ -315,7 +315,7 @@ extension Functions40 {
             default: return [.atomic(.string(s + run(n)))]
             }
         },
-        // §5.3.10 fn:index-of-substring: "the positions of the first
+        // spec:fn-40#func-index-of-substring “fn:index-of-substring”: "the positions of the first
         // characters of all occurrences of $substring in $value"; a
         // zero-length $substring "occurs at every position from one to
         // string-length($value) + 1"
@@ -328,7 +328,7 @@ extension Functions40 {
             }
             return out
         },
-        // §5.3.13 fn:trim-space: "The whitespace characters are U+0020,
+        // spec:fn-40#func-trim-space “fn:trim-space”: "The whitespace characters are U+0020,
         // U+0009, U+000D, and U+000A"; side start, end or both
         fn("trim-space", 0...2) { args, env in
             let value: XDMSequence
@@ -351,7 +351,7 @@ extension Functions40 {
             v.append(contentsOf: scalars)
             return [.atomic(.string(String(v)))]
         },
-        // §5.5.? fn:substring-before-last / fn:substring-after-last: the part
+        // spec:fn-40#func-substring-before-last “fn:substring-before-last” / fn:substring-after-last: the part
         // before (after) the LAST occurrence (codepoint collation here)
         fn("substring-before-last", 2...3) { args, _ in
             let s = string(args[0]), sub = string(args[1])
@@ -365,13 +365,13 @@ extension Functions40 {
             guard let r = s.range(of: sub, options: [.backwards, .literal]) else { return [.atomic(.string(""))] }
             return [.atomic(.string(String(s[r.upperBound...])))]
         },
-        // §10.2.4 fn:expanded-QName: "Q{uri}local"
+        // spec:fn-40#func-expanded-QName “fn:expanded-QName”: "Q{uri}local"
         fn("expanded-QName", 1) { args, _ in
             guard let atom = try args[0].singletonAtomic() else { return [] }
             guard case .qName(let q) = atom.primitive else { throw XDMError(.XPTY0004, "fn:expanded-QName: $value is xs:QName?") }
             return [.atomic(.string("Q{\(q.namespaceURI)}\(q.localName)"))]
         },
-        // §10.1.2 fn:parse-QName: an NCName in no namespace; prefix:local by
+        // spec:fn-40#func-parse-QName “fn:parse-QName”: an NCName in no namespace; prefix:local by
         // the static context; Q{uri}local and Q{uri}prefix:local;
         // "err:FOCA0002" otherwise, "err:FONS0004" for an unbound prefix
         fn("parse-QName", 1) { args, env in
@@ -399,14 +399,14 @@ extension Functions40 {
             }
             return [.atomic(.qName(QName(namespaceURI: uri, localName: parts.local, prefix: prefix)))]
         },
-        // §2.2.1 fn:atomic-equal: "under the rules used for comparing keys in
+        // spec:fn-40#func-atomic-equal “fn:atomic-equal”: "under the rules used for comparing keys in
         // a map"
         fn("atomic-equal", 2) { args, _ in
             let a = try args[0].atomized(), b = try args[1].atomized()
             guard a.count == 1, b.count == 1 else { throw XDMError(.XPTY0004, "fn:atomic-equal: two atomic items are required") }
             return boolean(MapKey(a[0]) == MapKey(b[0]))
         },
-        // §8.4.1 fn:seconds: "an xs:dayTimeDuration value whose length in
+        // spec:fn-40#func-seconds “fn:seconds”: "an xs:dayTimeDuration value whose length in
         // seconds is equal to $value"
         fn("seconds", 1) { args, _ in
             guard let n = try FunctionLibrary.optionalNumber(args[0]) else { return [] }
@@ -418,7 +418,7 @@ extension Functions40 {
             }
             return [.atomic(.duration(XSDDuration(kind: .dayTimeDuration, seconds: seconds)))]
         },
-        // §9.4.3 fn:unix-dateTime: "xs:dateTime('1970-01-01T00:00:00Z') +
+        // spec:fn-40#func-unix-dateTime “fn:unix-dateTime”: "xs:dateTime('1970-01-01T00:00:00Z') +
         // ($value otherwise 0) * seconds(0.001)"; $value as xs:integer? since
         // the draft of 28 October 2026, "allowing instants before 1970" (cl
         // plan-0080; xs:nonNegativeInteger? before, so a negative was XPTY0004)
@@ -427,7 +427,7 @@ extension Functions40 {
             let epoch = XSDDateTime(year: 1970, month: 1, day: 1, hour: 0, minute: 0, second: 0, timezone: 0)
             return [.atomic(.dateTime(try DateTimeArithmetic.addingSeconds(Decimal(ms ?? 0) / 1000, to: epoch)))]
         },
-        // §2.5.22 fn:transitive-closure: "the set of GNodes that are reachable
+        // spec:fn-40#func-transitive-closure “fn:transitive-closure”: "the set of GNodes that are reachable
         // from $node by applying the $step function one or more times", in
         // document order with no duplicates
         fn("transitive-closure", 2) { args, _ in
@@ -481,10 +481,10 @@ extension Functions40 {
     }
 }
 
-// MARK: - fn:min and fn:max (F&O 4.0 §2.4.5, §2.4.6)
+// MARK: - fn:min and fn:max (spec:fn-40#func-max “fn:max”, spec:fn-40#func-min “fn:min”)
 
 extension Functions40 {
-    /// F&O 4.0 §2.4.5 fn:max (WANT 1) and §2.4.6 fn:min (WANT -1), as the CL
+    /// spec:fn-40#func-max “fn:max” (WANT 1) and spec:fn-40#func-min “fn:min” (WANT -1), as the CL
     /// engine's %MIN-MAX-40 (plan-0053 S5): "Any item in $values that is an
     /// instance of xs:untypedAtomic is first cast to xs:double"; "If the
     /// converted sequence contains the value NaN, the value NaN is
@@ -520,7 +520,7 @@ extension Functions40 {
     ].flatMap { $0 }
 }
 
-// MARK: - fn:unparsed-text's $options (F&O 4.0 §17.1.5-7)
+// MARK: - fn:unparsed-text's $options (spec:fn-40#func-unparsed-text “fn:unparsed-text”-7)
 
 extension Functions40 {
     /// The $options of fn:unparsed-text, -lines or -available as (encoding,
@@ -579,7 +579,7 @@ extension Functions40 {
             guard let text = try FunctionLibrary.unparsedText([args[0], encoding], env) else { return [] }
             return [.atomic(.string(normalize ? newlinesNormalized(text) : text))]
         },
-        // §17.1.6: "two options, encoding and fallback"; the lines of
+        // spec:fn-40#func-unparsed-text-lines “fn:unparsed-text-lines”: "two options, encoding and fallback"; the lines of
         // unparsed-text($source, map:put($options, 'normalize-newlines',
         // true())) split at NL, a final empty line dropped
         fn("unparsed-text-lines", 2) { args, env in
@@ -589,7 +589,7 @@ extension Functions40 {
             if lines.last == "" { lines.removeLast() }
             return lines.map { .atomic(.string($0)) }
         },
-        // §17.1.7: false when the call "would fail with a non-recoverable
+        // spec:fn-40#func-unparsed-text-available “fn:unparsed-text-available”: false when the call "would fail with a non-recoverable
         // dynamic error" — a type error in $options is raised first
         fn("unparsed-text-available", 2) { args, env in
             let (encoding, _) = try unparsedTextOptions(args[1], ["encoding", "normalize-newlines", "fallback"],

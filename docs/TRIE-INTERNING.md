@@ -147,7 +147,7 @@ public final class FunctionSpace: Sendable {
 
     /// A Swift function in the host's own namespace — an extension
     /// function. The signature is optional but, when given, drives
-    /// the §18 function-conversion rules on arguments and result
+    /// the function-conversion rules on arguments and result
     /// and makes `my:f#2 instance of function(xs:string, xs:integer)
     /// as xs:double` answer correctly.
     public func register(namespace: String, local: String,
@@ -357,13 +357,13 @@ new column without touching an id or the IR.
 - the tier-2 **trampoline costs more than the linear scan it replaces**
   until a stylesheet declares hundreds of functions (+8.4 % at one
   declaration, −2.9 % at four hundred);
-- making an unimplemented row a static error — spec §3.2's decision 5 —
+- making an unimplemented row a static error — docs/function-space-spec.md §3.2's decision 5 —
   cost **142 W3C survey cases** and had to be reversed: a function the
   language defines and this processor has not got to yet is a processor
   gap, not a static error in the stylesheet.
 
 **Step 3, the trie, is NOT indicated.** Its brief was to be written
-"only if the numbers say the parse side now matters" (brief §7.5).
+"only if the numbers say the parse side now matters" (the brief's 7.5).
 Parsing already spends ~4.4 µs per call site; resolution added ~2.5 %
 to that, inside the spread. The parse side does not matter, and the
 trie's remaining argument is diagnostics — "did you mean

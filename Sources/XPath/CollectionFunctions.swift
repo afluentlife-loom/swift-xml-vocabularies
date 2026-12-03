@@ -1,7 +1,7 @@
 import Foundation
 import XDM
 
-/// fn:collection and fn:uri-collection (F&O 3.1 §14.6.6–7), over the
+/// fn:collection and fn:uri-collection (F&O 3.1 §14.6.3-4), over the
 /// collections the host makes available (`XPathEnvironment.collections`).
 /// Declared and not implemented until plan-0019 S3 (41 QT3 cases).
 extension FunctionLibrary {

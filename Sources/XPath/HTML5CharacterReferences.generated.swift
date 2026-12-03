@@ -50,7 +50,7 @@
 // their twins; the identifier list copied as a Lisp list.
 
 /// HTML's named character references (the name without `&' and `;') and
-/// the codepoints each names: what fn:char reads a string by (F&O 4.0 §5.3.1).
+/// the codepoints each names: what fn:char reads a string by (spec:fn-40#func-char “fn:char”).
 enum HTML5CharacterReferences {
     /// 2125 names.
     static let table: [String: [UInt32]] = [

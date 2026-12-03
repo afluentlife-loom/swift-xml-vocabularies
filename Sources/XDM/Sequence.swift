@@ -13,11 +13,11 @@ public enum Item {
     case map(XDMMap)
     case array(XDMArray)
     /// A function proper. Maps and arrays above are function items
-    /// too — §2.5.5.3 says so, and `function(*)` matches all three —
+    /// too — XPath 3.1 §2.5.5.7 says so, and `function(*)` matches all three —
     /// but they have value semantics and their own accessors, so they
     /// stay distinct cases rather than being folded in here.
     case function(XDMFunction)
-    /// A JNode (XDM 4.0 §8.5): a GNode that is not an XNode, the value of
+    /// A JNode (spec:xdm-40#id-JNodes “JNodes”): a GNode that is not an XNode, the value of
     /// a map entry or array member in its tree of maps and arrays. Design
     /// (B) of plan-0053: its own case, admitted only by the doors XPath
     /// 4.0 widens to "GNode", under the 4.0 language; no XPath 3.1, XQuery
@@ -59,7 +59,7 @@ public enum EvaluationLimits {
 }
 
 extension Array where Element == Item {
-    /// Effective boolean value (F&O §7.3.1, XPath §2.4.3).
+    /// Effective boolean value (F&O §7.3.1, XPath 3.1 §2.4.3).
     ///
     /// Total: every sequence either has an EBV or raises FORG0006.
     ///
@@ -81,7 +81,7 @@ extension Array where Element == Item {
         if case .node = first {
             return true
         }
-        // F&O 4.0 §7.3.1 fn:boolean: "If $input is a sequence whose first
+        // spec:fn-40#func-boolean “fn:boolean”: "If $input is a sequence whose first
         // item is a GNode, fn:boolean returns true" — a JNode too (a door
         // XPath 4.0 widens to GNode; only a 4.0 evaluation holds a JNode)
         if case .jnode = first {
@@ -94,7 +94,7 @@ extension Array where Element == Item {
                 "effective boolean value is undefined for a sequence of \(count) atomic items")
         }
 
-        // §7.3.1 lists the item types that HAVE an effective boolean
+        // F&O 3.1 §7.3.1 lists the item types that HAVE an effective boolean
         // value, and function items — maps and arrays included — are
         // not among them. `else { return true }` treated them as
         // "present, therefore true", so `boolean([true()])` answered
@@ -116,7 +116,7 @@ extension Array where Element == Item {
                 .FORG0006,
                 "effective boolean value is undefined for xs:QName")
         case .derived(_, let type) where ["hexBinary", "base64Binary"].contains(type):
-            // §7.3.1 again: the binary types are not in the list, so
+            // F&O 3.1 §7.3.1 again: the binary types are not in the list, so
             // they have no EBV even though they are carried as derived
             // strings. Delegating to the base would have answered
             // "non-empty, therefore true".
@@ -129,7 +129,7 @@ extension Array where Element == Item {
             // base terminates because each step strips one level.
             return try [Item.atomic(base)].effectiveBooleanValue()
         case .dateTime, .date, .time, .gregorian, .duration:
-            // §7.3.1 lists exactly which types have an EBV, and the
+            // F&O 3.1 §7.3.1 lists exactly which types have an EBV, and the
             // date/time family is not among them. Falling back to
             // "non-empty means true" would make `if ($someDate)` quietly
             // succeed where the spec requires an error.

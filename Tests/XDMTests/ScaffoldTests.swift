@@ -88,7 +88,7 @@ final class ScaffoldTests: XCTestCase {
         let document = try load("<a v=\"one\ntwo&#10;three\"/>")
         let root = document.root
         // Literal newline becomes a space; a CHARACTER REFERENCE to
-        // newline survives — that is the §3.3.3 distinction.
+        // newline survives — that is the XML 1.0 §3.3.3 distinction.
         XCTAssertEqual(root.children[0].attributes[0].stringValue, "one two\nthree")
     }
 

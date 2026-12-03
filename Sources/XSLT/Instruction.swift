@@ -398,7 +398,7 @@ public indirect enum Instruction {
         public var defaultCollation: String? = nil
     }
 
-    /// `xsl:analyze-string` — §14.5. The matching and non-matching
+    /// `xsl:analyze-string` — XSLT 3.0 §17.1. The matching and non-matching
     /// bodies are both optional; a missing one contributes nothing,
     /// which is how the instruction is used to DROP the parts you did
     /// not want.
@@ -406,7 +406,7 @@ public indirect enum Instruction {
                        flags: AttributeValueTemplate?,
                        matching: [Instruction], nonMatching: [Instruction])
 
-    /// `xsl:try` — §6.4. Run BODY; on a dynamic error, the first
+    /// `xsl:try` — XSLT 3.0 §8.3. Run BODY; on a dynamic error, the first
     /// CATCH whose error list matches the raised code replaces it.
     ///
     /// ROLLBACKOUTPUT (default yes, §8.3): the body's result is built
@@ -525,7 +525,7 @@ public indirect enum Instruction {
                         useAccumulators: Stylesheet.ModePolicy.UseAccumulators,
                         body: [Instruction])
 
-    /// `xsl:iterate` — §14.1. A loop whose parameters CARRY between
+    /// `xsl:iterate` — XSLT 3.0 §7.2. A loop whose parameters CARRY between
     /// items, which is what makes a running total expressible without
     /// recursion.
     case iterate(select: XPathIR, parameters: [Parameter],
@@ -563,7 +563,7 @@ public indirect enum Instruction {
     case computedAttribute(name: AttributeValueTemplate, namespace: AttributeValueTemplate?,
                            inScope: [String: String], select: XPathIR?,
                            body: [Instruction], separator: AttributeValueTemplate?)
-    /// `xsl:comment` (XSLT 3.0 §11.7): SELECT or BODY (XTSE0940), as simple
+    /// `xsl:comment` (XSLT 3.0 §11.8): SELECT or BODY (XTSE0940), as simple
     /// content.
     case comment(select: XPathIR?, body: [Instruction])
 

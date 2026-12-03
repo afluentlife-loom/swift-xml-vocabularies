@@ -197,7 +197,7 @@ is in the stylesheet; the constant factor is ours.
 
 **Correctness first.** On the first workload the trees were identical
 (88,645 nodes, 301,773 characters of text on both sides) and, after
-fixing namespace copying (§11.9.2) and stopping `xmlns:xml` from being
+fixing namespace copying (XSLT 3.0 §11.9.2) and stopping `xmlns:xml` from being
 declared, the serialisations three bytes apart. What remains is
 attribute ORDER, which `XMLParser` discards before this package sees
 it.

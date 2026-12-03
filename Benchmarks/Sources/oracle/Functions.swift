@@ -220,7 +220,7 @@ func runFunctions() throws {
     // the by-name closure the transformer uses for `xsl:function` — which
     // is exactly what the spec predicts against ("within spread vs
     // today's functionLookup closure path"). After: `Builder.register`,
-    // once without a signature and once with, because §18 coercion is
+    // once without a signature and once with, because the function conversion rules is
     // expected to be SLOWER and that is a feature, not a regression.
     print("\n  5. a host function, \(scale) calls (spec §6.10: raw within spread; "
           + "signature slower, by design)\n")
@@ -311,7 +311,7 @@ private func measureHostFunction(runs: Int, scale: Int) throws {
     var typedEnvironment = XPathEnvironment()
     typedEnvironment.functions = typed
     let typedIR = try XPathParser.parse(expression, namespaces: namespaces, functions: typed)
-    try measure("host function, registered, WITH signature (§18 coercion)",
+    try measure("host function, registered, WITH signature (coerced)",
                 runs: runs, iterations: 1) {
         _ = try XPathEvaluator.eval(typedIR, typedEnvironment)
     }

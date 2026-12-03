@@ -3,7 +3,7 @@ import XDM
 @testable import XPath
 
 /// plan-0019 S3: the built-in union types xs:numeric and xs:error (XPath
-/// 3.1 §2.5.4.2), which this engine refused as unknown types (XPST0051)
+/// 3.1 §2.5.1), which this engine refused as unknown types (XPST0051)
 /// and whose constructors it lacked (51 QT3 cases).
 final class UnionTypeTests: XCTestCase {
 

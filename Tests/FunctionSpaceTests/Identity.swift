@@ -4,7 +4,7 @@
 import XCTest
 import XDM
 
-/// LAW L8 — what a function item says about itself (spec §4.6, §6.7).
+/// LAW L8 — what a function item says about itself (docs/function-space-spec.md §4.6, §6.7).
 ///
 /// Ids are an implementation's bookkeeping and the language may not
 /// see them: `is` and `deep-equal` behave exactly as before, and
@@ -55,7 +55,7 @@ final class IdentityTests: XCTestCase {
     }
 
     /// A variadic id keeps the name of its family and the arity of the
-    /// reference (spec §6.1) — the id is `concat`'s, the item is #3.
+    /// reference (docs/function-space-spec.md §6.1) — the id is `concat`'s, the item is #3.
     func testAVariadicReferenceReportsItsOwnArityAndItsFamilysName() throws {
         try pendingUntilD()
         XCTAssertEqual(try value("local-name-from-QName(function-name(concat#3))"),
@@ -114,7 +114,7 @@ final class IdentityTests: XCTestCase {
     }
 
     /// With `as` on the declaration and on the parameter, the typed
-    /// test answers from what was DECLARED (spec §6.4, §6.5).
+    /// test answers from what was DECLARED (docs/function-space-spec.md §6.4, §6.5).
     func testADeclaredStylesheetFunctionMatchesItsDeclaredType() throws {
         try pendingUntilD()
         XCTAssertEqual(try run("""
@@ -138,7 +138,7 @@ final class IdentityTests: XCTestCase {
 
     /// A built-in the CL side declares NO signature for answers by
     /// arity alone — the sparse column behaving as the property list
-    /// says it should, rather than inventing a type (spec §7.7).
+    /// says it should, rather than inventing a type.
     ///
     /// Behind the flag because there is no way to ASK the question
     /// with surviving API: today's `FunctionLibrary.implementedNames`

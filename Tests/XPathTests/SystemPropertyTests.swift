@@ -3,7 +3,7 @@ import XCTest
 @testable import XPath
 @testable import XDM
 
-/// `fn:system-property` — §18.1, and the capability question behind it.
+/// `fn:system-property` — XSLT 3.0 §20.4.4, and the capability question behind it.
 ///
 /// The table this reads is deliberately NOT generated from the CL
 /// engine: the two processors differ (schema-awareness and dynamic

@@ -48,7 +48,7 @@ final class SequenceAndURIFunctionTests: XCTestCase {
     }
 }
 
-/// fn:deep-equal's relation on atomic values (F&O 3.1 §15.3.1).
+/// fn:deep-equal's relation on atomic values (F&O 3.1 §14.2.3).
 final class DeepEqualAtomicTests: XCTestCase {
     private func string(_ source: String) throws -> String {
         try XPathEvaluator.eval(try XPathParser.parse(source), XPathEnvironment())
@@ -70,7 +70,7 @@ final class DeepEqualAtomicTests: XCTestCase {
     }
 }
 
-/// op:gYear-equal and its siblings (F&O 3.1 §9.4.13–17).
+/// op:gYear-equal and its siblings (F&O 3.1 §9.4.10-14).
 final class GregorianEqualityTests: XCTestCase {
     private func string(_ source: String) throws -> String {
         try XPathEvaluator.eval(try XPathParser.parse(source), XPathEnvironment())

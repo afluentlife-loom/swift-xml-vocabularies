@@ -7,7 +7,7 @@ import XQuery
 /// choice whose text holds a function type at the 4.0 call door
 /// (%FN-40-CHECKABLE-TYPE since cl plan-0107 S2), so fn:replace's
 /// $replacement and the compiled-regex record's replace field are one
-/// coercion: F&O 4.0 §6.3.9 defines R?replace($s, $r) as "the same as the
+/// coercion: spec:fn-40#compiled-regex-record “Record fn:compiled-regex-record” defines R?replace($s, $r) as "the same as the
 /// result of fn:replace($s, R?pattern, $r, R?flags)". The cells are cl
 /// plan-0107/s2-cells-after.tsv's, expression for expression.
 final class CallbackDoorTests: XCTestCase {

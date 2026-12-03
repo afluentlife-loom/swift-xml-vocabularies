@@ -22,6 +22,8 @@ public enum NodeKind: Sendable, Hashable {
 /// *identity*, not value equality — `is`, `<<` and `>>` compare nodes
 /// by which node they are. Constraining to a class binds that to
 /// reference identity, so the model's rule is the language's rule.
+///
+/// The technique: spec:doc-swift-document-tree#one-navigator (implements) “One evaluator over every kind of tree”.
 public protocol XDMNode: AnyObject {
     var nodeKind: NodeKind { get }
 
@@ -75,7 +77,7 @@ public protocol XDMNode: AnyObject {
 
     /// False when this element's CHILDREN do not inherit its namespaces:
     /// XSLT 3.0 `inherit-namespaces="no"` on xsl:copy, xsl:element or a
-    /// literal result element (§11.9.1, §11.2, §11.1.2: "the new element
+    /// literal result element (XSLT 3.0 §11.9.1, XSLT 3.0 §11.2, XSLT 3.0 §11.1.2: "the new element
     /// ... is not inherited by its children"). Every backend's
     /// `inScopeNamespaces` stops its upward walk at such a parent.
     ///
@@ -123,7 +125,7 @@ extension XDMNode {
 /// What a COPY of an element declares — XSLT 3.0 §11.9.1 (xsl:copy) and
 /// §11.9.2 (xsl:copy-of), copy-namespaces="yes": "the namespace nodes of
 /// the [copied] element are copied", so the copy has the original's
-/// in-scope namespaces, used or not; fn:copy-of (§18.3.4) the same.
+/// in-scope namespaces, used or not; fn:copy-of (XSLT 3.0 §18.3) the same.
 ///
 /// The one place that rule is decided. Every copy — the tree deep copy,
 /// xsl:copy, the shallow-copy mode rule, the piece builder's copy and its

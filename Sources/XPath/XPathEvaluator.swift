@@ -64,7 +64,7 @@ public enum XPathEvaluator {
             // XPath 4.0: a context value that is not one item (a pipeline's)
             if env.contextItem == nil, let value = env.contextValue { return value }
             guard let item = env.contextItem else {
-                // §2.1.2: absent context item is an error, not empty.
+                // XPath 3.1 §2.1.2: absent context item is an error, not empty.
                 throw XDMError(.XPDY0002, "context item is absent")
             }
             return [item]
@@ -89,7 +89,7 @@ public enum XPathEvaluator {
             scoped.staticBaseURI = uri
             return try eval(inner, scoped)
 
-        // MARK: Arithmetic (§3.4)
+        // MARK: Arithmetic (XPath 3.1 §3.5)
 
         case .add(let a, let b):        return try arithmetic(.add, a, b, env)
         case .subtract(let a, let b):   return try arithmetic(.subtract, a, b, env)
@@ -112,7 +112,7 @@ public enum XPathEvaluator {
             guard let atom = try eval(a, env).singletonAtomic() else { return [] }
             return [.atomic(.number(try atom.asNumberForArithmetic()))]
 
-        // MARK: Value comparisons (§3.5.1)
+        // MARK: Value comparisons (XPath 3.1 §3.7.1)
 
         case .valueEqual(let a, let b):          return try valueCompare(.eq, a, b, env)
         case .valueNotEqual(let a, let b):       return try valueCompare(.ne, a, b, env)
@@ -121,7 +121,7 @@ public enum XPathEvaluator {
         case .valueGreaterThan(let a, let b):    return try valueCompare(.gt, a, b, env)
         case .valueGreaterOrEqual(let a, let b): return try valueCompare(.ge, a, b, env)
 
-        // MARK: General comparisons (§3.5.2)
+        // MARK: General comparisons (XPath 3.1 §3.7.2)
 
         case .generalEqual(let a, let b):          return try generalCompare(.eq, a, b, env)
         case .generalNotEqual(let a, let b):       return try generalCompare(.ne, a, b, env)
@@ -130,7 +130,7 @@ public enum XPathEvaluator {
         case .generalGreaterThan(let a, let b):    return try generalCompare(.gt, a, b, env)
         case .generalGreaterOrEqual(let a, let b): return try generalCompare(.ge, a, b, env)
 
-        // MARK: Logical (§3.6) — short-circuit on EBV
+        // MARK: Logical (XPath 3.1 §3.8) — short-circuit on EBV
 
         case .and(let a, let b):
             if try !eval(a, env).effectiveBooleanValue() { return [.atomic(.boolean(false))] }
@@ -139,14 +139,14 @@ public enum XPathEvaluator {
             if try eval(a, env).effectiveBooleanValue() { return [.atomic(.boolean(true))] }
             return [.atomic(.boolean(try eval(b, env).effectiveBooleanValue()))]
 
-        // MARK: Conditional (§3.8)
+        // MARK: Conditional (XPath 3.1 §3.12)
 
         case .if(let condition, let thenIR, let elseIR):
             return try eval(condition, env).effectiveBooleanValue()
                 ? eval(thenIR, env)
                 : eval(elseIR, env)
 
-        // MARK: Range (§3.3.1)
+        // MARK: Range (XPath 3.1 §3.4.1)
 
         case .range(let lowIR, let highIR):
             guard let lowAtom = try eval(lowIR, env).singletonAtomic(),
@@ -220,7 +220,7 @@ public enum XPathEvaluator {
         // MARK: Functions and the operators defined in terms of them
 
         case .functionCall(let id, let argumentIRs):
-            // §3.1.6: an argument list containing `?` is not a call.
+            // XPath 3.1 §3.1.5.1: an argument list containing `?` is not a call.
             // It is a partial application — the supplied arguments are
             // bound now, the placeholders become the parameters of a
             // function item of the remaining arity, and the item keeps
@@ -244,7 +244,7 @@ public enum XPathEvaluator {
             throw XDMError(.XPST0003,
                            "`?` is only an argument placeholder inside a call")
 
-        // MARK: Maps and arrays (§3.11)
+        // MARK: Maps and arrays (XPath 3.1 §3.11)
 
         case .mapConstructor(let entries):
             return try makeMap(try entries.map { (key: try eval($0.key, env), value: try eval($0.value, env)) })
@@ -259,7 +259,7 @@ public enum XPathEvaluator {
             return [.array(XDMArray(try eval(body, env).map { [$0] }))]
 
         case .lookup(let target, let key):
-            // XPath 4.0 §4.15.3.1 Postfix Lookup Expressions: "If $V is a
+            // spec:xpath-40#id-postfix-lookup “Postfix Lookup Expressions”: "If $V is a
             // JNode then the result (by recursive application of these
             // rules) is the value of for $v in jvalue($V) return $v?KS"
             // (plan-0053; only a 4.0 evaluation holds a JNode)
@@ -271,7 +271,7 @@ public enum XPathEvaluator {
 
         case .namedFunctionRef(let id, let arity):
             // No check here: the reference was resolved at parse, and
-            // §3.1.6's "an unresolvable reference is a static error" is
+            // XPath 3.1 §3.1.6's "an unresolvable reference is a static error" is
             // therefore satisfied before evaluation begins rather than
             // by raising at the reference.
             return [.function(FunctionLibrary.functionItem(id, arity: arity, env))]
@@ -279,15 +279,15 @@ public enum XPathEvaluator {
         case .dynamicCall(let target, let arguments):
             // Same syntax, three item kinds: only the value decides
             // which is meant (dynamicCall).
-            // XPath 4.0 §4.6.3.1: "the coercion rules are applied to the
+            // spec:xpath-40#id-eval-dynamic-function-call “Evaluating Dynamic Function Calls”: "the coercion rules are applied to the
             // result with a required type of function(*)*" — a JNode, which
-            // matches no function type, is its jvalue (§3.4.2; plan-0053)
+            // matches no function type, is its jvalue (spec:xpath-40#id-item-coercion-rules “Item Coercion Rules”; plan-0053)
             let subject = JNodeCoercion.splice(try eval(target, env)) { _ in false }
             let values = try arguments.map { ir -> XDMSequence? in
                 if case .argumentPlaceholder = ir { return nil }
                 return try eval(ir, env)
             }
-            // XPath 4.0 §4.6.3.1 (plan-0051): "The result of the dynamic
+            // spec:xpath-40#id-eval-dynamic-function-call “Evaluating Dynamic Function Calls” (plan-0051): "The result of the dynamic
             // function call is the sequence concatenation of the results of
             // applying each function item individually, retaining order" —
             // a 4.0 run only; 3.1 wants one function item
@@ -345,13 +345,13 @@ public enum XPathEvaluator {
             }
 
         case .stringConcat(let a, let b):
-            // §3.4.1: `A || B` is fn:concat(A, B), and concat treats
+            // XPath 3.1 §3.6: `A || B` is fn:concat(A, B), and concat treats
             // the empty sequence as the empty string rather than
             // propagating it — the one place empty does NOT win.
             return [.atomic(.string(try concatOperand(eval(a, env)) + concatOperand(eval(b, env))))]
 
         case .simpleMap(let a, let b):
-            // §3.14: evaluate B once per item of A, with that item as
+            // XPath 3.1 §3.15: evaluate B once per item of A, with that item as
             // the focus, and concatenate. Position and size come from
             // A, which is what makes `(1,2,3) ! position()` work.
             let source = try eval(a, env)
@@ -366,7 +366,7 @@ public enum XPathEvaluator {
             return out
 
         case .pipeline(let a, let b):
-            // XPath 4.0 §4.20: "Expression E1 is evaluated to a sequence S.
+            // spec:xpath-40#id-pipeline-operator “Pipeline operator”: "Expression E1 is evaluated to a sequence S.
             // S then serves in turn to provide an inner fixed focus (with the
             // context value set to S) for an evaluation of E2"; "Unlike the
             // … Simple map operator (!), the result of E1 is bound just once
@@ -530,7 +530,7 @@ public enum XPathEvaluator {
             return try arithmetic(op, .number(.double(left)), .number(.double(right)),
                                   implicitTimezone: env.implicitTimezone)
         }
-        // §3.4: an empty atomized operand makes the RESULT empty.
+        // XPath 3.1 §3.5: an empty atomized operand makes the RESULT empty.
         // Not zero, not an error — the engine reached this same rule
         // at gap 33, driven by the empty column of its law table.
         guard let left = try eval(a, env).singletonAtomic(),
@@ -566,14 +566,14 @@ public enum XPathEvaluator {
         }
     }
 
-    /// The date/time arithmetic table (F&O §10.7). Combinations not
+    /// The date/time arithmetic table (F&O 3.1 §9.7). Combinations not
     /// listed are XPTY0004 rather than a guess — `date + date` and
     /// `dateTime * 2` genuinely have no meaning.
     static func temporalArithmetic(_ op: ArithOp,
                                    _ a: AtomicValue,
                                    _ b: AtomicValue,
                                    implicitTimezone: TimezoneOffset) throws -> AtomicValue {
-        // F&O 3.1 §10.4–10.8: the operators are defined on the two
+        // F&O 3.1 §9.4-9.7: the operators are defined on the two
         // subtypes; an xs:duration that is neither is XPTY0004 (QT3
         // cbcl-plus-002 and its kin; plan-0038 S2)
         for case .duration(let d) in [a, b] where d.kind == .duration {
@@ -807,7 +807,7 @@ public enum XPathEvaluator {
                                collation: Collation = .codepoint,
                                namespaces: [String: String] = [:],
                                allTypesOrdered: Bool = false) throws -> XDMSequence {
-        // §3.7.2 lets a pair that compares TRUE mask an error raised by
+        // XPath 3.1 §3.7.2 lets a pair that compares TRUE mask an error raised by
         // some other pair — an existential is satisfied by one witness,
         // and the spec makes the order implementation-dependent. It
         // does NOT let the error disappear when there is no witness.
@@ -840,7 +840,7 @@ public enum XPathEvaluator {
 
     /// Internal rather than private since 2026-09-11: fn:sort and
     /// array:sort are defined by `lt` on their keys (F&O 3.1 §16.2.6,
-    /// §17.3.17) and must refuse the same incomparable pairs the
+    /// F&O 3.1 §17.3.17) and must refuse the same incomparable pairs the
     /// operator refuses, so they ask this door rather than keep a
     /// second opinion about what is comparable.
     ///
@@ -871,7 +871,7 @@ public enum XPathEvaluator {
     }
 
     /// A general comparison in compatibility mode (XPath 2.0 §3.5.2, as
-    /// 3.1 §3.7.2 keeps it): a single boolean makes the other operand its
+    /// XPath 3.1 §3.7.2 keeps it): a single boolean makes the other operand its
     /// effective boolean value; then, over the atomized operands, `<` `<=`
     /// `>` `>=` compare as numbers, and `=` `!=` as numbers when either
     /// value is numeric, else as strings (or untypedAtomic cast to the
@@ -950,7 +950,7 @@ public enum XPathEvaluator {
         // The binary types BEFORE the annotation is stripped: carried as
         // annotated strings, they would otherwise compare as strings —
         // case-sensitively, and against plain strings too. They compare
-        // by octets (F&O 3.1 §10.1.1, op:binary-less-than), and only with
+        // by octets (F&O 3.1 §11.1, op:binary-less-than), and only with
         // their own type (plan-0019 S2).
         let binaryA = a.derivedTypeName.flatMap { $0 == "hexBinary" || $0 == "base64Binary" ? $0 : nil }
         let binaryB = b.derivedTypeName.flatMap { $0 == "hexBinary" || $0 == "base64Binary" ? $0 : nil }
@@ -987,7 +987,7 @@ public enum XPathEvaluator {
                 return op == .eq ? equal : !equal
             default:
                 if allTypesOrdered {
-                    // XPath 4.0 §4.11.1, by F&O 4.0 §2.2.2 fn:compare: "Let
+                    // spec:xpath-40#id-value-comparisons “Value Comparisons”, by spec:fn-40#func-compare “fn:compare”: "Let
                     // $C be fn:compare($M1, $M2). If $C is non-zero, return
                     // $C. Otherwise, return fn:compare($S1, $S2)" — the
                     // months, then the seconds (plan-0053)
@@ -1014,7 +1014,7 @@ public enum XPathEvaluator {
             case .ne: return !equal
             default:
                 if allTypesOrdered, x.kind == y.kind {
-                    // XPath 4.0 §4.11.1, by F&O 4.0 §2.2.2 fn:compare: "Any
+                    // spec:xpath-40#id-value-comparisons “Value Comparisons”, by spec:fn-40#func-compare “fn:compare”: "Any
                     // absent components, other than the timezone, are
                     // substituted with the corresponding components of the
                     // xs:dateTime value 1972-01-01T00:00:00", the timezone
@@ -1068,11 +1068,11 @@ public enum XPathEvaluator {
             case .eq: return x == y
             case .ne: return x != y
             default:
-                // XPath 4.0 §4.11.1: "An ordering is now defined for all data
+                // spec:xpath-40#id-value-comparisons “Value Comparisons”: "An ordering is now defined for all data
                 // types" — the value comparison is fn:compare's, which for
                 // two xs:QName values compares "their namespace URIs" and
                 // then "their local names" by the codepoint collation (F&O
-                // 4.0 §2.2.2); under the 4.0 language only (plan-0053)
+                // 4.0 spec:fn-40#func-compare “fn:compare”); under the 4.0 language only (plan-0053)
                 guard allTypesOrdered else { throw XDMError(.XPTY0004, "xs:QName is not ordered") }
                 return satisfies(op, Self.qnameOrdering(x, y))
             }
@@ -1148,7 +1148,7 @@ public enum XPathEvaluator {
         return op == .every
     }
 
-    /// `cast as` (§3.13.3): atomize, then convert the single value.
+    /// `cast as` (XPath 3.1 §3.14.2): atomize, then convert the single value.
     ///
     /// The occurrence indicator is part of the target type: `xs:integer?`
     /// accepts the empty sequence and returns it, and `xs:integer` does
@@ -1175,14 +1175,14 @@ public enum XPathEvaluator {
     /// itself is the list constructor's (Constructors.listTypes).
     /// ATOM cast to a choice of generalized atomic types or an enumeration,
     /// over its alternatives in order — an enumeration's are its singletons
-    /// (the CL engine's CAST-ATOM-TO-ALTERNATIVES). F&O 4.0 §23.3.7 Casting
-    /// to union types, which a choice of atomic types follows: a value "that
+    /// (the CL engine's CAST-ATOM-TO-ALTERNATIVES). spec:fn-40#casting-to-union “Casting to union types”,
+    /// which a choice of atomic types follows: a value "that
     /// is an instance of one of the atomic types in the transitive membership
     /// of the union type" is unchanged unless it is "A value of type
     /// xs:string or xs:untypedAtomic", cast as from a string; any other value
     /// "is cast to each atomic type … in turn … until one of these casts is
     /// successful; if none of them is successful, a dynamic error occurs
-    /// [err:FORG0001]". An enumeration (XPath 4.0 §4.19.2.1): "If $x is an
+    /// [err:FORG0001]". An enumeration (spec:xpath-40#casting-to-atomic “Casting to a Generalized Atomic Type”): "If $x is an
     /// instance of xs:string, the expression returns $x unchanged if it is
     /// one of the permitted strings, and raises a dynamic error otherwise; In
     /// other cases, the expression first casts $x to xs:string, and then
@@ -1220,7 +1220,7 @@ public enum XPathEvaluator {
         throw XDMError(.FORG0001, "cast: \(Item.atomic(atom).stringValue) can be cast to no alternative of the target type")
     }
 
-    /// XPath 4.0 §4.19.2.5-7 (plan-0051): a cast to an array, map or record
+    /// spec:xpath-40#casting-to-array “Casting to an Array Type”-7 (plan-0051): a cast to an array, map or record
     /// type. The input "is first coerced to the required type array(*) or
     /// array(*)?" (map(*), map(*)?); "If A0 is the empty sequence then the
     /// cast expression returns the empty sequence"; array(*), map(*) return
@@ -1259,14 +1259,14 @@ public enum XPathEvaluator {
             }
             return [.map(out)]
         case (.record(nil), .map):
-            // §4.19.2.7: "the input is coerced to the required type record(*)"
+            // spec:xpath-40#casting-to-record “Casting to a Record Type”: "the input is coerced to the required type record(*)"
             // — which a labeled record matches (plan-0130), and a plain map not
             guard SequenceType(.record(nil)).matches(value) else {
                 throw XDMError(.XPTY0004, "cast as record(*): the value is not a record")
             }
             return value
         case (.record(let fields?), .map(let m)):
-            // §4.19.2.7: "R1 is a map without a label: the retained entries of
+            // spec:xpath-40#casting-to-record “Casting to a Record Type”: "R1 is a map without a label: the retained entries of
             // M0 appear in their original order, followed by the added fields
             // in the order of their declarations" (plan-0136; field order
             // until then)
@@ -1280,10 +1280,10 @@ public enum XPathEvaluator {
             record.isRecord = true
             return [.map(record)]
         case (.labeledRecord(let name), .map(let m)):
-            // §4.19.2.7, a labeled record type: each field as a simple
+            // spec:xpath-40#casting-to-record “Casting to a Record Type”, a labeled record type: each field as a simple
             // record's, and "If the the target record type is a labeled record
             // type, R1 is labeled with that record type" — its fields in their
-            // declared order, as coercion orders a labeled record's (§3.4.2;
+            // declared order, as coercion orders a labeled record's (spec:xpath-40#id-item-coercion-rules “Item Coercion Rules”;
             // plan-0136). A map already labeled R is an instance of R.
             if m.label == name { return value }
             let fields = BuiltInRecords.recordFields(name)
@@ -1296,7 +1296,7 @@ public enum XPathEvaluator {
         }
     }
 
-    /// §4.19.2.7's field rule, for each field F of a record type: "If
+    /// spec:xpath-40#casting-to-record “Casting to a Record Type”'s field rule, for each field F of a record type: "If
     /// map:contains(M0, K0) is true, let V0 be map:get(M0, K0): … If V0
     /// matches ST, then V0; Otherwise, the result of casting V0 to the
     /// required type ST by applying the rules of 4.19.2.4 Casting to a
@@ -1319,7 +1319,7 @@ public enum XPathEvaluator {
         return out
     }
 
-    /// XPath 4.0 §4.19.2.4 Casting to a Sequence Type: each item "If J matches
+    /// spec:xpath-40#casting-to-sequence-type “Casting to a Sequence Type”: each item "If J matches
     /// T, then deliver J unchanged. Otherwise, if T is a valid CastTarget,
     /// replace J by the value of J cast as T . Otherwise a type error
     /// [err:XPTY0004] is raised"; then the occurrence.
@@ -1346,7 +1346,7 @@ public enum XPathEvaluator {
     }
 
     static func requireCastTarget(_ type: SequenceType) throws {
-        // XPath 4.0 §3.2.5: a choice "can be used as the target of a cast
+        // spec:xpath-40#id-choice-item-types “Choice Item Types”: a choice "can be used as the target of a cast
         // expression" only when every alternative is a generalized atomic
         // type (plan-0051); each alternative that names a type is a cast
         // target's name
@@ -1359,7 +1359,7 @@ public enum XPathEvaluator {
         }
         if case .enumeration = type.itemType { return }
         if case .atomic(let name) = type.itemType, Constructors.listTypes[name] != nil { return }
-        // §3.14.2: "If the target type of a cast expression is
+        // XPath 3.1 §3.14.2: "If the target type of a cast expression is
         // xs:NOTATION or xs:anyAtomicType, a static error is raised
         // [err:XPST0080]" — both are abstract.
         if case .atomic(let name) = type.itemType, name == "NOTATION" || name == "anyAtomicType" {
@@ -1383,7 +1383,7 @@ public enum XPathEvaluator {
            retainedMatches(kept, target) {
             return [.atomic(kept)]
         }
-        // A composite target (XPath 4.0 §4.19.2.5-.7) takes its operand as it
+        // A composite target (spec:xpath-40#casting-to-array “Casting to an Array Type”-.7) takes its operand as it
         // is: "the input to the cast expression is first coerced to the
         // required type map(*) or map(*)?" — not atomized, which made every
         // map FOTY0013 here until plan-0136
@@ -1396,7 +1396,7 @@ public enum XPathEvaluator {
         let atomized = try value.atomized()
         switch type.itemType {
         case .choice, .enumeration:
-            // XPath 4.0 §4.19.2.1 Casting to a Generalized Atomic Type
+            // spec:xpath-40#casting-to-atomic “Casting to a Generalized Atomic Type”
             // (plan-0051): a choice or an enumeration
             if atomized.isEmpty {
                 guard type.occurrence.admits(0) else {
@@ -1426,7 +1426,7 @@ public enum XPathEvaluator {
 }
 
 extension XPathEvaluator {
-    /// F&O 4.0 §2.2.2 fn:compare for two xs:QName values: "Let $C be
+    /// spec:fn-40#func-compare “fn:compare” for two xs:QName values: "Let $C be
     /// fn:compare($N1, $N2, $CPC). If $C is non-zero, return $C. Otherwise,
     /// return fn:compare($L1, $L2, $CPC)" — the namespace URIs, then the
     /// local names, by codepoint (plan-0053).

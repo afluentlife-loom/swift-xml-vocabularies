@@ -2,11 +2,11 @@ import XCTest
 import XDM
 @testable import XPath
 
-/// plan-0136 (David, 2026-11-09, plan-0130 Q2): XPath 4.0 §4.19.2.7 Casting
-/// to a Record Type — "This can be either a simple record type, for example
+/// plan-0136 (David, 2026-11-09, plan-0130 Q2): spec:xpath-40#casting-to-record “Casting to a Record Type”
+/// — "This can be either a simple record type, for example
 /// record(x as xs:integer, y as item()*), or record(*), or the name of a
 /// labeled record type" — and fn:atomic-type-annotation and fn:schema-type
-/// (F&O 4.0 §19.1.4, §19.1.2), as the draft of 28 October 2026 and the CL
+/// (spec:fn-40#func-atomic-type-annotation “fn:atomic-type-annotation”, spec:fn-40#func-schema-type “fn:schema-type”), as the draft of 28 October 2026 and the CL
 /// engine answer.
 final class RecordCastsAndSchemaTypeTests: XCTestCase {
 

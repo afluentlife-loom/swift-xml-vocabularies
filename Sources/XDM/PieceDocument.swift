@@ -25,6 +25,8 @@ import Foundation
 /// And the pipeline property that falls out: this IS the map shape the
 /// engine reads, so stage B consumes stage A's output with no
 /// serialise and no reparse between them.
+///
+/// The technique: spec:doc-swift-document-tree#piece-result (implements) “A result refers to what it copied”.
 public final class PieceDocument {
 
     /// This document's elements' namespace nodes, kept so each keeps its
@@ -621,7 +623,7 @@ public final class PieceBuilder {
                 record = document.addRecord(kind: 1, parent: -1,
                                             nameId: document.internName(name))
                 document.attrCounts[Int(record)] = scaffold.attrCount[i]
-                // Namespaces ARE carried (§11.9.2). The root of the blit
+                // Namespaces ARE carried (XSLT 3.0 §11.9.2). The root of the blit
                 // takes everything in scope where it stood, from
                 // `NamespaceCopy`; an element inside it differs from its
                 // parent in the copy exactly as it did in the source —

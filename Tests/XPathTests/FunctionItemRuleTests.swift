@@ -3,8 +3,8 @@ import XDM
 @testable import XPath
 
 /// plan-0026 S4: the rules of XPath 3.1 for function items the tail
-/// found unenforced — a dynamic call's count and arity (§3.2.2), `||` as
-/// fn:concat, partial application anonymous (§3.1.5.1), no conversion
+/// found unenforced — a dynamic call's count and arity (XPath 3.1 §3.2.2), `||` as
+/// fn:concat, partial application anonymous (XPath 3.1 §3.1.5.1), no conversion
 /// inside a map or array, an inline function held to its signature, a
 /// function option's arity, and XPST0051 for a type that is not atomic.
 final class FunctionItemRuleTests: XCTestCase {

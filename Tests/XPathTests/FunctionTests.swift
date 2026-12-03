@@ -152,7 +152,7 @@ final class FunctionTests: XCTestCase {
     }
 
     func testSubstringRoundsAndClamps() throws {
-        // §5.4.3's traps: positions are doubles, rounded half-to-even,
+        // F&O 3.1 §5.4.3's traps: positions are doubles, rounded half-to-even,
         // and the range clamps rather than erroring.
         XCTAssertEqual(try string("substring", .literal("hello"), .integer(2)), "ello")
         XCTAssertEqual(try string("substring", .literal("hello"), .integer(0)), "hello")
@@ -174,7 +174,7 @@ final class FunctionTests: XCTestCase {
     }
 
     func testSumOfEmptyIsZeroNotEmpty() throws {
-        // §4.5.4 — the one aggregate that does NOT propagate empty.
+        // F&O 3.1 §14.4.5 — the one aggregate that does NOT propagate empty.
         XCTAssertEqual(try string("sum", .emptySequence), "0")
     }
 
@@ -290,7 +290,7 @@ final class FunctionTests: XCTestCase {
     func testIntegerConventionRefusesNonIntegerNumerics() throws {
         XCTAssertEqual(ArgConventions.byFunctionName["round"], [.numeric, .integer])
         // F&O declares $precision xs:integer. A double or a decimal is
-        // xs:numeric and NOT an xs:integer; §B.1 promotes in no such
+        // xs:numeric and NOT an xs:integer; XPath 3.1 §B.1 promotes in no such
         // direction. Saxon HE 13 and the CL engine both answer
         // XPTY0004 for round(1.5, 2.0) and round(1.5, 2e0).
         for precision: XPathIR in [.number(2.0), .decimal(2)] {
@@ -306,7 +306,7 @@ final class FunctionTests: XCTestCase {
             .call(Constructors.namespaceURI, type, [.literal(lexical)])
         }
         let abc: XPathIR = .sequence([.literal("a"), .literal("b"), .literal("c")])
-        // §3.1.5.2: an untypedAtomic is CAST to the declared type — a
+        // XPath 3.1 §3.1.5.2: an untypedAtomic is CAST to the declared type — a
         // node's typed value takes this path — and a failed cast is
         // FORG0001, not XPTY0004. An xs:short IS an xs:integer.
         XCTAssertEqual(try string("remove", abc, constructed("untypedAtomic", "2")), "ac")
@@ -320,7 +320,7 @@ final class FunctionTests: XCTestCase {
         XCTAssertEqual(ArgConventions.byFunctionName["sum"], [.anyatomicStarSum, .anyatomicStar])
         // A literal xs:string is not summable (FORG0006, as Saxon HE 13
         // answers for sum(("1","2"))); a node's untypedAtomic text is,
-        // by the §B.1 cast to xs:double — which is the whole reason the
+        // by the XPath 3.1 §B.1 cast to xs:double — which is the whole reason the
         // convention keeps untypedAtomic distinct from xs:string.
         XCTAssertThrowsError(try call("sum", .sequence([.literal("1"), .literal("2")]))) { error in
             XCTAssertEqual((error as? XDMError)?.code, .FORG0006)

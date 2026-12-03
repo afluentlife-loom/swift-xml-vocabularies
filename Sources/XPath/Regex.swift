@@ -74,7 +74,7 @@ public enum XPathRegex {
         public var dotAll = false
         public var extended = false
         public var literal = false
-        /// c (F&O 4.0 §5.6.2): `#…#' comments
+        /// c (spec:fn-40#flags “Flags”): `#…#' comments
         public var comments = false
 
         /// No flags. Separate from the parsing initialiser because

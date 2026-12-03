@@ -22,6 +22,8 @@ import Foundation
 /// Result trees and stylesheets stay on `TreeNode`. The evaluator
 /// reaches these nodes through `XDMNode` like any other backend —
 /// this is the navigator seam doing the job it exists for.
+///
+/// The technique: spec:doc-swift-document-tree#slice-scaffold (implements) “A parsed document is offsets into its bytes”.
 public final class ScaffoldDocument {
 
     /// This document's elements' namespace nodes, kept so each keeps its

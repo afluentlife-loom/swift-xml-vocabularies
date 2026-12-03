@@ -251,7 +251,7 @@ extension XPathRegex.Compiled {
     }
 
     /// Split INPUT into matching and non-matching pieces, in order and
-    /// covering the whole string (§14.5).
+    /// covering the whole string (XSLT 3.0 §17.1).
     ///
     /// Non-matching pieces are the GAPS, computed here rather than by
     /// a second pass, so the two cannot disagree about where a match

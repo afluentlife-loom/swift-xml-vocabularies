@@ -84,8 +84,8 @@ among those differences.
 
 **SPM10. A namespace is declared twice on one element.** Seen in
 `report/all-test-xsl.xml` and `_initial-function-test-set.xml`. The output
-is not well-formed (XML 1.0 §3.1, WFC: Unique Att Spec; Namespaces in XML
-1.0 §6.3), so the CL and Rust parsers refuse it.
+is not well-formed (XML 1.0 §3.1, WFC: Unique Att Spec; XML Names
+§6.3), so the CL and Rust parsers refuse it.
 
 **SPM11. Control characters are written raw.** Seen in `xml-version-03.xml`
 (an XML 1.1 document with U+0001). Serialization 3.1 §5: "the non-whitespace

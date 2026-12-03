@@ -2,7 +2,7 @@ import XCTest
 import XDM
 @testable import XPath
 
-/// fn:path (F&O 3.1 §14.5.2), the steps the spec's own examples give,
+/// fn:path (F&O 3.1 §13.6), the steps the spec's own examples give,
 /// over a document and over a parentless element.
 final class PathFunctionTests: XCTestCase {
 

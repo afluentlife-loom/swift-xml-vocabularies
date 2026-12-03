@@ -9,7 +9,7 @@ code claim carries a `file:line` at `098a5b9`; every spec claim names
 the section of XSLT 3.0 / XPath 3.1 / F&O 3.1 it rests on. Where the
 spec DEPARTS from `docs/TRIE-INTERNING.md` it says so in §11, with
 the reason; the assessment's "Where a trie is NOT the answer" section
-is inherited unchanged and the scaffold is not touched (brief §1.5).
+is inherited unchanged and the scaffold is not touched (the brief's 1.5).
 
 ---
 
@@ -46,7 +46,7 @@ In scope (this arc, D builds it): `FunctionID`, `FunctionSpace`,
 change; parse-time and decode-time resolution; the evaluator's
 id-indexed dispatch; the `xsl:function` pre-pass with import
 precedence and XTSE0740/XTSE0080/XTSE0770; the host `register` API
-with optional signature-driven §18 coercion; `as` on `xsl:function`
+with optional signature-driven coercion; `as` on `xsl:function`
 and its `xsl:param`s through the same coercion path; removal of the
 runtime by-name paths (§8); `fn:function-lookup` and
 `fn:function-available` (neither exists in the Swift engine today);
@@ -60,11 +60,11 @@ backwardsCompat Sources/` is empty) and therefore the XTDE1425
 fallback binding, for which §6.6 names the hook; `xsl:evaluate` as an
 instruction (§6.7 states its contract so that the mechanism is
 testable without it); the CL back-port (§13); `nameMatches` by
-interned id (brief §1.5).
+interned id (the brief's 1.5).
 
 ## 2. The engine as it exists — measured
 
-Re-verified at `098a5b9` (commands in brief §3; all rows held). Facts
+Re-verified at `098a5b9` (commands in the brief's 3; all rows held). Facts
 the brief did not carry, each of which shaped an answer below:
 
 | # | fact | where | shapes |
@@ -78,10 +78,10 @@ the brief did not carry, each of which shaped an answer below:
 | F7 | Typed function tests answer by LOCAL NAME (`FunctionSignatures.signature(name.localName, …)`), so `my:abs#1` borrows `fn:abs`'s signature; `XDMFunction.parameterTypes/returnType` are never populated | `SequenceType.swift:201`, `XPathEvaluator.swift:232,306` | §4.6 |
 | F8 | `XPathIR`, `Instruction`, `XPathEnvironment` are not `Sendable`; `FunctionImplementation` is `@Sendable` | `XPathIR.swift:17`, `Instruction.swift:137`, `FunctionRegistry.swift:11` | §3.3 |
 | F9 | The compiler is static functions with no context object (`parse(_:on:)`); the evaluator is `static eval(ir, env)` — the space can reach it only through `XPathEnvironment` | `Compiler.swift:853`, `Pattern.swift:340`, `XPathEvaluator.swift:26` | §3.4 |
-| F10 | XTSE0770 is in NEITHER spec-code table; XTSE0080 (reserved namespace) is the code for "a stylesheet may not redefine `fn:count`" | `../src/eval/spec-codes.lisp`, `XDM/SpecCodes.generated.swift` | §6.6, §10 |
+| F10 | XTSE0770 is in NEITHER spec-code table; XTSE0080 (reserved namespace) is the code for "a stylesheet may not redefine `fn:count`" | `../src/eval/spec-codes.lisp`, `XDM/SpecCodes.generated.swift` | docs/function-space-spec.md §6.6, docs/function-space-spec.md §10 |
 | F11 | XSLT 3.0 §3.9.1 + §24.1: outside XSLT 1.0 behaviour an unavailable function call — foreign namespace included — is a STATIC error XPST0017 ("Note: When XSLT 1.0 behavior is not enabled, this is a static error"); under 1.0 behaviour it binds to a fallback error function raising XTDE1425 when evaluated. The CL engine (`eval.lisp:~2920`) applies the 1.0 rule unconditionally — a CL divergence, not ours to change here | w3.org/TR/xslt-30 (fetched 2026-08-19) | §6.6 |
 | F12 | CL's universe of built-ins is the exported, fbound symbols of the namespace packages: `fn` 161, `math` 14, `map` 11, `array` 18; arity ranges come from lambda lists via `cl-function-accepts-arity-p`; `concat`'s `&rest` accepts 0 where XPath says ≥ 2 — `*fn-variadic-signatures*` carries the truth | image probe 2026-08-19 | §5.1 |
-| F13 | No §18 function-conversion machinery and no inline-function IR exist in Swift; `SequenceType.matches(_:)` exists and takes no environment | `SequenceType.swift:153` | §6.5 |
+| F13 | No function-conversion machinery and no inline-function IR exist in Swift; `SequenceType.matches(_:)` exists and takes no environment | `SequenceType.swift:153` | §6.5 |
 
 ## 3. The model
 
@@ -270,7 +270,7 @@ case namedFunctionRef(FunctionID, arity: Int)     // arity carried: it is what t
 ```
 
 No by-name case survives (brief §4.2). The `hostFunctionCall` split
-the assessment first proposed is not built (brief §5.9). Partial
+the assessment first proposed is not built (the brief's 5.9). Partial
 application stays `functionCall` with `.argumentPlaceholder`
 arguments, exactly as today (`XPathEvaluator.swift:216-246`). The
 `arguments.count` of a call to a variadic id IS its arity; nothing
@@ -350,7 +350,7 @@ map-as-function, array-as-function). Every item built from a name —
 it, and sets `name` from `space.name(of:)`. Typed function tests
 answer from `space.signature(of: id, arity:)`, never from the local
 name: `SequenceType.matches(_:in: FunctionSpace)` is the overload the
-evaluator's `instanceOf` / `treatAs` / §18 paths call; the
+evaluator's `instanceOf` / `treatAs` / coercion paths call; the
 parameterless `matches(_:)` keeps arity-only for function items. The
 dead `parameterTypes` / `returnType` fields are removed (§8).
 
@@ -408,7 +408,7 @@ must index it; `XDMGenerated` is the lowest target both can see).
   required narrows) EXCEPT that a name in `*fn-variadic-signatures*`
   is one variadic row with that table's minimum (F12: `concat`).
   Reason for per-arity rows: it is the spelling `FunctionSignatures`
-  and `namedFunctionRef` already use, it is what XSLT §10.3 means by
+  and `namedFunctionRef` already use, it is what XSLT 3.0 §10.3 means by
   distinct functions (`my:f#2` ≠ `my:f#3`, each its own body and
   precedence), and it makes `signature(of:)` a direct index rather
   than a synthesis. The cost is that a range-arity built-in such as
@@ -649,13 +649,13 @@ public enum FunctionSpaceError: Error, Equatable {
   > will be missed. (`xs:integer` → `xs:decimal` is subtype
   > substitution, not promotion, and needs no conversion at all.)
   >
-  > **Function coercion** (§3.1.5.2, "if the expected type is a
+  > **Function coercion** (XPath 3.1 §3.1.5.2, "if the expected type is a
   > function type and the supplied value is a function item") is not
   > mentioned. A host that declares a parameter as
   > `function(xs:string) as xs:integer` and is passed `my:f#1` is the
   > case; the engine models function types (`SequenceType.FunctionTest`)
   > so the question is live rather than theoretical. Either specify it
-  > or declare it out of scope in §1 — the review brief §3.7 asks for
+  > or declare it out of scope in §1 — the review brief's 3.7 asks for
   > exactly this and silence is not a verdict. then `SequenceType.matches` or XPTY0004
   naming the function, the position and what arrived — and checks the
   result against the declared result type (XPTY0004). Implemented
@@ -863,14 +863,14 @@ median:
 | recursive `xsl:function` fold, 1 function declared | within spread (the scan is one compare) |
 | recursive `xsl:function` fold, 40 functions declared (B: add this variant — the linear scan's penalty scales with declarations, and a one-function sheet cannot show it) | −5 % to −10 % of evaluation time |
 | host function × 10⁵, no signature | within spread vs today's `functionLookup` closure path |
-| host function × 10⁵, with signature | SLOWER than raw by the cost of §18 coercion — report it, it is a feature |
+| host function × 10⁵, with signature | SLOWER than raw by the cost of coercion — report it, it is a feature |
 | `MODE=real` (document 4 + outline-fix) | within spread |
 
 If the call-dense evaluation number is inside the spread, per-call
 hashing did not matter, the architectural reasons (static errors,
 one id space, no by-name runtime paths, the property list) stand on
 their own, and the trie phase's "parse side now matters" brief is
-not written (brief §7.5). State that outcome plainly if it happens.
+not written (the brief's 7.5). State that outcome plainly if it happens.
 
 ## 7. Laws — what B's suite must express (brief §6.1, restated against this spec)
 
@@ -1040,7 +1040,7 @@ NOT this arc's to fix and is flagged for C to record.
 |---|---|---|
 | `register` is a method on the `FunctionSpace` class | `Builder.register`, space immutable | a mutable class is not `Sendable` under StrictConcurrency; the assessment's own disqualifier #1 of TrieSwift |
 | `resolve` (parse) and `lookup` (runtime) as two methods | one resolver, `lookup` an overload | two resolvers can disagree; the dynamic paths must see exactly what the static one sees |
-| `implementations`, `conventions`, `signatures` as public arrays | accessors over private flattened columns; `ArgumentPolicy` replaces bare conventions | map/array/xs need "no coercion" and hosts need "§18 by signature"; a bare `[[ArgConvention]]` cannot say either |
+| `implementations`, `conventions`, `signatures` as public arrays | accessors over private flattened columns; `ArgumentPolicy` replaces bare conventions | map/array/xs need "no coercion" and hosts need "by signature"; a bare `[[ArgConvention]]` cannot say either |
 | `hostFunctionCall` IR case (first proposal, already withdrawn by the assessment) | never built | one id space; brief §4.2 |
 | stylesheet functions "stay dynamic by name" (first proposal, withdrawn) | tier 2, static | brief §4.1 |
 | tier-2 entry "closes over the compiled body" | trampoline through `env.stylesheetFunctions`; body on `Stylesheet` | F8: bodies are not `Sendable`, and running one needs the transformer (templates, globals, output), which exists per transform, not per compile |

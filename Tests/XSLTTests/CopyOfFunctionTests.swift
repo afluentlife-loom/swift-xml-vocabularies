@@ -3,7 +3,7 @@ import XCTest
 @testable import XPath
 @testable import XDM
 
-/// `fn:copy-of` (XSLT 3.0 §18.3.4): a deep copy of each node of its
+/// `fn:copy-of` (XSLT 3.0 §18.3): a deep copy of each node of its
 /// argument, or of the context item, each the root of a new tree; any
 /// other item unchanged. The streaming sets reach it through
 /// xsl:source-document, where 644 survey stylesheets found it missing.

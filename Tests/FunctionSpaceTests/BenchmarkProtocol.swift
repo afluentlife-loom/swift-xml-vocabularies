@@ -2,7 +2,7 @@
 import XCTest
 
 /// LAW L12 — the benchmark protocol exists, and says what it measures
-/// (brief §6.3, spec §6.10).
+/// (brief §6.3, docs/function-space-spec.md §6.10).
 ///
 /// A protocol that lives only in a document is one nobody runs. These
 /// checks are file-shaped rather than behavioural on purpose: the

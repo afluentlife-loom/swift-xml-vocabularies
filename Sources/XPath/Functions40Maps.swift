@@ -23,7 +23,7 @@ extension Functions40 {
         return a
     }
 
-    /// The `duplicates' option of map:build and map:merge (F&O 4.0 §14.4.1):
+    /// The `duplicates' option of map:build and map:merge (spec:fn-40#func-map-build “map:build”):
     /// "reject" (FOJS0003), "use-first", "use-last", "use-any", "combine", or
     /// a function fn(item()*, item()*) as item()*; another value FOJS0005.
     static func duplicates(_ options: XDMSequence?, default value: String, _ who: String)
@@ -61,7 +61,7 @@ extension Functions40 {
     }
 
     static let mapRows: [Row] = [
-        // §14.4.1 map:build: for each item, "the $key function … to obtain a
+        // spec:fn-40#func-map-build “map:build”: for each item, "the $key function … to obtain a
         // sequence of key values, and the $value function to obtain an
         // associated value"; duplicates combined by default
         map("build", 1...4) { args, _ in
@@ -77,7 +77,7 @@ extension Functions40 {
             }
             return [.map(try build(entries, combine))]
         },
-        // §14.4.12 map:merge with 4.0's duplicates option (a callback too);
+        // spec:fn-40#func-map-merge “map:merge” with 4.0's duplicates option (a callback too);
         // default "use-first"
         map("merge", 1...2) { args, _ in
             let combine = try duplicates(args.count > 1 ? args[1] : nil, default: "use-first", "map:merge")
@@ -88,17 +88,17 @@ extension Functions40 {
             }
             return [.map(try build(entries, combine))]
         },
-        // §14.4.4 map:entries: "a sequence of single-entry maps, in entry order"
+        // spec:fn-40#func-map-entries “map:entries”: "a sequence of single-entry maps, in entry order"
         map("entries", 1...1) { args, _ in
             try requireMap(args[0], "map:entries").entries.map { .map(XDMMap([($0.0.value, $0.1)])) }
         },
-        // §14.4.10 map:items: "the sequence concatenation of the values"
+        // spec:fn-40#func-map-items “map:items”: "the sequence concatenation of the values"
         map("items", 1...1) { args, _ in
             try requireMap(args[0], "map:items").entries.flatMap { $0.1 }
         },
-        // §14.4.3 map:empty: "map:size($map) eq 0"
+        // spec:fn-40#func-map-empty “map:empty”: "map:size($map) eq 0"
         map("empty", 1...1) { args, _ in boolean(try requireMap(args[0], "map:empty").count == 0) },
-        // §14.4.6 map:filter: "calls $predicate($key, $value, $pos)"; () is false
+        // spec:fn-40#func-map-filter “map:filter”: "calls $predicate($key, $value, $pos)"; () is false
         map("filter", 2...2) { args, _ in
             let m = try requireMap(args[0], "map:filter")
             let p = try FunctionLibrary.requireFunction(args[1], "map:filter")
@@ -109,13 +109,13 @@ extension Functions40 {
             }
             return [.map(XDMMap(kept))]
         },
-        // §14.4.9 map:get: "if not, it returns the supplied $default value"
+        // spec:fn-40#func-map-get “map:get”: "if not, it returns the supplied $default value"
         map("get", 3...3) { args, _ in
             let m = try requireMap(args[0], "map:get")
             guard let k = try args[1].singletonAtomic() else { throw XDMError(.XPTY0004, "map:get: $key is xs:anyAtomicType") }
             return m.get(k) ?? args[2]
         },
-        // §14.4.? map:for-each with $pos
+        // spec:fn-40#func-map-for-each “map:for-each” with $pos
         map("for-each", 2...2) { args, _ in
             let m = try requireMap(args[0], "map:for-each")
             let action = try FunctionLibrary.requireFunction(args[1], "map:for-each")
@@ -128,12 +128,12 @@ extension Functions40 {
     ].flatMap { $0 }
 
     static let arrayRows: [Row] = [
-        // §15.2.18 array:members: "The members of the array are delivered as
+        // spec:fn-40#func-array-members “array:members”: "The members of the array are delivered as
         // a sequence of JNodes. The effect of the function is equivalent to the
         // expression jtree($array)/child::*" (the draft of 23 July 2026, PR
         // 2814; cl plan-0234, David's decision 351: until then each member as
-        // a value record, {'value': …}, an earlier draft's); §15.2.19
-        // array:of-members its inverse: "Each JNode in the input produces one
+        // a value record, {'value': …}, an earlier draft's); spec:fn-40#func-array-of-members “array:of-members”
+        // its inverse: "Each JNode in the input produces one
         // member in the constructed array; the value of the member is the
         // ·jvalue· property of the JNode" — the input coerced to `jnode()*' by
         // the declared signature first; array:split the members as one-member
@@ -240,7 +240,7 @@ extension Functions40 {
 
     /// fn:for-each, fn:filter and fn:for-each-pair with 4.0's positional
     /// callbacks: "$action($item,
-    /// $pos)" and the like (F&O 4.0 §2.5).
+    /// $pos)" and the like (spec:fn-40#basic-hofs “Basic higher-order functions”).
     static let positionalRows: [Row] = [
         fn("for-each", 2) { args, _ in
             let action = try FunctionLibrary.requireFunction(args[1], "fn:for-each")
@@ -270,14 +270,14 @@ extension Functions40 {
     /// plan-0122 Q1 as David decided): array:fold-left, fold-right and
     /// for-each-pair call their callback as the 4.0 rows above do (`call':
     /// a function of lower arity given the arguments' prefix, XPath 4.0
-    /// §3.4.4), and for-each-pair passes "$pos" ("The $action callback
+    /// spec:xpath-40#id-function-coercion “Function Coercion”), and for-each-pair passes "$pos" ("The $action callback
     /// function now accepts an optional position argument", F&O 4.0
-    /// §15.2.10). builtins40 registers each in place of the 3.1 body in the
+    /// spec:fn-40#func-array-for-each-pair “array:for-each-pair”). builtins40 registers each in place of the 3.1 body in the
     /// kept 4.0 row, behind its conversion (a door too until plan-0133); 3.1
     /// keeps its bodies.
     static let keptBodies40: [String: FunctionImplementation] = [
         // "fold-left( array:members($array), $init, fn($result, $member) {
-        // $action($result, jvalue($member)) } )" (§15.2.6)
+        // $action($result, jvalue($member)) } )" (spec:fn-40#func-array-fold-left “array:fold-left”)
         "array:fold-left#3": { args, _ in
             let array = try requireArray(args[0], "array:fold-left")
             let action = try FunctionLibrary.requireFunction(args[2], "array:fold-left")
@@ -285,7 +285,7 @@ extension Functions40 {
             for member in array.members { accumulator = try call(action, [accumulator, member], "array:fold-left") }
             return accumulator
         },
-        // "the function returns $action($m, $init)" (§15.2.7): member first
+        // "the function returns $action($m, $init)" (spec:fn-40#func-array-fold-right “array:fold-right”): member first
         "array:fold-right#3": { args, _ in
             let array = try requireArray(args[0], "array:fold-right")
             let action = try FunctionLibrary.requireFunction(args[2], "array:fold-right")
@@ -294,7 +294,7 @@ extension Functions40 {
             return accumulator
         },
         // "fn($v1, $v2, $pos) { jtree($action(jvalue($v1), jvalue($v2),
-        // $pos)) }" (§15.2.10), the shorter array's size; $pos made only for
+        // $pos)) }" (spec:fn-40#func-array-for-each-pair “array:for-each-pair”), the shorter array's size; $pos made only for
         // a callback that takes it (`call' drops it otherwise: +21% on
         // 100,000 pairs when it was made for every one, plan-0128 S2)
         "array:for-each-pair#3": { args, _ in

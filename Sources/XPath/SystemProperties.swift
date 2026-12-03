@@ -105,7 +105,7 @@ public enum XSLTElements {
         "comment": .instruction, "copy": .instruction, "copy-of": .instruction,
         "document": .instruction, "element": .instruction, "evaluate": .instruction,
         // xsl:fallback is understood: inside an implemented instruction it
-        // is ignored (§24.2.3), read by compileBody, never compileInstruction.
+        // is ignored (XSLT 3.0 §24.2.3), read by compileBody, never compileInstruction.
         "fallback": .part,
         "for-each": .instruction, "for-each-group": .instruction, "fork": .instruction,
         "if": .instruction, "iterate": .instruction, "map": .instruction, "map-entry": .instruction,

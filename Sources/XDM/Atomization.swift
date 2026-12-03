@@ -2,7 +2,7 @@ import Foundation
 
 extension Array where Element == Item {
 
-    /// Atomization (XPath §2.4.2): replace each node by its typed
+    /// Atomization (XPath 3.1 §2.4.2): replace each node by its typed
     /// value. With no schema attached, an element's typed value is its
     /// string value as `xs:untypedAtomic` — which is why
     /// `untypedAtomic` is a distinct case rather than a `String`.
@@ -24,12 +24,12 @@ extension Array where Element == Item {
                     out.append(.untypedAtomic(n.stringValue))
                 }
             case .array(let array):
-                // §17.3: atomizing an array atomizes its flattened
+                // F&O 3.1 §17.3: atomizing an array atomizes its flattened
                 // members. Arrays are transparent to fn:data; maps are
                 // not.
                 out.append(contentsOf: try array.flattened().atomized())
             case .jnode(let j):
-                // XPath 4.0 §2.7.3 Atomization: "If the item is a JNode,
+                // spec:xpath-40#id-atomization “Atomization”: "If the item is a JNode,
                 // its jvalue property is atomized" (a door 4.0 widens to
                 // GNode; only a 4.0 evaluation holds a JNode)
                 out.append(contentsOf: try j.value.atomized())
@@ -38,7 +38,7 @@ extension Array where Element == Item {
             case .function(let f):
                 // Same rule as a map, and for the same reason: a
                 // function has no typed value. Arrays are the only
-                // function item that atomizes, because §17.3 gives
+                // function item that atomizes, because F&O 3.1 §17.3 gives
                 // them a typed value and the other two none.
                 throw XDMError(.FOTY0013,
                                "the function \(f.describedName) cannot be atomized")
@@ -67,7 +67,7 @@ extension Array where Element == Item {
 
 extension AtomicValue {
 
-    /// Coerce to a number for arithmetic (XPath §3.4).
+    /// Coerce to a number for arithmetic (XPath 3.1 §3.5).
     ///
     /// `xs:untypedAtomic` promotes to `xs:double` — the rule the CL
     /// engine implements in `atomize-for-arithmetic`, and the one that

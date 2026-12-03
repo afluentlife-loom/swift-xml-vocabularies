@@ -7,7 +7,7 @@ import XQuery
 /// built-in reaches its body without its declared signature's conversion.
 /// XPath 3.1 §3.1.5.1, "Each argument value is converted to the corresponding
 /// parameter type in F's signature by applying the function conversion
-/// rules"; XPath 4.0 §3.4, "The coercion rules are rules used to convert a
+/// rules"; spec:xpath-40#id-coercion-rules “Coercion Rules”, "The coercion rules are rules used to convert a
 /// supplied value to a required type, for example when converting an argument
 /// of a function call to the declared type of the function parameter".
 final class CallBoundaryConversionTests: XCTestCase {
@@ -321,7 +321,7 @@ final class CallBoundaryConversionTests: XCTestCase {
     }
 
     /// Partial application converts its fixed arguments when it is applied
-    /// (XPath 3.1 §3.1.5.1; 4.0 §4.6.4: "This may result in an error being
+    /// (XPath 3.1 §3.1.5.1; 4.0 spec:xpath-40#id-partial-function-application “Partial Function Application”: "This may result in an error being
     /// raised"), by a static call and by a dynamic one of a built-in's
     /// function item, at both versions; the item it makes converts the rest
     /// when called.
@@ -358,7 +358,7 @@ final class CallBoundaryConversionTests: XCTestCase {
                 ("map{1:'x'}(())", "XPTY0004"),
             ], language)
         }
-        // a whole decimal is relabeled an xs:integer under 4.0 (§3.4.2), not 3.1
+        // a whole decimal is relabeled an xs:integer under 4.0 (spec:xpath-40#id-item-coercion-rules “Item Coercion Rules”), not 3.1
         XCTAssertEqual(XPath40GapsTests.answer("['a','b'](1.0)", .xpath40), "OK a")
         XCTAssertEqual(XPath40GapsTests.answer("['a','b'](1.0)", .xpath31), "XPTY0004")
     }
@@ -369,7 +369,7 @@ final class CallBoundaryConversionTests: XCTestCase {
     /// it is — its own signature kept — where a host's or an xsl:function's
     /// still wraps it (its body can ask the item's type). A narrower function
     /// type still wraps, and under 4.0 a function of lower arity is wrapped to
-    /// ignore the rest (§3.4.4).
+    /// ignore the rest (spec:xpath-40#id-function-coercion “Function Coercion”).
     func testTheIdentityConversionIsElided() throws {
         let name = QName(localName: "f")
         let own = FunctionSignature(parameters: [SequenceType(.atomic("integer"))], result: SequenceType(.atomic("integer")))

@@ -1,6 +1,6 @@
 import XDM
 
-/// The axes of a location step (XPath §3.3.2).
+/// The axes of a location step (XPath 3.1 §3.3.2.1).
 public enum Axis: String, Sendable, Hashable, CaseIterable {
     case child
     case descendant
@@ -15,7 +15,7 @@ public enum Axis: String, Sendable, Hashable, CaseIterable {
     case selfAxis
     case attribute
     /// Deprecated as of XPath 2.0 and IMPLEMENTATION-DEFINED outside
-    /// 1.0 compatibility mode (§3.3.1) — an engine that declines it
+    /// 1.0 compatibility mode (XPath 3.1 §3.3.2.1) — an engine that declines it
     /// must raise err:XPST0010 rather than parse it and return
     /// nothing. This engine supports it: XSLT needs it, and 180 suite
     /// stylesheets refuse to compile without it.
@@ -42,7 +42,7 @@ public enum Axis: String, Sendable, Hashable, CaseIterable {
     }
 
     /// The node kind an unqualified name test selects on this axis
-    /// (§3.3.2.1). Only the attribute axis differs.
+    /// (XPath 3.1 §3.3.2.1). Only the attribute axis differs.
     public var principalNodeKind: NodeKind {
         switch self {
         case .attribute: return .attribute
@@ -52,7 +52,7 @@ public enum Axis: String, Sendable, Hashable, CaseIterable {
     }
 }
 
-/// A node test (XPath §3.3.2.2), in the same shape the CL engine's IR
+/// A node test (XPath 3.1 §3.3.2.2), in the same shape the CL engine's IR
 /// uses so the two remain comparable.
 public indirect enum NodeTest: Equatable {
     /// `node()` — any node at all.
@@ -116,10 +116,10 @@ public indirect enum NodeTest: Equatable {
     /// argument was skipped, and `attribute(*, xs:ID)` selected every
     /// attribute once a step on it took the attribute axis).
     case typed(NodeKind, QName?, type: QName)
-    /// XPath 4.0 §4.7.5.5 Type Tests: a JNodeType as a step's test
-    /// (`jnode(K, T)', §3.2.12), which matches JNodes only (plan-0053).
+    /// spec:xpath-40#id-type-tests “Type Tests”: a JNodeType as a step's test
+    /// (`jnode(K, T)', spec:xpath-40#id-jnode-types “JNode Types”), which matches JNodes only (plan-0053).
     case jnodeType(JNodeKey, SequenceType?)
-    /// XPath 4.0's DynamicNodeTest `{E}' (§4.7.5.3, §4.7.5.4), evaluated
+    /// XPath 4.0's DynamicNodeTest `{E}' (spec:xpath-40#id-selectors-for-xnodes “Selectors for XNodes”, spec:xpath-40#id-selectors-for-JNodes “Selectors for JNodes”), evaluated
     /// once per step evaluation (plan-0053).
     case dynamic(DynamicNodeTest)
     /// XPath 4.0's AnyXNodeType `xnode()' as a step's node test
@@ -131,7 +131,7 @@ public indirect enum NodeTest: Equatable {
     public func matches(_ node: any XDMNode, on axis: Axis) -> Bool {
         switch self {
         case .jnodeType:
-            // a JNodeType matches no XNode (XPath 4.0 §3.2.12: "A
+            // a JNodeType matches no XNode (spec:xpath-40#id-jnode-types “JNode Types”: "A
             // JNodeType matches a JNode")
             return false
         case .dynamic(let test):
@@ -310,7 +310,7 @@ public enum AxisTraversal {
 
 extension Array where Element == any XDMNode {
     /// Duplicates removed by identity, then sorted into document
-    /// order — what §3.2.1.2 requires of every path step's result.
+    /// order — what XPath 3.1 §3.3.1.1 requires of every path step's result.
     public func inDocumentOrder() -> [any XDMNode] {
         var seen = Set<ObjectIdentifier>()
         var unique: [any XDMNode] = []

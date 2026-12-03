@@ -4,7 +4,7 @@ import XDMGenerated
 
 /// SUBSTANTIVE DISJOINTNESS (plan-0100 S4, the port of cl plan-0089's
 /// SEQUENCE-TYPES-SUBSTANTIVELY-DISJOINT-P and its helpers in the types
-/// layer of src/eval/eval.lisp). XPath 4.0 §3.4.3 Implausible Coercions:
+/// layer of src/eval/eval.lisp). spec:xpath-40#id-implausible-coercions “Implausible Coercions”:
 /// "Two sequence types are deemed to be substantively disjoint if (a)
 /// neither is a subtype of the other (see 3.3.1 Subtypes of Sequence Types)
 /// and (b) the only values that are instances of both types are one or more
@@ -19,7 +19,7 @@ import XDMGenerated
 extension SequenceType {
     /// (min, max) of the number of items an instance may hold, max nil for
     /// unbounded; nil for a type with no instance at all (xs:error and
-    /// xs:error+, XPath 4.0 §3.3.1's `void'). empty-sequence(), xs:error?
+    /// xs:error+, spec:xpath-40#id-seqtype-subtype “Subtypes of Sequence Types”'s `void'). empty-sequence(), xs:error?
     /// and xs:error* hold 0 only.
     var countBounds: (min: Int, max: Int?)? {
         if case .emptySequence = itemType { return (0, 0) }
@@ -64,7 +64,7 @@ extension SequenceType {
     }
 
     /// A choice, and an enumeration of several values, are their alternatives
-    /// (the subtype judgment's own reading, §3.3.2).
+    /// (the subtype judgment's own reading, spec:xpath-40#id-itemtype-subtype “Subtypes of Item Types”).
     static func alternatives(_ t: ItemType) -> [ItemType] {
         switch t {
         case .choice(let alternatives): return alternatives.flatMap(Self.alternatives)
@@ -93,7 +93,7 @@ extension SequenceType {
     }
 
     /// One kind within the other: node() holds every node kind and the
-    /// JNodes (§3.2.10, `node() is equivalent to the choice type jnode() |
+    /// JNodes (spec:xpath-40#id-generalized-node-types “Generalized Node Types”, `node() is equivalent to the choice type jnode() |
     /// xnode()').
     static func kindIsSubkind(_ a: OverlapKind, of b: OverlapKind) -> Bool {
         if a == b { return true }
@@ -247,7 +247,7 @@ extension SequenceType {
     }
 
     /// A map, record or array type and a function type: a map is an
-    /// instance of function(P) as R when P ⊑ xs:anyAtomicType? (§3.4.4's own
+    /// instance of function(P) as R when P ⊑ xs:anyAtomicType? (spec:xpath-40#id-function-coercion “Function Coercion”'s own
     /// `The map $m is an instance of function(xs:anyAtomicType?) as item()*',
     /// the wider of the draft's two spellings), R admits the empty sequence
     /// and every value is an instance of R; an array of function(P) as R when
@@ -271,7 +271,7 @@ extension SequenceType {
 
 /// Function coercion's refusal before any call, under XPath 4.0 only (the
 /// port of cl plan-0089's REFUSE-SUBSTANTIVELY-DISJOINT-COERCION). XPath
-/// 4.0 §3.4.4 Function Coercion: "A type error is raised [err:XPTY0004] if,
+/// 4.0 spec:xpath-40#id-function-coercion “Function Coercion”: "A type error is raised [err:XPTY0004] if,
 /// for any parameter type, or for the result type, the relevant type in the
 /// signature of the supplied function and the relevant type in the expected
 /// function type are substantively disjoint. For example, the types
@@ -288,7 +288,7 @@ enum DisjointCoercion {
     /// partial application's remaining parameters (declaredSignature, of
     /// the item's arity); a built-in's row in SPACE, when it is of the
     /// item's arity; a constructor function's, `xs:T($value as
-    /// xs:anyAtomicType?) as xs:T?' (F&O 4.0 §21.1); a map's
+    /// xs:anyAtomicType?) as xs:T?' (spec:fn-40#constructor-functions-for-xsd-types “Constructor functions for XML Schema built-in atomic types”); a map's
     /// function(xs:anyAtomicType?) as item()* and an array's
     /// function(xs:integer) as item()*, their result undeclared.
     static func suppliedSignature(_ item: Item, in space: FunctionSpace) -> (parameters: [SequenceType], result: SequenceType?)? {

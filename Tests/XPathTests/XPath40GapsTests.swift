@@ -31,10 +31,10 @@ final class XPath40GapsTests: XCTestCase {
         }
     }
 
-    /// S1 (plan-0115 Q1): a map is a function item (XPath 4.0 §3.2.9), so
+    /// S1 (plan-0115 Q1): a map is a function item (spec:xpath-40#id-map-test “Map Types”), so
     /// fn:replace's $replacement may be one: "R is obtained by calling F,
     /// and then applying the function fn:string to the result" (F&O 4.0
-    /// §6.3.2), its entry for the match, by the direct call and the record
+    /// spec:fn-40#func-replace “fn:replace”), its entry for the match, by the direct call and the record
     /// path alike.
     func testAMapIsReplacesFunction() {
         Self.check([
@@ -61,7 +61,7 @@ final class XPath40GapsTests: XCTestCase {
             ("replace('abc', 'b', map{ 'b': true#0 })", "FOTY0014"),
             ("replace('abc', 'b', map{ 'b': ('X', 'Y') })", "XPTY0004"),
             // an array matches neither alternative of `(xs:string | fn(…) as
-            // item()?)?', so it is coerced to each in turn (XPath 4.0 §3.4.2)
+            // item()?)?', so it is coerced to each in turn (spec:xpath-40#id-item-coercion-rules “Item Coercion Rules”)
             // and xs:string takes it atomized, 'X' (plan-0133, the conversion
             // before the body; CL at 60d59096 XPTY0004, "cannot convert
             // array(1 member)"; QUESTIONS); two maps are not one
@@ -76,7 +76,7 @@ final class XPath40GapsTests: XCTestCase {
     /// S2 (plan-0115 Q2): the 25 map: and array: 3.1 rows 4.0 keeps convert
     /// their arguments to F&O 4.0's declared types, read from the export's
     /// index, and hold a callback to the door and to its arity (XPath 4.0
-    /// §3.4.4); 3.1 as before.
+    /// spec:xpath-40#id-function-coercion “Function Coercion”); 3.1 as before.
     func testTheKeptMapAndArrayRowsConvertUnder40() {
         Self.check([
             // a callback disjoint from the declared function type, or of higher arity
@@ -138,7 +138,7 @@ final class XPath40GapsTests: XCTestCase {
         XCTAssertEqual(kept.count, 25, "\(kept)")
     }
 
-    /// S3 (plan-0117 Q1): the 4.0 generator's take (F&O 4.0 §4.11.1): its
+    /// S3 (plan-0117 Q1): the 4.0 generator's take (spec:fn-40#random-number-generator-record “Record fn:random-number-generator-record”): its
     /// own number first, then each next generator's; $count converted to
     /// xs:nonNegativeInteger (cl TEST-RECORD-FIELD-ARGUMENTS' ten are in
     /// RecordFieldArgumentsTests). 3.1's generator has no take.
@@ -176,7 +176,7 @@ final class XPath40GapsTests: XCTestCase {
     }
 
     /// S4 (plan-0117 Q2): fn:apply under 4.0 ignores excess arguments (F&O
-    /// 4.0 §2.5.1), FOAP0001 only when the arity is greater than the array's
+    /// 4.0 spec:fn-40#func-apply “fn:apply”), FOAP0001 only when the arity is greater than the array's
     /// size; 3.1's equal arity stands. Six of plan-0117's seven cells (the
     /// seventh, a loaded module's function, is in plan-0122/s4-cells.txt)
     /// and this plan's.
@@ -218,8 +218,8 @@ final class XPath40GapsTests: XCTestCase {
     /// plan-0128 (plan-0122 Q1): under 4.0 the kept array:fold-left,
     /// fold-right and for-each-pair call their callback as the 4.0 rows do,
     /// "If F has lower arity than T, then F is wrapped in a new function that
-    /// declares and ignores the additional argument" (XPath 4.0 §3.4.4), and
-    /// for-each-pair passes $pos (F&O 4.0 §15.2.10); a higher arity is
+    /// declares and ignores the additional argument" (spec:xpath-40#id-function-coercion “Function Coercion”), and
+    /// for-each-pair passes $pos (spec:fn-40#func-array-for-each-pair “array:for-each-pair”); a higher arity is
     /// refused at the door before any call. 3.1 as before. The 27 known-bad
     /// cells of plan-0128/s0-cells.tsv, each CL's answer.
     func testTheKeptFoldsCallAsThe40RowsDo() {

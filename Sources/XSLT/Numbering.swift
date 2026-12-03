@@ -67,7 +67,7 @@ struct NumberFormat {
     /// One number under one token. ASCII digits, a, A, i and I as before;
     /// every other token — words (w, W, Ww) in LANGUAGE, ordinals, the
     /// other Unicode digit families — through fn:format-integer's picture
-    /// (`IntegerPicture`, F&O 3.1 §4.6.1), which §12.4 shares: one
+    /// (`IntegerPicture`, F&O 3.1 §4.6.1), which XSLT 3.0 §12.4 shares: one
     /// numbering engine, as the CL engine has one (number-0105, -0802).
     static func render(_ number: Int, token: String,
                        groupingSeparator: Character?, groupingSize: Int,

@@ -21,7 +21,7 @@ public enum Constructors {
 
     /// The types `construct` actually handles.
     ///
-    /// XPath 3.1 §3.1.5.3 gives a constructor to every atomic type but
+    /// XPath 3.1 §3.14.4 gives a constructor to every atomic type but
     /// `xs:anyAtomicType` and `xs:NOTATION`; this engine implements all
     /// of those (xs:dateTimeStamp since plan-0019 S2), so the set is
     /// stated as the spec's rule rather than as a second copy of the
@@ -47,7 +47,7 @@ public enum Constructors {
         "NMTOKENS": "NMTOKEN", "IDREFS": "IDREF", "ENTITIES": "ENTITY",
     ]
 
-    /// The built-in union types (XPath 3.1 §2.5.4.2): not on the atomic
+    /// The built-in union types (XPath 3.1 §2.5.1): not on the atomic
     /// spine, so every place that asks "is this a type" or "is this value
     /// one" names them (`SequenceType`), and casting to them is here.
     static let unionTypes = ["numeric", "error"]
@@ -386,7 +386,7 @@ public enum Constructors {
         // The built-in list types (F&O 3.1 §18.3). "The semantics are
         // equivalent to casting to the corresponding types from
         // xs:string": the lexical form is split as XSD's list variety
-        // splits it (§4.2.1.2 — space, tab, CR, LF; an empty token is
+        // splits it (XSD 1.1 Part 2 §2.4.1.2 — space, tab, CR, LF; an empty token is
         // not an item), and each item is one atom of the item type.
         //
         // "All three of these types have the facet minLength = 1
@@ -410,7 +410,7 @@ public enum Constructors {
             }
             return tokens.map { .atomic(.derived(.string(String($0)), type: itemType)) }
         case "decimal":
-            // XSD §3.2.3: sign, digits, at most one point — and that
+            // XSD 1.1 Part 2 §3.3.3: sign, digits, at most one point — and that
             // is ALL. INF, -INF and NaN are lexical forms of double
             // and float, never of decimal, but `Decimal(string:)`
             // accepts a good deal more than the type does and quietly
@@ -529,14 +529,14 @@ public enum Constructors {
     static func castByValue(_ atom: AtomicValue, to localName: String) throws -> AtomicValue? {
         let source = atom.primitive
         switch (source, localName) {
-        // §19.1.2.5: a number is true unless it is zero or NaN.
+        // F&O 3.1 §19.1.5: a number is true unless it is zero or NaN.
         case (.number(let n), "boolean"):
             return .boolean(!(n.isZero || n.isNaN))
-        // §19.1.2.2–4: true is 1, false 0.
+        // F&O 3.1 §19.1.2.2-4: true is 1, false 0.
         case (.boolean(let b), "double"): return .number(.double(b ? 1 : 0))
         case (.boolean(let b), "float"): return .number(.float(b ? 1 : 0))
         case (.boolean(let b), "decimal"): return .number(.decimal(b ? 1 : 0))
-        // §19.1.2.3: to decimal by value. NaN and the infinities have no
+        // F&O 3.1 §19.1.2.3: to decimal by value. NaN and the infinities have no
         // decimal (FOCA0002); a double beyond Decimal's range is FOCA0001.
         case (.number(let n), "decimal"):
             switch n {
@@ -551,7 +551,7 @@ public enum Constructors {
                 guard d.isFinite else {
                     throw XDMError(ErrorCode("FOCA0002"), "\(atom.lexicalForm) cannot be cast to xs:decimal")
                 }
-                // The decimal "numerically closest" to the value (§19.1.2.3)
+                // The decimal "numerically closest" to the value (F&O 3.1 §19.1.2.3)
                 // within Decimal's 38 digits: the EXACT expansion, as the
                 // CL engine's FLOAT-TO-EXACT-DECIMAL gives it (and Saxon),
                 // cut to the digits Decimal holds. A float's fits whole,
@@ -562,7 +562,7 @@ public enum Constructors {
                 }
                 return .number(.decimal(value))
             }
-        // §19.1.5: the date/time family by component.
+        // F&O 3.1 §19.1.4: the date/time family by component.
         case (.dateTime(let v), "dateTime"): return .dateTime(v)
         case (.dateTime(let v), "date"): return .date(v.asDate)
         case (.dateTime(let v), "time"): return .time(v.asTime)
@@ -573,7 +573,7 @@ public enum Constructors {
                                          hour: 0, minute: 0, second: 0, timezone: d.timezone))
         case (.date(let d), _) where XSDGregorian.Kind(rawValue: localName) != nil:
             return .gregorian(gregorian(localName, year: d.year, month: d.month, day: d.day, timezone: d.timezone))
-        // §19.1.4: a duration to either half keeps that half.
+        // F&O 3.1 §19.1.3: a duration to either half keeps that half.
         case (.duration(let v), "duration"):
             return .duration(XSDDuration(kind: .duration, months: v.months, seconds: v.seconds))
         case (.duration(let v), "yearMonthDuration"):
@@ -583,7 +583,7 @@ public enum Constructors {
         default:
             break
         }
-        // §19.1.6: between the binary types, through the octets.
+        // F&O 3.1 §19.1.6: between the binary types, through the octets.
         if let octets = XSDBinary.octets(of: atom) {
             switch localName {
             case "hexBinary": return .derived(.string(XSDBinary.hexCanonical(octets)), type: localName)

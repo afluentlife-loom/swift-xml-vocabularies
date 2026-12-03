@@ -5,7 +5,7 @@ import Foundation
 import XCTest
 import XDM
 
-/// LAW L9 — what a `FunctionSpace` promises about itself (spec §3.2–3.4).
+/// LAW L9 — what a `FunctionSpace` promises about itself (docs/function-space-spec.md §3.2–3.4).
 ///
 /// Guarded, like L5 and L10: the type does not exist yet. These are the
 /// invariants the rest of the design leans on — an id is a row index
@@ -95,7 +95,7 @@ final class SpaceInvariantTests: XCTestCase {
     }
 
     /// `lookup` is `resolve` with the name spelled differently
-    /// (spec §3.2). Two resolvers can disagree; one may not.
+    /// (docs/function-space-spec.md §3.2). Two resolvers can disagree; one may not.
     func testLookupAndResolveAgreeOnEveryRow() throws {
         try pendingUntilD()
         let space = FunctionSpace.builtins
@@ -117,7 +117,7 @@ final class SpaceInvariantTests: XCTestCase {
 
     /// `arities` answers for a name that exists and is empty for one
     /// that does not — the two states the diagnostics distinguish
-    /// (spec §4.3: unknown vs wrong arity).
+    /// (docs/function-space-spec.md §4.3: unknown vs wrong arity).
     func testAritiesReportsTheSpellingsThatExist() throws {
         try pendingUntilD()
         let space = FunctionSpace.builtins
@@ -146,7 +146,7 @@ final class SpaceInvariantTests: XCTestCase {
 
     /// Sendable in the way that matters: the same space read from
     /// several threads at once. `FunctionSpace` is declared
-    /// `final class … Sendable` (spec §3.3), and the package builds
+    /// `final class … Sendable` (docs/function-space-spec.md §3.3), and the package builds
     /// with StrictConcurrency, so this is a check that the declaration
     /// is honoured by the flattening rather than merely written.
     func testASpaceIsReadableFromManyThreadsAtOnce() throws {

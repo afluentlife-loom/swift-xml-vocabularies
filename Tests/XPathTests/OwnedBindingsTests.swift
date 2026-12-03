@@ -8,7 +8,7 @@ import XSLT
 /// plan-0135 (David, 2026-11-09, plan-0130 Q1): the engine owns its bindings.
 /// A binding carries its declared SequenceType, read once at parse by the one
 /// reader — a name that is no type is XPST0051 then, a syntax error XPST0003 —
-/// and the engine applies it: XPath 4.0 §4.14.2, "its value is converted to
+/// and the engine applies it: spec:xpath-40#id-let-expressions “Let Expressions”, "its value is converted to
 /// the declared type by applying the coercion rules"; XQuery 3.1 §3.12.1,
 /// "if the value bound to the variable does not match the declared type
 /// according to the rules for SequenceType matching, a type error is raised
@@ -106,7 +106,7 @@ final class OwnedBindingsTests: XCTestCase {
     }
 
     /// XPath 4.0's coercion casts a map entry's and an array member's
-    /// untypedAtomic (§3.4: "The coercion rules now apply recursively to the
+    /// untypedAtomic (spec:xpath-40#id-coercion-rules “Coercion Rules”: "The coercion rules now apply recursively to the
     /// members of an array and the entries in a map"); 3.1 keeps it.
     func testA40MemberIsCoerced() {
         XPath40GapsTests.check([

@@ -22,7 +22,7 @@ extension XPathLanguage {
 /// The language is chosen once, here, and everything follows from it: the
 /// text is read in its grammar (`XPathLanguage.mode`), function names
 /// resolve in its static context's functions (`XPathLanguage.functions`;
-/// XPath 4.0 §2.2.1, "Statically known function definitions"), and the
+/// spec:xpath-40#static_context “Static Context”, "Statically known function definitions"), and the
 /// expression is evaluated with it set on the environment, which selects
 /// the function space and the regex dialect together
 /// (`XPathEnvironment.language`). So a 4.0 expression cannot run with 3.1's
@@ -204,7 +204,7 @@ public enum WireTypes {
     /// evaluator has: each binding's declared type carried by the binding
     /// itself (XPathIR.Binding.type), which the engine applies — a let's to
     /// its whole value, a for's, some's or every's to each item (XPath 4.0
-    /// §4.14, §4.18: "converted to the declared type by applying the coercion
+    /// spec:xpath-40#id-flwor-expressions “For and Let Expressions”, spec:xpath-40#id-quantified-expressions “Quantified Expressions”: "converted to the declared type by applying the coercion
     /// rules"). Until plan-0135 the value went through a call of
     /// `(fn($x as T) { $x })', and a type the decoder could not read was
     /// dropped. `for member $m in A' ("The value of the binding collection
@@ -272,7 +272,7 @@ public enum WireTypes {
     }
 }
 
-/// XPath 4.0 §4.15.1.1 Map Constructors with a keyless entry (plan-0051): "A
+/// spec:xpath-40#id-map-constructors “Map Constructors” with a keyless entry (plan-0051): "A
 /// single instance of ExprSingle without colon is evaluated to a sequence.
 /// Each item in the sequence must be a map … A type error is raised
 /// [err:XPTY0004] if any item after conversion is not a map. Each contained
@@ -307,7 +307,7 @@ final class MapConstructor40: XPathExtensionExpression {
                 guard key.count == 1 else { throw XDMError(.XPTY0004, "a map key is not a single atomic item") }
                 try add(key[0], try XPathEvaluator.eval(entry.value, env))
             } else {
-                // XPath 4.0 §4.15.1.1: "Each item in the sequence must be a
+                // spec:xpath-40#id-map-constructors “Map Constructors”: "Each item in the sequence must be a
                 // map, or a JNode that is converted to maps as follows: If a
                 // JNode has a ·jkey·, it is replaced by a single-entry map,
                 // using its ·jkey· and ·jvalue· properties. Otherwise, it is

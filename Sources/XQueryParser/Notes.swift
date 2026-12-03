@@ -398,7 +398,7 @@ enum Notes {
     }
 
     /// MATCH-SIMPLE-NODE-TEST: [118] NodeTest's own term, and under 4.0 also
-    /// the draft's JNodeType, the longer winning (XPath 4.0 §4.7.5.2:
+    /// the draft's JNodeType, the longer winning (spec:xpath-40#node-tests “Node Tests”:
     /// SimpleNodeTest ::= TypeTest | Selector, TypeTest ::= GNodeType |
     /// XNodeType | JNodeType) — and the draft's AnyXNodeType, `xnode()', an
     /// XNodeType the 3.1 KindTest does not spell (cl plan-0209 S2; cl
@@ -420,8 +420,8 @@ enum Notes {
     /// MATCH-NODE-TEST: the simple node test, and where none matches and the
     /// test follows an axis's `::' or `@', the draft's UnionNodeTest ::= "("
     /// (SimpleNodeTest ++ "|") ")" over the 3.1 NodeTest, or its
-    /// DynamicNodeTest ::= EnclosedExpr. XPath 4.0 §4.7.8 Abbreviated
-    /// Syntax: `An abbreviated axis step that omits the axis name must use a
+    /// DynamicNodeTest ::= EnclosedExpr. spec:xpath-40#abbrev “Abbreviated Syntax”:
+    /// `An abbreviated axis step that omits the axis name must use a
     /// SimpleNodeTest rather than a UnionNodeTest or an EnclosedExpr.'
     static func matchNodeTest(_ peg: Peg, _ prod: Int, _ pos: Int, _ out: inout [Kid]) -> Int? {
         if let e = matchSimpleNodeTest(peg, prod, pos, &out) { return e }
@@ -509,7 +509,7 @@ enum Notes {
     }
 
     /// MATCH-POSITIONAL-ARGUMENTS: (Argument ++ ","), stopping before an
-    /// Argument followed by `:=' (XQuery 4.0 §4.5.1.1: `The argument list
+    /// Argument followed by `:=' (spec:xquery-40#id-function-calls “Static Function Call Syntax”: `The argument list
     /// consists of zero or more positional arguments, followed by zero or
     /// more keyword arguments.').
     static func matchPositionalArguments(_ peg: Peg, _ prod: Int, _ pos: Int, _ out: inout [Kid]) -> Int? {
@@ -529,7 +529,7 @@ enum Notes {
 
     /// INSTALL-DIGIT-RUN-OVERRIDE: the draft's Digits, HexDigits and
     /// BinaryDigits, `D ((D | "_")* D)?', as the longest run of digits and
-    /// underscores that begins and ends with a digit (XPath 4.0 §4.3.1.1:
+    /// underscores that begins and ends with a digit (spec:xpath-40#id-numeric-literals “Numeric Literals”:
     /// `Underscores must not appear at the beginning or end of a sequence of
     /// digits, only in intermediate positions.'). The 3.1 production of the
     /// name is matched as written.
@@ -554,14 +554,14 @@ enum Notes {
     }
 
     /// MATCH-STRING-TEMPLATE-VARIABLE-PART: only at its own `{', and not at
-    /// `{{' (XQuery 4.0 §4.9.2: `any occurrence of {{ within the fixed part
+    /// `{{' (spec:xquery-40#id-string-templates “String Templates”: `any occurrence of {{ within the fixed part
     /// is interpreted as an escaped left curly bracket').
     static func matchStringTemplateVariablePart(_ peg: Peg, _ prod: Int, _ pos: Int, _ out: inout [Kid]) -> Int? {
         guard peg.at(pos) == 0x7B, !peg.lookingAt(pos, [0x7B, 0x7B]) else { return nil }
         return peg.matchTerm(Int(peg.grammar.roots[prod]), pos, &out)
     }
 
-    /// MATCH-STRING-TEMPLATE: no StringTemplate at ``[ (§4.9.2: `the
+    /// MATCH-STRING-TEMPLATE: no StringTemplate at ``[ (spec:xquery-40#id-string-templates “String Templates”: `the
     /// construct ``[1] is not recognized as a StringTemplate followed by a
     /// predicate').
     static func matchStringTemplate(_ peg: Peg, _ prod: Int, _ pos: Int, _ out: inout [Kid]) -> Int? {

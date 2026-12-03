@@ -1,6 +1,6 @@
 import Foundation
 
-/// Maps and arrays (XPath 3.1 §17).
+/// Maps and arrays (F&O 3.1 §17).
 ///
 /// A third and fourth kind of item, alongside atomic values and nodes.
 /// Both are VALUE types: unlike nodes they have no identity, so two
@@ -13,7 +13,7 @@ import Foundation
 
 // MARK: - Map keys
 
-/// A map key, with the spec's "same key" semantics (§17.1.1).
+/// A map key, with the spec's "same key" semantics (F&O 3.1 §17.1.1).
 ///
 /// Two subtleties that a naive `AtomicValue` key would get wrong:
 ///
@@ -116,13 +116,13 @@ public struct XDMMap {
     /// and the closure differential read the two evaluations as
     /// disagreeing (QT3 UseCaseJSON-007).
     private var order: [MapKey]
-    /// Is this map a RECORD (XPath 4.0 §3.2.10, plan-0051): "[Definition: A
+    /// Is this map a RECORD (spec:xpath-40#id-record-test “Record Types”, plan-0051): "[Definition: A
     /// record is a map whose structure and behavior is constrained by a
     /// record type.]" Only a record matches a record type; a map becomes one
     /// by coercion to a record type. Copies keep it.
     public var isRecord = false
     /// The built-in labeled record type this map is an instance of (XPath
-    /// 4.0 §3.2.10.2, plan-0130), by its local name in the fn namespace
+    /// 4.0 spec:xpath-40#id-labeled-record-types “Labeled Record Types”, plan-0130), by its local name in the fn namespace
     /// (`random-number-generator-record'), or nil: "An item matches a
     /// labeled record type T only if it is a record that is explicitly
     /// labeled as being an instance of T". Set by the function that returns

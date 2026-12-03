@@ -196,12 +196,12 @@ enum Corpus {
         // (MathFunctions.swift); the corpus calls two of its rows.
         "math/pi": .startsWorking("math:pi, F&O §4.8.1"),
         "math/sqrt": .startsWorking("math:sqrt, F&O §4.8.7"),
-        "call/min": .startsWorking("fn:min, F&O §14.4.2"),
+        "call/min": .startsWorking("fn:min, F&O §14.4.4"),
         "call/max": .startsWorking("fn:max, F&O §14.4.3"),
-        "call/avg": .startsWorking("fn:avg, F&O §14.4.4"),
-        // F&O 3.1 §14.1.4 — declared, not implemented, until plan-0014
+        "call/avg": .startsWorking("fn:avg, F&O §14.4.2"),
+        // F&O 3.1 §14.1.5 — declared, not implemented, until plan-0014
         // S4 (2026-10-26) found it under 47 QT3 cases.
-        "call/insert-before": .startsWorking("fn:insert-before, F&O §14.1.4"),
+        "call/insert-before": .startsWorking("fn:insert-before, F&O §14.1.5"),
         // XPath 3.1 §3.1.7 — the text parser read no inline function
         // until plan-0028 S3; the IR and its evaluation existed for the
         // QT3 export, so these five were XPST0003 at parse only.
@@ -322,12 +322,12 @@ enum Corpus {
         .init("item/function-name", "function-name(abs#1)"),
         .init("item/function-arity", "function-arity(concat#3)"),
         .init("item/inline-arity", "function-arity(function($x, $y) { 1 })"),
-        // Typed function tests — spec §4.6 changes what answers these.
+        // Typed function tests — docs/function-space-spec.md §4.6 changes what answers these.
         .init("type/abs-star", "abs#1 instance of function(*)"),
         .init("type/abs-typed", "abs#1 instance of function(xs:numeric?) as xs:numeric?"),
         .init("type/count-typed", "count#1 instance of function(item()*) as xs:integer"),
         .init("type/inline-typed", "function($x) { $x } instance of function(item()*) as item()*"),
-        // map:, array:, xs: — tier 0 too (spec §5.3), and unchecked at reference today (F6).
+        // map:, array:, xs: — tier 0 too (docs/function-space-spec.md §5.3), and unchecked at reference today (F6).
         .init("maparray/map-get", "map:get(map { 'a': 1 }, 'a')"),
         .init("maparray/map-size", "map:size(map { 'a': 1, 'b': 2 })"),
         .init("maparray/map-keys-count", "count(map:keys(map { 'a': 1 }))"),
@@ -366,7 +366,7 @@ enum Corpus {
         .init("error/stays-runtime-cast", "xs:integer('not a number')"),
         .init("error/stays-runtime-context", "string-length()"),
         .init("error/stays-runtime-cardinality", "abs((1, 2))"),
-        // Identity of function items — unchanged by the arc (spec §6.7).
+        // Identity of function items — unchanged by the arc (docs/function-space-spec.md §6.7).
         .init("identity/is-on-functions", "abs#1 is abs#1"),
         .init("identity/deep-equal-on-functions", "deep-equal(abs#1, abs#1)"),
         .init("identity/same-name-twice", "function-name(abs#1) eq function-name(abs#1)"),

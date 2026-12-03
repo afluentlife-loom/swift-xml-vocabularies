@@ -3,7 +3,7 @@ import XCTest
 @testable import XPath
 @testable import XDM
 
-/// `xsl:try` / `xsl:catch` — §6.4.
+/// `xsl:try` / `xsl:catch` — XSLT 3.0 §8.3.
 ///
 /// A PORT, not a first implementation: the CL engine has had this
 /// since 2026-05, so every expectation below was checked against it

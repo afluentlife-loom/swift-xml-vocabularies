@@ -699,7 +699,7 @@ final class Reader {
         if let u = e.child(.URIQualifiedName) {
             let uri = try bracedURIValue(try child(u, .BracedURILiteral))
             let names = u.children(.NCName)
-            // the draft's prefix after the braced URI: XPath 4.0 §2.1.4,
+            // the draft's prefix after the braced URI: spec:xpath-40#id-namespaces-and-qnames “Namespaces and QNames”,
             // `It is a static error [err:XPST0154] if the prefix is present
             // and the namespace URI is absent' (PARSER:URI-QUALIFIED-NAME-PREFIX)
             if names.count > 1, uri.isEmpty {

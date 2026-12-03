@@ -44,7 +44,7 @@ enum FunctionPrePass {
     /// precedence order.
     ///
     /// **Precedence is post-order, not one decrement per level.**
-    /// XSLT 3.0 §3.10.3 orders a module's own imports among themselves
+    /// XSLT 3.0 §3.11.3 orders a module's own imports among themselves
     /// — a later `xsl:import` has HIGHER precedence than an earlier one
     /// — which "importer's precedence − 1" cannot express. The
     /// conformance corpus says so in its own words: `import/import-0202`

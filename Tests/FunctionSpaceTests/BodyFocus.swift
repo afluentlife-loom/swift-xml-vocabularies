@@ -4,7 +4,7 @@
 import XCTest
 import XDM
 
-/// LAW L11 — what an `xsl:function` body can see (spec §6.8).
+/// LAW L11 — what an `xsl:function` body can see (docs/function-space-spec.md §6.8).
 ///
 /// XSLT 3.0 §10.3: the focus is ABSENT inside a function body. Today
 /// `Focus.item` is non-optional and the body runs with
@@ -72,7 +72,7 @@ final class BodyFocusTests: XCTestCase {
     }
 
     /// The declaring module's base URI, not the principal module's
-    /// (spec §6.8: today `:1417-1418` uses the top-level module's for
+    /// (docs/function-space-spec.md §6.8: today `:1417-1418` uses the top-level module's for
     /// every function, "wrong for an imported library").
     func testAnImportedFunctionSeesItsOwnModulesBaseURI() throws {
         try pendingUntilD()

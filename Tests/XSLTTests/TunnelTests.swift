@@ -66,7 +66,7 @@ final class TunnelTests: XCTestCase {
     }
 
     func testCurrentFollowsTheInstructionButNotThePredicate() throws {
-        // §12.4: xsl:for-each changes the CURRENT NODE as well as the
+        // XSLT 3.0 §7.1: xsl:for-each changes the CURRENT NODE as well as the
         // context item. The two differ inside a PREDICATE, where `.`
         // moves and current() does not — which is the whole reason the
         // function exists, and what `//x[@id = current()/@ref]` relies
